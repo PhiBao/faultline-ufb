@@ -34,20 +34,24 @@ export function Hud({ run }: { run: Run }) {
 
   const s = run.stats;
   const wallSec = active ? elapsed / 1000 : s.wallMs / 1000;
-  const model = s.models[0];
+  const models = [...s.models].sort((a, b) => b.calls - a.calls);
+  const shown = models.slice(0, 2);
+  const more = models.length - shown.length;
 
   return (
     <div className="flex items-center gap-3 sm:gap-5 num text-[11px] text-text-dim whitespace-nowrap">
-      {model && (
+      {shown.length > 0 && (
         <span className="hidden md:inline">
-          <span className="text-text-faint">model </span>
-          <span className="text-text">{shortModel(model.id)}</span>
-          {model.tokPerSec && (
-            <>
-              <span className="text-text-faint"> · </span>
-              <span className="text-fault">{Math.round(model.tokPerSec)} tok/s</span>
-            </>
-          )}
+          {shown.map((m, i) => (
+            <span key={m.id}>
+              {i > 0 && <span className="text-text-faint"> + </span>}
+              <span className="text-text">{shortModel(m.id)}</span>
+              {m.tokPerSec && (
+                <span className="text-fault"> {Math.round(m.tokPerSec)} tok/s</span>
+              )}
+            </span>
+          ))}
+          {more > 0 && <span className="text-text-faint"> +{more}</span>}
         </span>
       )}
       <span className="hidden sm:inline">

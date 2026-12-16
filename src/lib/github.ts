@@ -81,12 +81,17 @@ async function gh<T>(path: string): Promise<T> {
   return (await res.json()) as T;
 }
 
-async function ghRaw(path: string): Promise<string | null> {
+/**
+ * Raw file content from raw.githubusercontent.com — no GitHub API quota used.
+ * (Contents API costs 1 call per file; raw costs zero.)
+ */
+async function rawFile(owner: string, repo: string, path: string, ref: string): Promise<string | null> {
   try {
-    const res = await fetch(`${API}${path}`, {
-      headers: headers(true),
-      signal: AbortSignal.timeout(20_000),
-    });
+    const encoded = path.split("/").map(encodeURIComponent).join("/");
+    const res = await fetch(
+      `https://raw.githubusercontent.com/${owner}/${repo}/${ref}/${encoded}`,
+      { headers: { "User-Agent": "faultline" }, signal: AbortSignal.timeout(20_000) },
+    );
     if (!res.ok) return null;
     return await res.text();
   } catch {
@@ -165,10 +170,9 @@ export async function fetchPrContext(
   const files: PrFile[] = [];
   let totalContent = 0;
   for (const f of selected) {
-    const path = `/repos/${owner}/${repoName}/contents/${encodeURIComponent(f.filename)}`;
     const [headRaw, baseRaw] = await Promise.all([
-      ghRaw(`${path}?ref=${pr.head.sha}`),
-      f.status === "added" ? Promise.resolve(null) : ghRaw(`${path}?ref=${pr.base.sha}`),
+      rawFile(owner, repoName, f.filename, pr.head.sha),
+      f.status === "added" ? Promise.resolve(null) : rawFile(owner, repoName, f.filename, pr.base.sha),
     ]);
     let content: string | undefined;
     let baseContent: string | undefined;
@@ -192,7 +196,7 @@ export async function fetchPrContext(
   }
 
   // Runner detection from package.json (fetched even if unchanged).
-  const pkgRaw = await ghRaw(`/repos/${owner}/${repoName}/contents/package.json?ref=${pr.head.sha}`);
+  const pkgRaw = await rawFile(owner, repoName, "package.json", pr.head.sha);
   const { runner, testScript } = detectRunnerFromPackageJson(pkgRaw);
 
   return {

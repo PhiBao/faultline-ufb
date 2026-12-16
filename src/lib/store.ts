@@ -26,6 +26,7 @@ CREATE TABLE IF NOT EXISTS runs (
   error TEXT,
   truncated INTEGER NOT NULL DEFAULT 0,
   baseline_passed INTEGER,
+  baseline_summary TEXT,
   stats_json TEXT NOT NULL DEFAULT '{}'
 );
 CREATE TABLE IF NOT EXISTS attacks (
@@ -81,6 +82,11 @@ try {
   // column already exists
 }
 try {
+  db.exec(`ALTER TABLE runs ADD COLUMN baseline_summary TEXT`);
+} catch {
+  // column already exists
+}
+try {
   db.exec(`ALTER TABLE findings ADD COLUMN duplicate_count INTEGER NOT NULL DEFAULT 1`);
 } catch {
   // column already exists
@@ -93,7 +99,7 @@ const insRun = db.prepare(
    VALUES (?, ?, ?, ?, ?, 'queued', '{}')`,
 );
 const updRun = db.prepare(
-  `UPDATE runs SET status=?, error=?, head_sha=?, base_sha=?, truncated=?, baseline_passed=?, stats_json=? WHERE id=?`,
+  `UPDATE runs SET status=?, error=?, head_sha=?, base_sha=?, truncated=?, baseline_passed=?, baseline_summary=?, stats_json=? WHERE id=?`,
 );
 const getRunRow = db.prepare(`SELECT * FROM runs WHERE id = ?`);
 const countActive = db.prepare(
@@ -108,7 +114,7 @@ export function createRun(id: string, prUrl: string, repo: string, prNumber: num
 
 export function updateRun(
   id: string,
-  patch: Partial<Pick<Run, "status" | "error" | "headSha" | "baseSha" | "truncated" | "baselinePassed" | "stats">>,
+  patch: Partial<Pick<Run, "status" | "error" | "headSha" | "baseSha" | "truncated" | "baselinePassed" | "baselineSummary" | "stats">>,
 ): void {
   const cur = getRunRow.get(id) as Record<string, unknown> | undefined;
   if (!cur) return;
@@ -125,6 +131,7 @@ export function updateRun(
         : patch.baselinePassed
           ? 1
           : 0,
+    patch.baselineSummary ?? (cur.baseline_summary as string | null),
     JSON.stringify(patch.stats ?? JSON.parse(cur.stats_json as string)),
     id,
   );
@@ -143,6 +150,7 @@ function rowToRun(r: Record<string, unknown>): Run {
     error: (r.error as string | null) ?? undefined,
     truncated: !!r.truncated,
     baselinePassed: r.baseline_passed === null ? null : !!r.baseline_passed,
+    baselineSummary: (r.baseline_summary as string | null) ?? undefined,
     stats: JSON.parse(r.stats_json as string) as RunStats,
   };
 }
@@ -150,6 +158,39 @@ function rowToRun(r: Record<string, unknown>): Run {
 export function getRun(id: string): Run | null {
   const r = getRunRow.get(id) as Record<string, unknown> | undefined;
   return r ? rowToRun(r) : null;
+}
+
+export interface RecentRun {
+  id: string;
+  repo: string;
+  prNumber: number;
+  createdAt: number;
+  attacks: number;
+  findings: number;
+  survived: number;
+  wallMs: number;
+  estCostUsd: number;
+}
+
+/** Recent finished runs for the landing page (public run pages). */
+export function getRecentRuns(limit = 6): RecentRun[] {
+  const rows = db
+    .prepare(`SELECT * FROM runs WHERE status = 'done' ORDER BY created_at DESC LIMIT ?`)
+    .all(limit) as Record<string, unknown>[];
+  return rows.map((r) => {
+    const st = JSON.parse((r.stats_json as string) || "{}") as Partial<RunStats>;
+    return {
+      id: r.id as string,
+      repo: r.repo as string,
+      prNumber: r.pr_number as number,
+      createdAt: r.created_at as number,
+      attacks: st.attacksRun ?? st.attacksGenerated ?? 0,
+      findings: st.findings ?? 0,
+      survived: st.survivors ?? 0,
+      wallMs: st.wallMs ?? 0,
+      estCostUsd: st.estCostUsd ?? 0,
+    };
+  });
 }
 
 export function failStaleRuns(reason: string): number {

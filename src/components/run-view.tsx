@@ -70,6 +70,8 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
             error: (ev.error as string | undefined) ?? r.error,
             baselinePassed:
               ev.baselinePassed === undefined ? r.baselinePassed : (ev.baselinePassed as boolean | null),
+            baselineSummary:
+              ev.baselineSummary === undefined ? r.baselineSummary : (ev.baselineSummary as string | undefined),
             truncated: ev.truncated === undefined ? r.truncated : (ev.truncated as boolean),
           }));
           break;
@@ -161,7 +163,8 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
       {run.baselinePassed === false && (
         <div className="px-4 sm:px-6 py-2 bg-fault/10 hairline-b">
           <span className="label-mono !text-fault !text-[10px]">
-            baseline suite did not pass on the base ref — findings are labeled unresolved-baseline
+            baseline suite did not fully pass on the base ref
+            {run.baselineSummary ? ` (${run.baselineSummary})` : ""} — findings are labeled unresolved-baseline
           </span>
         </div>
       )}

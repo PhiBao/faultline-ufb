@@ -237,9 +237,12 @@ export function FindingsDock({
                 {run.stats.estCostUsd.toFixed(3)}
                 {run.stats.tokensOut > 0 && ` · ${run.stats.tokensOut} tok out`}
               </div>
-              <a href={`/r/${run.id}`} className="label-mono !text-[9px] !text-fault hover:underline">
-                share page →
-              </a>
+              <span className="flex items-center gap-2">
+                <CopyButton text={`https://faultline-ufb.fly.dev/r/${run.id}`} label="copy share link" />
+                <a href={`/r/${run.id}`} className="label-mono !text-[9px] !text-fault hover:underline">
+                  share page →
+                </a>
+              </span>
             </div>
           </div>
         )}

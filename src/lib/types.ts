@@ -73,6 +73,7 @@ export interface Run {
   error?: string;
   truncated?: boolean;
   baselinePassed?: boolean | null;
+  baselineSummary?: string;
   stats: RunStats;
 }
 
@@ -148,7 +149,7 @@ export interface LogLine {
 
 export type SSEEvent =
   | { type: "snapshot"; run: Run; attacks: Attack[]; findings: Finding[]; logs: LogLine[] }
-  | { type: "run:status"; status: RunStatus; error?: string; baselinePassed?: boolean | null; truncated?: boolean }
+  | { type: "run:status"; status: RunStatus; error?: string; baselinePassed?: boolean | null; baselineSummary?: string; truncated?: boolean }
   | { type: "attack:created"; attack: Attack }
   | { type: "attack:update"; attack: Attack }
   | { type: "finding:new"; finding: Finding }

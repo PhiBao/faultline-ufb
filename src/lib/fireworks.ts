@@ -58,6 +58,17 @@ export const GENERATION_ROLES: GenerationRole[] = [
       "Focus on contracts the OLD implementation actually guaranteed (read the base file, not just the diff): accepted input formats, return shapes and types, ordering/serialization, idempotence, error behavior, and invariants the old code kept. Write tests asserting those old guarantees still hold after the PR.",
   },
   {
+    key: "invariants",
+    id: "auto",
+    label: "auto · invariants",
+    fallbacks: ["firerouter"],
+    price: [0.375, 0.0075, 1.5],
+    persona:
+      "You are a regression hunter specializing in invariants: round-trips, idempotence, ordering, state consistency across repeated calls, and agreement between sibling functions or options.",
+    focus:
+      "Focus on invariants that held BEFORE the PR: operations that should round-trip (serialize/parse, encode/decode, set/get), idempotence (calling twice equals calling once), ordering of attributes/keys/items, state carried between calls, and consistency between sibling functions or options touched by the same diff.",
+  },
+  {
     key: "chaos",
     id: "auto",
     label: "auto · chaos",

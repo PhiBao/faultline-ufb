@@ -29,7 +29,9 @@ export async function generateMetadata({
 }
 
 function shortModel(id: string): string {
-  return id.replace("deepseek-v4p1-flash-1214-ultrafast", "deepseek-v4p1-flash-1214-ultrafast");
+  return id
+    .replace("deepseek-v4p1-flash-1214-ultrafast", "deepseek-v4p1-flash-1214-ultrafast")
+    .replace("accounts/fireworks/", "");
 }
 
 export default async function SharePage({
@@ -96,7 +98,15 @@ export default async function SharePage({
             )}
             {run.baselinePassed === false && (
               <div className="label-mono !text-fault !text-[10px] mt-2">
-                baseline suite did not pass on base — findings labeled unresolved-baseline
+                baseline suite did not fully pass on base{run.baselineSummary ? ` (${run.baselineSummary})` : ""} — findings labeled unresolved-baseline
+              </div>
+            )}
+            {run.stats.models.length > 0 && (
+              <div className="label-mono !text-[10px] !text-text-dim mt-2 normal-case tracking-normal">
+                Nexus Auto routed {run.stats.models.reduce((a, m) => a + m.calls, 0)} model turns across{" "}
+                {run.stats.models.length} open model{run.stats.models.length > 1 ? "s" : ""} (
+                {run.stats.models.map((m) => `${shortModel(m.id)} ×${m.calls}`).join(", ")}) at up to{" "}
+                {Math.round(Math.max(0, ...run.stats.models.map((m) => m.tokPerSec ?? 0)))} tok/s measured.
               </div>
             )}
           </div>

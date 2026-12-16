@@ -75,6 +75,7 @@ export function setStatus(ctx: RunContext, status: Run["status"]): void {
     status,
     error: ctx.run.error,
     baselinePassed: ctx.run.baselinePassed,
+    baselineSummary: ctx.run.baselineSummary,
     truncated: ctx.run.truncated,
   });
 }
@@ -146,14 +147,27 @@ async function pipeline(ctx: RunContext): Promise<void> {
 
   await phaseFetch(ctx);
   throwIfAborted(ctx);
-  await phaseGenerate(ctx);
+
+  // Generation and sandbox prep only both depend on the fetched PR context —
+  // run them in parallel (saves ~40–60s of wall time).
+  setStatus(ctx, "generating");
+  await Promise.all([phaseGenerate(ctx), phaseSandboxPrep(ctx)]);
   throwIfAborted(ctx);
-  await phaseSandboxPrep(ctx);
+
+  // Baseline suite (base sandbox) runs in parallel with head-side attack
+  // execution (head sandbox is a separate VM — no contention).
+  setStatus(ctx, "baseline");
+  const attacks = store.getAttacks(ctx.run.id);
+  const [, headResults] = await Promise.all([
+    phaseBaseline(ctx),
+    runHeadSideAttacks(ctx, attacks),
+  ]);
   throwIfAborted(ctx);
-  await phaseBaseline(ctx);
+
+  setStatus(ctx, "executing");
+  await runBaseSideAttacks(ctx, attacks, headResults);
   throwIfAborted(ctx);
-  await phaseExecute(ctx);
-  throwIfAborted(ctx);
+
   await phaseVerdict(ctx);
   throwIfAborted(ctx);
 
@@ -238,9 +252,8 @@ export function addUsage(ctx: RunContext, u: CallUsage): void {
 }
 
 async function phaseGenerate(ctx: RunContext): Promise<void> {
-  setStatus(ctx, "generating");
   const pr = ctx.prContext as PrContext;
-  log(ctx, "info", `generating attacks — ${GENERATION_ROLES_COUNT()} personas in parallel via Nexus Auto…`);
+  log(ctx, "info", `generating attacks — ${GENERATION_ROLES_COUNT()} personas in parallel via Nexus Auto (sandbox prep runs alongside)…`);
 
   const settled = await Promise.allSettled(
     GENERATION_ROLES.map(async (role) => {
@@ -309,7 +322,7 @@ import {
   runBaseline,
   runAttack,
 } from "./sandbox";
-import { classifyAttack, clusterRegressions, makeFinding, rollupStats } from "./differential";
+import { classifyAttack, clusterRegressions, makeFinding, rollupStats, summarizeBaseline } from "./differential";
 import { repairAttackCode } from "./attacks";
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
@@ -341,7 +354,6 @@ async function createSandboxWithRetry(label: string, ctx: RunContext): Promise<E
 }
 
 async function phaseSandboxPrep(ctx: RunContext): Promise<void> {
-  setStatus(ctx, "sandbox_prep");
   const pr = ctx.prContext!;
   log(ctx, "info", `booting dual sandboxes (head + base) for ${pr.repo}…`);
 
@@ -370,42 +382,72 @@ async function phaseSandboxPrep(ctx: RunContext): Promise<void> {
 }
 
 async function phaseBaseline(ctx: RunContext): Promise<void> {
-  setStatus(ctx, "baseline");
   const pr = ctx.prContext!;
   const baseSbx = ctx.sandboxes!.base!;
-  log(ctx, "info", `running baseline suite on base ref: ${pr.runner ?? "vitest"}…`);
+  log(ctx, "info", `running baseline suite on base ref: ${pr.runner ?? "vitest"} (parallel with head-side attacks)…`);
   const { result, cmd } = await runBaseline(baseSbx, pr.runner);
   ctx.run.baselinePassed = result.status === "pass";
-  store.updateRun(ctx.run.id, { baselinePassed: ctx.run.baselinePassed });
-  emit(ctx.run.id, { type: "run:status", status: "baseline", baselinePassed: ctx.run.baselinePassed });
+  ctx.run.baselineSummary = summarizeBaseline(result.output) || undefined;
+  store.updateRun(ctx.run.id, {
+    baselinePassed: ctx.run.baselinePassed,
+    baselineSummary: ctx.run.baselineSummary,
+  });
+  emit(ctx.run.id, {
+    type: "run:status",
+    status: "baseline",
+    baselinePassed: ctx.run.baselinePassed,
+    baselineSummary: ctx.run.baselineSummary,
+  });
   if (result.status === "pass") {
-    log(ctx, "info", `baseline passed in ${(result.ms / 1000).toFixed(1)}s (${cmd})`);
+    log(ctx, "info", `baseline passed in ${(result.ms / 1000).toFixed(1)}s (${cmd})${ctx.run.baselineSummary ? " · " + ctx.run.baselineSummary : ""}`);
   } else {
     log(
       ctx,
       "warn",
-      `baseline suite did not pass (${result.status}, ${(result.ms / 1000).toFixed(1)}s) — findings will be labeled unresolved-baseline`,
+      `baseline suite did not pass (${result.status}, ${(result.ms / 1000).toFixed(1)}s${ctx.run.baselineSummary ? " · " + ctx.run.baselineSummary : ""}) — findings will be labeled unresolved-baseline`,
     );
   }
 }
 
 const EXEC_CONCURRENCY = 3;
 
-async function phaseExecute(ctx: RunContext): Promise<void> {
-  setStatus(ctx, "executing");
+type AttackList = ReturnType<typeof store.getAttacks>;
+
+/** Head-side attack runs (overlapped with the baseline suite). */
+async function runHeadSideAttacks(
+  ctx: RunContext,
+  attacks: AttackList,
+): Promise<Map<string, import("./types").ExecResult>> {
+  const pr = ctx.prContext!;
+  const headSbx = ctx.sandboxes!.head!;
+  log(ctx, "info", `executing ${attacks.length} attacks on PR head (concurrency ${EXEC_CONCURRENCY})…`);
+  const results = new Map<string, import("./types").ExecResult>();
+  await mapLimit(attacks, EXEC_CONCURRENCY, async (attack) => {
+    throwIfAborted(ctx);
+    results.set(attack.id, await runAttack(headSbx, attack.testFile, attack.testCode, pr.runner));
+    return attack;
+  });
+  return results;
+}
+
+/** Base-side runs + repair loop + classification. */
+async function runBaseSideAttacks(
+  ctx: RunContext,
+  attacks: AttackList,
+  headResults: Map<string, import("./types").ExecResult>,
+): Promise<void> {
   const pr = ctx.prContext!;
   const headSbx = ctx.sandboxes!.head!;
   const baseSbx = ctx.sandboxes!.base!;
-  const attacks = store.getAttacks(ctx.run.id);
-  log(ctx, "info", `executing ${attacks.length} attacks against PR head and base (concurrency ${EXEC_CONCURRENCY})…`);
+  log(ctx, "info", `executing ${attacks.length} attacks on base ref + classifying…`);
 
-  const results = await mapLimit(attacks, EXEC_CONCURRENCY, async (attack) => {
+  const done = await mapLimit(attacks, EXEC_CONCURRENCY, async (attack) => {
     throwIfAborted(ctx);
-    let head = await runAttack(headSbx, attack.testFile, attack.testCode, pr.runner);
+    let head = headResults.get(attack.id)!;
     let base = await runAttack(baseSbx, attack.testFile, attack.testCode, pr.runner);
 
     // Repair loop: attacks that error to run get ONE repair call with the
-    // error text, then re-run once (DECISIONS D11).
+    // error text, then re-run once on BOTH refs (DECISIONS D11).
     if (head.status === "error" || base.status === "error") {
       const errText = head.status === "error" ? head.output : base.output;
       const repaired = await repairAttackCode(attack, errText, pr.runner);
@@ -430,7 +472,7 @@ async function phaseExecute(ctx: RunContext): Promise<void> {
     return attack;
   });
 
-  for (const a of results) {
+  for (const a of done) {
     const tag =
       a.verdict === "regression"
         ? "BROKEN"

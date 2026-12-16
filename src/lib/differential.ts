@@ -142,3 +142,21 @@ export function rollupStats(
   }
   return stats;
 }
+
+/** Extract a short pass/fail summary from the runner output (honest labeling). */
+export function summarizeBaseline(output: string): string {
+  const clean = output.replace(/\x1b\[[0-9;]*m/g, "");
+  // vitest: "Test Files  1 failed | 145 passed (146)"
+  const vf = clean.match(/Test Files\s+(?:\d+ failed\s*\|\s*)?(\d+) passed[^\n]*?\((\d+)\)/);
+  const vfail = clean.match(/Test Files\s+(\d+) failed/);
+  if (vf) {
+    const passed = Number(vf[1]);
+    const total = Number(vf[2]);
+    return vfail ? `${passed}/${total} test files passed (${vfail[1]} failed)` : `${passed}/${total} test files passed`;
+  }
+  // node:test TAP: "# pass 95" / "# fail 1"
+  const tp = clean.match(/^# pass (\d+)/m);
+  const tf = clean.match(/^# fail (\d+)/m);
+  if (tp && tf) return `${tp[1]} passed, ${tf[1]} failed`;
+  return "";
+}

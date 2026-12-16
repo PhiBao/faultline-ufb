@@ -12,6 +12,7 @@ import {
   rollupStats,
   crashSignature,
   clusterRegressions,
+  summarizeBaseline,
 } from "../differential.ts";
 import type { Attack, ExecResult } from "../types.ts";
 
@@ -154,4 +155,17 @@ test("clusterRegressions groups duplicates and keeps the first", () => {
   assert.equal(clusters[0].representative.id, "a1");
   assert.equal(clusters[0].duplicates, 2);
   assert.equal(clusters[1].duplicates, 1);
+});
+
+test("summarizeBaseline parses vitest and node:test summaries", () => {
+  assert.equal(
+    summarizeBaseline(" Test Files  1 failed | 145 passed (146)\n Tests ..."),
+    "145/146 test files passed (1 failed)",
+  );
+  assert.equal(
+    summarizeBaseline("\x1b[32m Test Files \x1b[39m 146 passed (146)"),
+    "146/146 test files passed",
+  );
+  assert.equal(summarizeBaseline("# tests 96\n# pass 95\n# fail 1"), "95 passed, 1 failed");
+  assert.equal(summarizeBaseline("something else"), "");
 });

@@ -6,7 +6,12 @@ import { useRouter } from "next/navigation";
 const PR_URL_RE =
   /^(https:\/\/)?github\.com\/[A-Za-z0-9_.-]+\/[A-Za-z0-9_.-]+\/pull\/\d+\/?$/;
 
-export function RunForm() {
+export interface ExamplePr {
+  label: string;
+  url: string;
+}
+
+export function RunForm({ examples = [] }: { examples?: ExamplePr[] }) {
   const [url, setUrl] = useState("");
   const [error, setError] = useState<string | null>(null);
   const [busy, setBusy] = useState(false);
@@ -62,6 +67,21 @@ export function RunForm() {
           {busy ? "STARTING…" : "RUN"}
         </button>
       </form>
+      {examples.length > 0 && (
+        <div className="flex flex-wrap items-center gap-2 mt-2.5">
+          <span className="label-mono !text-[9px] !text-text-faint">try</span>
+          {examples.map((ex) => (
+            <button
+              key={ex.url}
+              type="button"
+              onClick={() => setUrl(ex.url)}
+              className="num text-[11px] text-text-dim border border-line px-2 py-0.5 hover:border-fault hover:text-text cursor-pointer"
+            >
+              {ex.label}
+            </button>
+          ))}
+        </div>
+      )}
       {error && (
         <p className="label-mono !text-break mt-2 normal-case tracking-normal text-xs">
           {error}
