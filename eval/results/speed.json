@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T15:33:49.113Z",
+  "date": "2026-12-16T16:41:11.178Z",
   "context": {
     "item": "slugify-options-undefined",
     "repo": "sindresorhus/slugify",
@@ -10,88 +10,88 @@
   "note": "Same 4 adversarial personas, same prompt, same real diff, 4 parallel turns per router. auto routes to Fireworks-hosted open models (observed served model per persona); firerouter serves standard-tier deepseek-v4p1-flash-1214. tok/s measured from stream deltas; cost is an estimate at published rates.",
   "auto": {
     "modelId": "auto",
-    "wallMs": 33597,
+    "wallMs": 3738,
     "attacks": 24,
     "personasOk": 4,
     "personasFailed": 0,
-    "tokensIn": 20345,
-    "tokensOut": 23970,
-    "medianTokPerSec": 725.6,
-    "estCostUsd": 0.04358,
+    "tokensIn": 19194,
+    "tokensOut": 5413,
+    "medianTokPerSec": 1525.3,
+    "estCostUsd": 0.01532,
     "perPersona": [
       {
         "role": "boundary",
         "attacks": 6,
-        "ms": 17042,
+        "ms": 2995,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 1029.5
+        "tokPerSec": 1631.3
       },
       {
         "role": "contract",
         "attacks": 6,
-        "ms": 13857,
+        "ms": 2352,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 663.5
+        "tokPerSec": 1137.8
       },
       {
         "role": "invariants",
         "attacks": 6,
-        "ms": 24982,
+        "ms": 3735,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 725.6
+        "tokPerSec": 1490
       },
       {
         "role": "chaos",
         "attacks": 6,
-        "ms": 33592,
+        "ms": 2038,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 708.8
+        "tokPerSec": 1525.3
       }
     ]
   },
   "standard": {
     "modelId": "firerouter",
-    "wallMs": 52110,
+    "wallMs": 11177,
     "attacks": 24,
     "personasOk": 4,
     "personasFailed": 0,
-    "tokensIn": 21581,
-    "tokensOut": 12342,
-    "medianTokPerSec": 337.1,
-    "estCostUsd": 0.02466,
+    "tokensIn": 19194,
+    "tokensOut": 6137,
+    "medianTokPerSec": 236.6,
+    "estCostUsd": 0.00656,
     "perPersona": [
       {
         "role": "boundary",
         "attacks": 6,
-        "ms": 20295,
+        "ms": 9427,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 327
+        "tokPerSec": 236.6
       },
       {
         "role": "contract",
         "attacks": 6,
-        "ms": 15688,
+        "ms": 9964,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 337.1
+        "tokPerSec": 230.7
       },
       {
         "role": "invariants",
         "attacks": 6,
-        "ms": 43636,
+        "ms": 11177,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 464.6
+        "tokPerSec": 268.2
       },
       {
         "role": "chaos",
         "attacks": 6,
-        "ms": 52110,
-        "served": "glm-5p3",
-        "tokPerSec": 159.5
+        "ms": 8530,
+        "served": "deepseek-v4p1-flash-1214",
+        "tokPerSec": 235.1
       }
     ]
   },
   "ratio": {
-    "wallSpeedup": 1.55,
-    "tokPerSecRatio": 2.15
+    "wallSpeedup": 2.99,
+    "tokPerSecRatio": 6.45
   }
 }

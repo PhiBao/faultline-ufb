@@ -55,9 +55,9 @@ What becomes possible that was not before:
 - **Regression semantics in the generator**: personas are instructed to assert behavior that was valid **before** the PR and exclude intended changes shown in the diff/tests; inputs must respect the declared types.
 - **Root-cause clustering** of independent attacks by normalized crash signature.
 - **Trust through withdrawal**: challenges can change a verdict only via a real re-execution, and withdrawn findings stay visible.
-- **Speed as volume**: four adversarial personas × 6 attacks (24) run in parallel through Nexus Auto — 24 attacks in 33.6s at 726 tok/s median vs 52.1s at 337 tok/s on the standard tier for the same prompts (ablation in `eval/results/speed.json`). The ultra-fast tier buys more adversarial coverage per minute, not just lower latency.
+- **Speed as volume**: four adversarial personas × 6 attacks (24) run in parallel through Nexus Auto — 24 attacks in 3.7s at 1,525 tok/s median vs 11.2s at 237 tok/s on the standard tier for the same prompts (ablation in `eval/results/speed.json`). The ultra-fast tier buys more adversarial coverage per minute, not just lower latency.
 
-What technology enables it: Fireworks Nexus Auto routing each generation turn to open-weight models (observed: `deepseek-v4p1-flash-1214-ultrafast` at 663–1,030 tok/s measured in the ablation); E2B sandboxes for isolated dual execution; strict JSON attack contracts with an `intentCheck` field and a one-shot repair loop.
+What technology enables it: Fireworks Nexus Auto routing each generation turn to open-weight models (observed: `deepseek-v4p1-flash-1214-ultrafast` at 1,154–2,085 tok/s measured in the final gold-set runs); E2B sandboxes for isolated dual execution; strict JSON attack contracts with an `intentCheck` field and a one-shot repair loop.
 
 ## Hackathon Relevance
 
@@ -91,26 +91,26 @@ The harness (`eval/`) evaluates real historical bug-fix commits from public repo
 
 | Item | Blind | Known bug | Faultline reproduced | Clusters / attacks | Baseline (opinions) flagged | Wall | Est. cost |
 |---|---|---|---|---|---|---|---|
-| slugify-emoji |  | discarded emoji leaving invisible combining marks | **yes** | 1 / 18 | yes | 78.5s | $0.056 |
-| slugify-options-undefined |  | options set to undefined overriding the defaults | **yes** | 1 / 18 | yes | 72.7s | $0.026 |
-| slugify-backslash |  | backslash removed when it is the separator or preserved | **yes** | 1 / 18 | yes | 67.8s | $0.051 |
-| slugify-preserve-translit |  | preserveCharacters throwing for some characters when transliterate | **yes** | 1 / 18 | yes | 108.1s | $0.052 |
-| slugify-locale | yes | locale option dropping letters for Turkish and Azerbaijani | **yes** | 1 / 18 | yes | 86.4s | $0.024 |
-| nanoid-non-integer-size |  | non-integer size in customRandom | **yes** | 2 / 12 | yes | 149.2s | $0.052 |
-| nanoid-byte-request |  | size customRandom's byte request from the ID length | **yes** | 4 / 12 | yes | 122.7s | $0.037 |
-| nanoid-cli-fractional |  | CLI validation of fractional and infinite ID sizes | no | 0 / 18 | yes | 119.8s | $0.055 |
-| nanoid-cli-alphabet | yes | cli alphabet validation | **yes** | 1 / 18 | yes | 261.7s | $0.050 |
-| cookie-boolean-attrs |  | skip over of boolean attributes | **yes** | 6 / 18 | yes | 50.2s | $0.050 |
-| hono-jwt-b64sig |  | throw JwtTokenInvalid when the signature is not valid base64 | **yes** | 2 / 18 | yes | 164.6s | $0.022 |
-| hono-accept-neg-q |  | clamp a negative q to 0, not 1 | **yes** | 3 / 18 | yes | 148.7s | $0.026 |
-| hono-accept-q-case |  | treat the q parameter name as case-insensitive | **yes** | 4 / 18 | yes | 143.4s | $0.020 |
-| hono-linear-empty-seg | yes | don't match an empty path segment as a param | **yes** | 6 / 18 | yes | 181.9s | $0.044 |
-| hono-aws-binary-xml |  | treat binary +xml archive media types as binary | **yes** | 2 / 18 | yes | 148.9s | $0.032 |
-| nanoid-zero-size-browser |  | 0-size browser customAlphabet | **yes** | 2 / 18 | yes | 112.7s | $0.040 |
+| slugify-emoji |  | discarded emoji leaving invisible combining marks | **yes** | 1 / 24 | yes | 104.6s | $0.039 |
+| slugify-options-undefined |  | options set to undefined overriding the defaults | **yes** | 1 / 24 | yes | 43.5s | $0.020 |
+| slugify-backslash |  | backslash removed when it is the separator or preserved | **yes** | 1 / 24 | yes | 37.4s | $0.016 |
+| slugify-preserve-translit |  | preserveCharacters throwing for some characters when transliterate | **yes** | 1 / 24 | yes | 39.8s | $0.016 |
+| slugify-locale | yes | locale option dropping letters for Turkish and Azerbaijani | **yes** | 1 / 24 | yes | 53.7s | $0.028 |
+| nanoid-non-integer-size |  | non-integer size in customRandom | **yes** | 2 / 24 | yes | 281.4s | $0.080 |
+| nanoid-byte-request |  | size customRandom's byte request from the ID length | **yes** | 3 / 24 | yes | 158.1s | $0.031 |
+| nanoid-cli-fractional |  | CLI validation of fractional and infinite ID sizes | **yes** | 1 / 24 | yes | 96.7s | $0.052 |
+| nanoid-cli-alphabet | yes | cli alphabet validation | **yes** | 1 / 24 | yes | 68.7s | $0.059 |
+| cookie-boolean-attrs |  | skip over of boolean attributes | **yes** | 3 / 24 | yes | 46.6s | $0.025 |
+| hono-jwt-b64sig |  | throw JwtTokenInvalid when the signature is not valid base64 | **yes** | 1 / 24 | yes | 147.9s | $0.019 |
+| hono-accept-neg-q |  | clamp a negative q to 0, not 1 | **yes** | 2 / 24 | yes | 144.5s | $0.016 |
+| hono-accept-q-case |  | treat the q parameter name as case-insensitive | **yes** | 5 / 24 | yes | 168.3s | $0.029 |
+| hono-linear-empty-seg | yes | don't match an empty path segment as a param | **yes** | 4 / 24 | yes | 147.3s | $0.016 |
+| hono-aws-binary-xml |  | treat binary +xml archive media types as binary | **yes** | 1 / 24 | yes | 143.4s | $0.026 |
+| nanoid-zero-size-browser |  | 0-size browser customAlphabet | **yes** | 2 / 24 | yes | 102s | $0.013 |
 
-**Totals**: 15/16 bugs reproduced (blind: 3/3) · baseline flagged 16/16 · avg wall 126s/item · total est. cost $0.71.
+**Totals**: 16/16 bugs reproduced (blind: 3/3) · baseline flagged 16/16 · avg wall 111s/item · total est. cost $0.56.
 
-**Honest reading of this table.** (1) The gold set tests *reproduction*: can Faultline generate and execute a test that fails on the buggy state and passes on the fixed state, on a real historical bug it never saw (the fix and its tests are hidden; titles are neutralized; 3 items were blind and all 3 reproduced). The one miss (`nanoid-cli-fractional`) targets a CLI entry script (`bin/nanoid.js`) — attacks ran but failed on both refs; CLI targets are out of v1 scope and disclosed. (2) The single-model-review baseline *also* identifies the known bug in prose on 16/16 of these small pairs (manual review recorded in `eval/results/manual-baseline.json`) — a strong reviewer can spot a reversed single-commit change. Faultline's contribution is therefore not "higher spotting recall" on tiny diffs: it is **proof** — every finding is an executed repro, nothing unverified is reported, and 6–18 attacks that hit the same bug collapse into one finding (`×N`). On a real clean PR (`hono#4293`, no valid-input regression), Faultline reports 0 findings (18 attacks, 18 survived) and the baseline also reports 0 (`eval/results/baseline-clean.json`). The production problem Faultline targets — fabricated findings from prose review — is documented by Doist's engineering write-up (~10–18% fabricated). (3) `baselinePassed=false` on some rows means the repo's own suite failed on the fixed ref in our sandbox (environment, e.g. test requiring build artifacts) — findings are labeled `unresolved-baseline` in the UI when that happens; verdicts still require differential failure. (4) Cost/wall include all generation + execution; the baseline's cost (~$0.002–0.009) excludes any execution because it never executes anything.
+**Honest reading of this table.** (1) The gold set tests *reproduction*: can Faultline generate and execute a test that fails on the buggy state and passes on the fixed state, on a real historical bug it never saw (the fix and its tests are hidden; titles are neutralized; 3 items were blind and all 3 reproduced). Final config: 4 personas × 6 attacks = 24 attacks per item, `reasoning_effort: "none"`, slow-route re-roll; 16/16 reproduced, median 103s and ~$0.03 per item. (2) The single-model-review baseline *also* identifies the known bug in prose on 16/16 of these small pairs (manual review in `eval/results/manual-baseline.json`) — a strong reviewer can spot a reversed single-commit change. Faultline's contribution is therefore not "higher spotting recall" on tiny diffs: it is **proof** — every finding is an executed repro, nothing unverified is reported, and attacks that hit the same bug collapse into one finding (`×N`). On a real clean PR (`hono#4293`, no valid-input regression), Faultline reports 0 findings and the baseline also reports 0 (`eval/results/baseline-clean.json`). The production problem Faultline targets — fabricated findings from prose review — is documented by Doist's engineering write-up (~10–18% fabricated). (3) `baselinePassed=false` on 10 rows means the repo's own suite failed on the fixed ref in our sandbox (environment, e.g. one workspace-link suite in hono: 145/146 files pass) — findings are labeled `unresolved-baseline` in the UI when that happens; verdicts still require differential failure. (4) Cost/wall include all generation + execution; the baseline's cost (~$0.002–0.009) excludes any execution because it never executes anything.
 
 ### Speed ablation — does ultra-fast matter?
 
@@ -118,10 +118,10 @@ The harness (`eval/`) evaluates real historical bug-fix commits from public repo
 
 | Router | Wall (24 attacks) | Median tok/s (measured) | Est. cost | Served |
 |---|---|---|---|---|
-| Nexus Auto (`auto`, ultra-fast routing) | **33.6s** | **725.6** | $0.044 | `deepseek-v4p1-flash-1214-ultrafast` ×4 personas (663–1,030 tok/s) |
-| Standard tier (`firerouter`) | 52.1s | 337.1 | $0.025 | `deepseek-v4p1-flash-1214` |
+| Nexus Auto (`auto`, ultra-fast routing) | **3.7s** | **1,525** | $0.015 | `deepseek-v4p1-flash-1214-ultrafast` ×4 personas |
+| Standard tier (`firerouter`) | 11.2s | 236.6 | $0.007 | `deepseek-v4p1-flash-1214` |
 
-Ultra-fast buys ~1.55× wall speedup and ~2.15× token throughput on this workload, which is what makes 24 parallel adversarial attacks per PR affordable in an interactive run. Raw: `eval/results/speed.json`.
+Ultra-fast buys ~3.0× wall speedup and ~6.4× token throughput on this workload, which is what makes 24 parallel adversarial attacks per PR affordable in an interactive run (generation is ~4–10s of a ~40–160s run; sandbox install and the test suite dominate the rest). Raw: `eval/results/speed.json`.
 
 ### Single-shot test-writer baseline — "why not just ask a model to write a failing test?"
 
@@ -129,7 +129,7 @@ Ultra-fast buys ~1.55× wall speedup and ~2.15× token throughput on this worklo
 
 | Approach | Bugs reproduced | Failure modes |
 |---|---|---|
-| Faultline (4 personas, ~18–24 attacks, repair loop, differential filter) | **15 / 16** (3/3 blind) | 1 CLI-target miss |
+| Faultline (4 personas, 24 attacks, repair loop, differential filter) | **16 / 16** (3/3 blind) | — |
 | Single-shot test writer (1 turn, 1 test, no repair) | **8 / 16** (2/3 blind) | 7 tests errored (didn't run), 1 failed on both refs |
 
 The ensemble + repair loop + differential filter roughly doubles reproduction while keeping findings verified. Raw: `eval/results/testwriter-results.json`.
@@ -223,8 +223,8 @@ See [SECURITY.md](SECURITY.md) for the full review. Highlights:
 - **Public runs, no accounts**: anyone can view run/share pages; do not use private PRs. Rate limits are in-process.
 - **Prompt injection**: a malicious PR could try to steer generation; every reported finding still requires a real failing execution, but attack coverage could be affected.
 - **Intent-check is heuristic**: the generator excludes behavior the PR title/body says it intends to change (via an `intentCheck` field per attack). On PRs whose intent is vague or unstated, intended changes can still surface as differential failures — we observed this in an exploratory reversed-fix-commit study (`eval/cleanpr.ts`, `eval/results/cleanpr-results.json`); on live PRs with real titles (hono#4293, cookie#300) the verdict was 0 findings.
-- **Run latency**: typical run ~1.5–3 min; generation runs in parallel with sandbox prep and the baseline suite overlaps head-side attacks, so the sandbox install and generation (whichever is slower) dominate. Large dependency trees take longer. Truncation caps apply above 30 files / 1,500 lines.
-- **Router variance**: Nexus Auto occasionally routes a generation turn to a slower model (observed 135–350 tok/s vs ~700–1,030 on the ultra-fast route) or returns empty content for the JSON prompt; a router fallback (`firerouter`) retries once and partial runs are labeled in the HUD.
+- **Run latency**: typical run ~40–160s (generation ~4–10s, overlapped with sandbox prep; sandbox install + baseline suite dominate). Large dependency trees take longer. Truncation caps apply above 30 files / 1,500 lines.
+- **Router variance**: Nexus Auto occasionally routes a turn to a slower model (observed `glm-5p3-flash` at ~130 tok/s). Generation rejects known-slow routes and re-rolls (twice) before accepting any route; with `reasoning_effort: "none"` even a slow route finishes ~6 attacks in ~10s. A 120s per-persona budget bounds the worst case; partial runs are labeled in the HUD (0 partial in the final 16-item eval).
 - **Sandbox network**: sandboxes need outbound network for npm; generated code is statically barred from network/fs/process imports and runs without secrets in a disposable VM.
 
 **Roadmap**: GitHub Action / CI gating (run on every PR, post findings as checks); multi-language (Python, Go); auto-fix suggestions grounded in the failing repro; richer clustering (embedding-based); team workspaces and billing; a public benchmark built on the eval harness.
