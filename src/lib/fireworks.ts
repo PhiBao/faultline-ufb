@@ -296,3 +296,26 @@ export async function callJson<T>(
   }
   throw new Error(`model did not return valid JSON after retry: ${lastError}`);
 }
+
+/**
+ * JSON call with a router fallback chain: if every attempt on spec.id fails
+ * (e.g. `auto` routed to a model that returns empty content for this prompt),
+ * try the fallback router IDs (firerouter serves deepseek-v4p1-flash-1214).
+ */
+export async function callJsonWithFallback<T>(
+  spec: ModelSpec,
+  opts: StreamOptions,
+  validate: (parsed: unknown) => T,
+): Promise<{ data: T; usage: CallUsage; raw: string; usedId: string }> {
+  const ids = [spec.id, ...spec.fallbacks];
+  let lastErr: unknown = null;
+  for (const id of ids) {
+    try {
+      const r = await callJson(id, opts, validate);
+      return { ...r, usedId: id };
+    } catch (e) {
+      lastErr = e;
+    }
+  }
+  throw lastErr ?? new Error("all router IDs failed");
+}

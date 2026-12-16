@@ -3,7 +3,7 @@
 // re-attack that is EXECUTED for real in fresh sandboxes — only a real
 // execution can change a verdict. Withdrawals are shown, never hidden.
 
-import { REASONING_MODEL, callJson } from "./fireworks";
+import { REASONING_MODEL, callJsonWithFallback } from "./fireworks";
 import { fetchPrContext, type PrContext } from "./github";
 import { forbiddenModules } from "./attacks";
 import { ExecSandbox, prepareRepo, runAttack } from "./sandbox";
@@ -123,8 +123,8 @@ async function challengeFindingInner(
   const [owner, name] = run.repo.split("/");
   const pr = await fetchPrContext(owner, name, run.prNumber);
 
-  const { data: plan } = await callJson(
-    REASONING_MODEL.id,
+  const { data: plan } = await callJsonWithFallback(
+    REASONING_MODEL,
     {
       messages: buildChallengeMessages({ ...finding, challenge }, pr, userMessage.slice(0, 2000)),
       maxTokens: 6000,
