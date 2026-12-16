@@ -161,7 +161,8 @@ Do not: ship with any finding unaddressed or undisclosed.
 Done when: review checklist in task notes with each item resolved; README carries the Security section.
 Verify: `grep -r "fw_\|e2b_\|ghp_" .next/` (no matches) + `pnpm audit`
 
-### T17 — Gold-set eval + baseline comparison
+### T17 — Gold-set eval + baseline comparison ✅
+Note: 16 real bug-fix commits (slugify, nanoid, cookie, hono); 15/16 reproduced, 3/3 blind reproduced; 1 miss = CLI-script target (disclosed). Baseline (single-model review) identifies bug in prose 16/16 on small pairs — honest framing in README: Faultline's contribution is executed proof + zero unverified claims. Clean PR hono#4293: both 0 findings. Raw results in eval/results/.
 Depends on: T10
 Files: `eval/data/goldset.json`, `eval/run.ts`, `eval/baseline.ts`, `eval/report.ts`, `eval/results/*`
 Uses: DECISIONS D16, past-winner evidence culture

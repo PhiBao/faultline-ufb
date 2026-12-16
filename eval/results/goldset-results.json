@@ -659,42 +659,55 @@
       "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
       "blind": false,
       "note": "treat the q parameter name as case-insensitive",
-      "reproduced": false,
-      "regressionAttacks": 0,
-      "clusters": [],
-      "counts": {
-        "generated": 18,
-        "runnable": 0,
-        "survived": 0,
-        "preexisting": 0,
-        "errored": 18
-      },
-      "baselinePassed": false,
-      "errorSamples": [
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
         {
-          "name": "uppercase-q-fractional",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "uppercase-Q-basic-quality",
+          "duplicates": 3,
+          "signature": "assertionerror: expected n to be n // object.is equality",
+          "crashHead": "m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0.5\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-basic-quality.faultline.test.ts"
         },
         {
-          "name": "uppercase-q-zero",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "uppercase-Q-zero-quality",
+          "duplicates": 8,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-zero-quality.faultline.test.ts"
         },
         {
-          "name": "uppercase-q-sorting",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "uppercase-Q-sort-mixed",
+          "duplicates": 4,
+          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
+          "crashHead": "th\u001b[39m(\u001b[34m2\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'application/json'\u001b[39m)\n    \u001b[90m   |\u001b[39m                          \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m1\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'text/html'\u001b[39m)\n    \u001b[90m  9|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-sort-mixed.faultline.test.ts"
+        },
+        {
+          "title": "uppercase-Q-triggers-sort",
+          "duplicates": 3,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[35mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5, application/json;Q=0.9'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   expect(result.map((v) => v.type)).toEqual(['application/json', 'text…\n    \u001b[90m   |\u001b[39m                                     \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-triggers-sort.faultline.test.ts"
         }
       ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1426.2,
-      "costUsd": 0.07179,
-      "tokensIn": 39248,
-      "tokensOut": 38046,
-      "wallMs": 191947
+      "peakTokPerSec": 1498.9,
+      "costUsd": 0.02001,
+      "tokensIn": 14400,
+      "tokensOut": 9739,
+      "wallMs": 143445
     },
     "hono-linear-empty-seg": {
       "id": "hono-linear-empty-seg",
@@ -702,43 +715,69 @@
       "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
       "blind": true,
       "note": "don't match an empty path segment as a param",
-      "reproduced": false,
-      "regressionAttacks": 0,
-      "clusters": [],
-      "counts": {
-        "generated": 18,
-        "runnable": 0,
-        "survived": 0,
-        "preexisting": 0,
-        "errored": 18
-      },
-      "baselinePassed": false,
-      "errorSamples": [
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
         {
-          "name": "empty-segment-trailing-double-slash",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "empty-label-double-slash",
+          "duplicates": 11,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "32m'h'\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'//'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-label-double-slash.faultline.test.ts"
         },
         {
-          "name": "empty-segment-double-slash-root",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "empty-middle-segment-rejected",
+          "duplicates": 3,
+          "signature": "assertionerror: expected [ [ '…', { id: '…' } ] ] to have a length of +n but got n",
+          "crashHead": " \u001b[32m'handler'\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//posts'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-middle-segment-rejected.faultline.test.ts"
         },
         {
-          "name": "empty-segment-triple-slash",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "title": "empty-segment-multi-param-rejected",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ [ '…', { id: '…', cid: '…' } ] ] to have a length of +n but got n",
+          "crashHead": "m'handler'\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//comments/1'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-segment-multi-param-rejected.faultline.test.ts"
+        },
+        {
+          "title": "empty-segment-between-params-rejected",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ [ '…', { a: '…', b: '…' } ] ] to have a length of +n but got n",
+          "crashHead": "9m \u001b[32m'handler'\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/x//y/z'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-segment-between-params-rejected.faultline.test.ts"
+        },
+        {
+          "title": "empty-segment-falls-through-to-wildcard",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ [ '…', { id: '…' } ], …(n) ] to have a length of n but got n",
+          "crashHead": "4mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//posts'\u001b[39m)\n    \u001b[90m  9|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m   |\u001b[39m                    \u001b[31m^\u001b[39m\n    \u001b[90m 10|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers[\u001b[34m0\u001b[39m][\u001b[34m0\u001b[39m])\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'wildcard'\u001b[39m)\n    \u001b[90m 11|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-segment-falls-through-to-wildcard.faultline.test.ts"
+        },
+        {
+          "title": "empty-segment-with-wildcard",
+          "duplicates": 1,
+          "signature": "assertionerror: expected n to be n // object.is equality",
+          "crashHead": "bel'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//'\u001b[39m)\n    \u001b[90m  9|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m 10|\u001b[39m })\n    \u001b[90m 11|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-segment-with-wildcard.faultline.test.ts"
         }
       ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
       "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast",
-        "glm-5p3-flash"
+        "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1406.7,
-      "costUsd": 0.10408,
-      "tokensIn": 35997,
-      "tokensOut": 60389,
-      "wallMs": 246775
+      "peakTokPerSec": 1280.7,
+      "costUsd": 0.0444,
+      "tokensIn": 10595,
+      "tokensOut": 26948,
+      "wallMs": 181943
     },
     "hono-aws-binary-xml": {
       "id": "hono-aws-binary-xml",
@@ -746,43 +785,94 @@
       "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
       "blind": false,
       "note": "treat binary +xml archive media types as binary",
-      "reproduced": false,
-      "regressionAttacks": 0,
-      "clusters": [],
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
+        {
+          "title": "uppercase-text-plain-not-binary",
+          "duplicates": 10,
+          "signature": "assertionerror: expected true to be false // object.is equality",
+          "crashHead": "st\u001b[39m(\u001b[32m'TEXT/PLAIN is not treated as binary'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[34mexpect\u001b[39m(\u001b[34mdefaultIsContentTypeBinary\u001b[39m(\u001b[32m'TEXT/PLAIN'\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mfalse\u001b[39m)\n    \u001b[90m   |\u001b[39m                                                    \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/uppercase-text-plain-not-binary.faultline.test.ts"
+        },
+        {
+          "title": "apple-installer-xml-binary",
+          "duplicates": 8,
+          "signature": "assertionerror: expected false to be true // object.is equality",
+          "crashHead": "\n    \u001b[90m  3|\u001b[39m\n    \u001b[90m  4|\u001b[39m test('application/vnd.apple.installer+xml is treated as binary', () =>…\n    \u001b[90m  5|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.apple.installer+x…\n    \u001b[90m   |\u001b[39m                                                                             \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/apple-installer-xml-binary.faultline.test.ts"
+        }
+      ],
       "counts": {
         "generated": 18,
-        "runnable": 0,
+        "runnable": 18,
         "survived": 0,
         "preexisting": 0,
-        "errored": 18
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1548.3,
+      "costUsd": 0.03233,
+      "tokensIn": 33132,
+      "tokensOut": 13272,
+      "wallMs": 148891
+    },
+    "nanoid-zero-size-browser": {
+      "id": "nanoid-zero-size-browser",
+      "repo": "ai/nanoid",
+      "fixSha": "6004712cee01c038e0ed8b3d7e3a134ef39910de",
+      "blind": false,
+      "note": "0-size browser customAlphabet",
+      "reproduced": true,
+      "regressionAttacks": 16,
+      "clusters": [
+        {
+          "title": "customRandom size 0 returns empty string",
+          "duplicates": 13,
+          "signature": "name: '…'",
+          "crashHead": "random-size-0-returns-empty-string.faultline.test.ts:7:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 67.535755",
+          "testFile": "customrandom-size-0-returns-empty-string.faultline.test.ts"
+        },
+        {
+          "title": "customRandom size NaN returns empty string without calling getRandom",
+          "duplicates": 3,
+          "signature": "tap version n",
+          "crashHead": "ns-empty-string-without-calling-g.faultline.test.ts:11:16)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.770509",
+          "testFile": "customrandom-size-nan-returns-empty-string-without-calling-g.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 16,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 2
       },
       "baselinePassed": false,
       "errorSamples": [
         {
-          "name": "defaultIsContentTypeBinary apple installer xml regression",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "name": "custom-random-default-zero-explicit-zero-empty",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/custom-random-default-zero-explicit-zero-empty.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: custom-random-default-zero-explicit-zero-empty.faultline.test.ts\nnot ok 1 - custom-random-default-zero-explicit-zero-empty.faultline.test.ts\n  ---\n  duration_ms: 57.071219\n  location: '/home/user/repo/custom-random-default-zero-explicit-zero-empty.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.966546",
+          "base": "me/user/repo/custom-random-default-zero-explicit-zero-empty.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.152339"
         },
         {
-          "name": "defaultIsContentTypeBinary mozilla xul xml regression",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
-        },
-        {
-          "name": "defaultIsContentTypeBinary uppercase text/html regression",
-          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
-          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+          "name": "custom-random-negative-zero-size",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/custom-random-negative-zero-size.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: custom-random-negative-zero-size.faultline.test.ts\nnot ok 1 - custom-random-negative-zero-size.faultline.test.ts\n  ---\n  duration_ms: 57.355143\n  location: '/home/user/repo/custom-random-negative-zero-size.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.117861",
+          "base": "location: '/home/user/repo/custom-random-negative-zero-size.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.677253"
         }
       ],
       "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast",
-        "glm-5p3-flash"
+        "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1639.9,
-      "costUsd": 0.06152,
-      "tokensIn": 57972,
-      "tokensOut": 26521,
-      "wallMs": 278251
+      "peakTokPerSec": 696.1,
+      "costUsd": 0.04049,
+      "tokensIn": 20144,
+      "tokensOut": 21960,
+      "wallMs": 112746
     }
   }
 }
