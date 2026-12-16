@@ -101,9 +101,28 @@ const timeoutMs = Number(process.env.RUN_TIMEOUT_MS ?? 300_000);
 
 const active = new Set<string>();
 
+// Keep the Fly machine awake while any run is active (auto-stop is enabled;
+// without this a closed browser tab could let the machine stop mid-run and
+// lose in-process state). Stops pinging as soon as the active set is empty.
+let keepAliveTimer: ReturnType<typeof setInterval> | null = null;
+function ensureKeepAlive(): void {
+  const base = process.env.BASE_URL;
+  if (!base || keepAliveTimer) return;
+  keepAliveTimer = setInterval(() => {
+    if (active.size === 0) {
+      if (keepAliveTimer) clearInterval(keepAliveTimer);
+      keepAliveTimer = null;
+      return;
+    }
+    void fetch(`${base}/api/health`).catch(() => {});
+  }, 20_000);
+  keepAliveTimer.unref?.();
+}
+
 export function startRun(run: Run, ip?: string): void {
   if (active.has(run.id)) return;
   active.add(run.id);
+  ensureKeepAlive();
   const ctx: RunContext = { run, stats: { ...EMPTY_STATS, models: [] } };
   const deadline = setTimeout(() => {
     if (active.has(run.id)) {
@@ -121,6 +140,10 @@ export function startRun(run: Run, ip?: string): void {
       clearTimeout(deadline);
       active.delete(run.id);
       if (ip) releaseRunSlot(ip);
+      if (active.size === 0 && keepAliveTimer) {
+        clearInterval(keepAliveTimer);
+        keepAliveTimer = null;
+      }
       await killSandboxes(ctx);
     });
 }

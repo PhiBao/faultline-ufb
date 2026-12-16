@@ -1,6 +1,12 @@
 app = "faultline-ufb"
 primary_region = "iad"
 
+# Scale to zero when idle; wake on the next HTTP request (cold start ~1-3s).
+# Active runs hold the machine awake via a self keep-alive (orchestrator).
+auto_stop_machines = "stop"
+auto_start_machines = true
+min_machines_running = 0
+
 [build]
   dockerfile = "Dockerfile"
 
