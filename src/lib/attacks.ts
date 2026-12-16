@@ -118,21 +118,36 @@ export function buildRolePrompt(
 }
 
 /** One `auto` turn generating a role's attack set. Returns drafts + usage. */
+export const PERSONA_BUDGET_MS = 90_000;
+
 export async function generateAttacksForRole(
   role: (typeof GENERATION_ROLES)[number],
   pr: PrContext,
+  opts?: { signal?: AbortSignal; budgetMs?: number },
 ): Promise<{ drafts: AttackDraft[]; usage: CallUsage }> {
-  const { data, usage } = await callJsonWithFallback(
-    role,
-    {
-      messages: buildRolePrompt(role, pr),
-      maxTokens: 12000,
-      temperature: 0.8,
-      reasoningEffort: "low",
-    },
-    validateDrafts,
-  );
-  return { drafts: data, usage };
+  const budget = opts?.budgetMs ?? PERSONA_BUDGET_MS;
+  const controller = new AbortController();
+  const timer = setTimeout(() => controller.abort(), budget);
+  const signal = opts?.signal
+    ? AbortSignal.any([opts.signal, controller.signal])
+    : controller.signal;
+  try {
+    const { data, usage } = await callJsonWithFallback(
+      role,
+      {
+        messages: buildRolePrompt(role, pr),
+        maxTokens: 12000,
+        temperature: 0.8,
+        reasoningEffort: "low",
+        rejectSlowRoutes: true,
+        signal,
+      },
+      validateDrafts,
+    );
+    return { drafts: data, usage };
+  } finally {
+    clearTimeout(timer);
+  }
 }
 
 /** Sanitize a repo directory path for safe sandbox use (no traversal, no shell chars). */

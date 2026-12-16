@@ -166,6 +166,19 @@ export class UsageSink {
   }
 }
 
+/** Thrown when a latency-critical call lands on a known-slow route. */
+export class SlowRouteError extends Error {
+  servedModel: string;
+  constructor(servedModel: string) {
+    super(`slow route: ${servedModel}`);
+    this.name = "SlowRouteError";
+    this.servedModel = servedModel;
+  }
+}
+
+// Observed slow for long JSON generation (~80–150 tok/s): glm-5p3-flash.
+const SLOW_ROUTE_RE = /glm-5p3-flash/i;
+
 export interface StreamOptions {
   messages: { role: "system" | "user" | "assistant"; content: string }[];
   maxTokens?: number;
@@ -173,6 +186,8 @@ export interface StreamOptions {
   jsonMode?: boolean;
   /** "low" | "medium" | "high" — caps reasoning depth on thinking models */
   reasoningEffort?: "low" | "medium" | "high";
+  /** Abort early if the served route is a known-slow model (re-roll via router). */
+  rejectSlowRoutes?: boolean;
   signal?: AbortSignal;
 }
 
@@ -206,6 +221,15 @@ export async function streamChat(
 
   let reasoningChars = 0;
   for await (const chunk of stream) {
+    if (chunk.model) servedModel = chunk.model;
+    if (opts.rejectSlowRoutes && servedModel && SLOW_ROUTE_RE.test(servedModel) && text.length < 40) {
+      try {
+        (stream as unknown as { controller?: AbortController }).controller?.abort();
+      } catch {
+        /* already closed */
+      }
+      throw new SlowRouteError(servedModel);
+    }
     const choice = chunk.choices?.[0] as
       | { delta?: { content?: string | null; reasoning_content?: string | null } }
       | undefined;
@@ -340,12 +364,20 @@ export async function callJsonWithFallback<T>(
 ): Promise<{ data: T; usage: CallUsage; raw: string; usedId: string }> {
   const ids = [spec.id, ...spec.fallbacks];
   let lastErr: unknown = null;
-  for (const id of ids) {
-    try {
-      const r = await callJson(id, opts, validate);
-      return { ...r, usedId: id };
-    } catch (e) {
-      lastErr = e;
+  for (let idx = 0; idx < ids.length; idx++) {
+    const id = ids[idx];
+    // The primary router (`auto`) is a per-turn lottery: re-roll up to 3 times
+    // if it lands on a known-slow route; fallbacks get one attempt.
+    const rolls = idx === 0 ? 3 : 1;
+    for (let roll = 0; roll < rolls; roll++) {
+      try {
+        const r = await callJson(id, opts, validate);
+        return { ...r, usedId: id };
+      } catch (e) {
+        lastErr = e;
+        if (e instanceof SlowRouteError && roll < rolls - 1) continue;
+        break;
+      }
     }
   }
   throw lastErr ?? new Error("all router IDs failed");
