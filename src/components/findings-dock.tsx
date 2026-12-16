@@ -228,10 +228,15 @@ export function FindingsDock({
                 </p>
               </>
             )}
-            <div className="num text-[10px] text-text-faint mt-3">
-              {run.stats.wallMs ? `${(run.stats.wallMs / 1000).toFixed(1)}s wall` : ""} · est $
-              {run.stats.estCostUsd.toFixed(3)}
-              {run.stats.tokensOut > 0 && ` · ${run.stats.tokensOut} tok out`}
+            <div className="flex items-center justify-between mt-3">
+              <div className="num text-[10px] text-text-faint">
+                {run.stats.wallMs ? `${(run.stats.wallMs / 1000).toFixed(1)}s wall` : ""} · est $
+                {run.stats.estCostUsd.toFixed(3)}
+                {run.stats.tokensOut > 0 && ` · ${run.stats.tokensOut} tok out`}
+              </div>
+              <a href={`/r/${run.id}`} className="label-mono !text-[9px] !text-fault hover:underline">
+                share page →
+              </a>
             </div>
           </div>
         )}
