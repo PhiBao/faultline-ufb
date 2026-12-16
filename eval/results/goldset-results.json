@@ -114,38 +114,38 @@
       "regressionAttacks": 0,
       "clusters": [],
       "counts": {
-        "generated": 18,
+        "generated": 12,
         "runnable": 0,
         "survived": 0,
         "preexisting": 0,
-        "errored": 18
+        "errored": 12
       },
       "baselinePassed": true,
       "errorSamples": [
         {
-          "name": "preserveCharacters forward slash with transliterate disabled",
-          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.507719",
-          "base": "cters with forward slash works when transliterate is disabled\n  ---\n  duration_ms: 2.315917\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 79.264068"
+          "name": "v-flag-preserve-slash",
+          "head": "TAP version 13\n# (node:1804) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: preserveCharacters with slash works when transliterate is false\nnot ok 1 - preserveCharacters with slash works when transliterate is false\n  ---\n  duration_ms: 1.180101\n  location: '/home/user/repo/v-flag-preserve-slash.faultline.test.ts:5:1'\n  failureType: 'testCodeFailure'\n  error: 'Invalid regular expression: /[^a-z\\\\d\\\\p{L}\\\\p{M}\\\\p{N}/]+/gv: Invalid character in character class'\n  code: 'ERR_TEST_FAILURE'\n  name: 'SyntaxError'\n  stack: |-\n    new RegExp (<anonymous>)\n    buildPatternSlug (file:///home/user/repo/index.js:53:9)\n    slugify (file:///home/user/repo/index.js:96:22)\n    TestContext.<anonymous> (file:///home/user/repo/v-flag-preserve-slash.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.991717",
+          "base": "ng was created)\n# Subtest: preserveCharacters with slash works when transliterate is false\nok 1 - preserveCharacters with slash works when transliterate is false\n  ---\n  duration_ms: 2.457382\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.199377"
         },
         {
-          "name": "preserveCharacters doubled exclamation with transliterate disabled",
-          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.254629",
-          "base": "ion in preserveCharacters works when transliterate is disabled\n  ---\n  duration_ms: 2.278843\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.82408"
+          "name": "v-flag-preserve-ampersand",
+          "head": "TAP version 13\n# (node:1899) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: preserveCharacters with two ampersands works when transliterate is false\nnot ok 1 - preserveCharacters with two ampersands works when transliterate is false\n  ---\n  duration_ms: 1.108457\n  location: '/home/user/repo/v-flag-preserve-ampersand.faultline.test.ts:5:1'\n  failureType: 'testCodeFailure'\n  error: 'Invalid regular expression: /[^a-z\\\\d\\\\p{L}\\\\p{M}\\\\p{N}&&]+/gv: Invalid set operation in character class'\n  code: 'ERR_TEST_FAILURE'\n  name: 'SyntaxError'\n  stack: |-\n    new RegExp (<anonymous>)\n    buildPatternSlug (file:///home/user/repo/index.js:53:9)\n    slugify (file:///home/user/repo/index.js:96:22)\n    TestContext.<anonymous> (file:///home/user/repo/v-flag-preserve-ampersand.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 76.571615",
+          "base": " Subtest: preserveCharacters with two ampersands works when transliterate is false\nok 1 - preserveCharacters with two ampersands works when transliterate is false\n  ---\n  duration_ms: 2.413064\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.06892"
         },
         {
-          "name": "preserveCharacters doubled ampersand with transliterate disabled",
-          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 79.295849",
-          "base": "and in preserveCharacters works when transliterate is disabled\n  ---\n  duration_ms: 2.396671\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 94.60851"
+          "name": "v-flag-preserve-bang",
+          "head": "TAP version 13\n# (node:1842) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: preserveCharacters with two exclamation marks works when transliterate is false\nnot ok 1 - preserveCharacters with two exclamation marks works when transliterate is false\n  ---\n  duration_ms: 1.11084\n  location: '/home/user/repo/v-flag-preserve-bang.faultline.test.ts:5:1'\n  failureType: 'testCodeFailure'\n  error: 'Invalid regular expression: /[^a-z\\\\d\\\\p{L}\\\\p{M}\\\\p{N}!!]+/gv: Invalid set operation in character class'\n  code: 'ERR_TEST_FAILURE'\n  name: 'SyntaxError'\n  stack: |-\n    new RegExp (<anonymous>)\n    buildPatternSlug (file:///home/user/repo/index.js:53:9)\n    slugify (file:///home/user/repo/index.js:96:22)\n    TestContext.<anonymous> (file:///home/user/repo/v-flag-preserve-bang.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.621058",
+          "base": "serveCharacters with two exclamation marks works when transliterate is false\nok 1 - preserveCharacters with two exclamation marks works when transliterate is false\n  ---\n  duration_ms: 2.41022\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.39244"
         }
       ],
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1003.6,
-      "costUsd": 0.05838,
-      "tokensIn": 26669,
-      "tokensOut": 32252,
-      "wallMs": 97635
+      "peakTokPerSec": 736,
+      "costUsd": 0.0358,
+      "tokensIn": 17894,
+      "tokensOut": 19395,
+      "wallMs": 106403
     },
     "slugify-locale": {
       "id": "slugify-locale",
@@ -184,50 +184,11 @@
     },
     "nanoid-non-integer-size": {
       "id": "nanoid-non-integer-size",
-      "error": "Error: no attacks generated: boundary=Error: model did not return valid JSON after retry: Unexpected end of JSON input | contract=Error: model did not return valid JSON after retry: Unexpected end of JSON input | chaos=Error: model did not return valid JSON after retry: Unexpected end of JSON input"
+      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
     },
     "slugify-counter": {
       "id": "slugify-counter",
-      "repo": "sindresorhus/slugify",
-      "fixSha": "6d9750130927ac1ef478d277a53d14244a5d54a1",
-      "blind": false,
-      "note": "slugifyWithCounter returning the same slug twice",
-      "reproduced": false,
-      "regressionAttacks": 0,
-      "clusters": [],
-      "counts": {
-        "generated": 18,
-        "runnable": 0,
-        "survived": 0,
-        "preexisting": 0,
-        "errored": 18
-      },
-      "baselinePassed": false,
-      "errorSamples": [
-        {
-          "name": "counter collision with space-separated numeric suffix",
-          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
-          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
-        },
-        {
-          "name": "counter collision after numberless counter exceeds two",
-          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
-          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
-        },
-        {
-          "name": "case-insensitive collision with lowercase disabled",
-          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
-          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
-        }
-      ],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 964.8,
-      "costUsd": 0.09476,
-      "tokensIn": 41892,
-      "tokensOut": 52699,
-      "wallMs": 122902
+      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
     },
     "nanoid-byte-request": {
       "id": "nanoid-byte-request",
@@ -525,6 +486,18 @@
       "tokensIn": 5881,
       "tokensOut": 10349,
       "wallMs": 89945
+    },
+    "hono-jwt-b64sig": {
+      "id": "hono-jwt-b64sig",
+      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+    },
+    "hono-accept-neg-q": {
+      "id": "hono-accept-neg-q",
+      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+    },
+    "hono-accept-q-case": {
+      "id": "hono-accept-q-case",
+      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
     }
   }
 }

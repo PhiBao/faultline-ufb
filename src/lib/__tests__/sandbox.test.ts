@@ -31,10 +31,16 @@ test("classifyExec: pass / fail / error", () => {
   assert.equal(classifyExec(0, "all good"), "pass");
   assert.equal(classifyExec(1, "AssertionError: expected 0 to be 1"), "fail");
   assert.equal(classifyExec(1, "FAIL faultline-attacks/x.test.ts\nAssertionError: nope"), "fail");
-  // execution errors (repairable)
+  // execution errors (repairable): runner could not load/transform the test
   assert.equal(classifyExec(1, "Error: Cannot find module '../src/x'"), "error");
-  assert.equal(classifyExec(1, "SyntaxError: Unexpected token '}'"), "error");
+  assert.equal(classifyExec(1, "Transform failed with 1 error: Unexpected token '}'"), "error");
   assert.equal(classifyExec(1, "Failed to resolve import \"../src/x\""), "error");
+  // an exception thrown BY THE CODE UNDER TEST inside a test is a FAILURE, not an exec error
+  assert.equal(
+    classifyExec(1, "not ok 1 - preserve slash\n  error: 'Invalid regular expression: ...'\n  name: 'SyntaxError'"),
+    "fail",
+  );
+  assert.equal(classifyExec(1, "FAIL src/x.test.ts > test\nSyntaxError: Invalid regular expression"), "fail");
   assert.equal(classifyExec(1, "No test suite found in faultline-attacks/x.test.ts"), "error");
   assert.equal(classifyExec(null, "command timed out"), "error");
   assert.equal(classifyExec(1, "Unhandled Error\nError: ENOENT: no such file or directory, lstat '/x/coverage'"), "error");

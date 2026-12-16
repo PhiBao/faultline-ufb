@@ -162,7 +162,7 @@ async function challengeFindingInner(
     let headSbx: ExecSandbox | null = null;
     let baseSbx: ExecSandbox | null = null;
     try {
-      [headSbx, baseSbx] = await Promise.all([ExecSandbox.create(300_000), ExecSandbox.create(300_000)]);
+      [headSbx, baseSbx] = await Promise.all([ExecSandbox.create(600_000), ExecSandbox.create(600_000)]);
       const [hp, bp] = await Promise.all([
         prepareRepo(headSbx, run.repo, run.headSha),
         prepareRepo(baseSbx, run.repo, run.baseSha),

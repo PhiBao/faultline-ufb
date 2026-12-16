@@ -3,6 +3,7 @@
 // ONLY inside these sandboxes. Server-side only (reads E2B_API_KEY).
 
 import { Sandbox, CommandExitError } from "e2b";
+import os from "node:os";
 import type { ExecResult } from "./types";
 
 export interface CmdResult {
@@ -15,6 +16,9 @@ export interface CmdResult {
 const REPO_DIR = "/home/user/repo";
 const NODE22_DIR = "/home/user/node22";
 const NODE22_VERSION = "v22.14.0";
+// Sandboxes are tagged with the owning instance so a boot on one machine
+// (e.g. a Fly deploy) never reaps another machine's live sandboxes.
+const INSTANCE_ID = process.env.FLY_MACHINE_ID ?? os.hostname();
 
 export class ExecSandbox {
   private sbx: Sandbox;
@@ -35,7 +39,7 @@ export class ExecSandbox {
       apiKey,
       timeoutMs,
       template: process.env.E2B_TEMPLATE ?? "code-interpreter-v1",
-      metadata: { app: "faultline" },
+      metadata: { app: "faultline", host: INSTANCE_ID },
     });
     return new ExecSandbox(sbx);
   }
@@ -196,10 +200,12 @@ export async function runBaseline(
   };
 }
 
-// Errors that mean "the attack test itself could not run" (repairable), as
-// opposed to "the attack ran and the code failed" (a real verdict).
+// Errors that mean "the attack test itself could not load/run" (repairable).
+// IMPORTANT: an exception thrown BY THE CODE UNDER TEST during a test
+// (e.g. SyntaxError from new RegExp in the repo) is a legitimate FAILURE,
+// not an execution error — so generic error class names must NOT appear here.
 const EXEC_ERROR_RE =
-  /(Failed to load|SyntaxError|Cannot find module|ERR_MODULE_NOT_FOUND|ERR_UNKNOWN_FILE_EXTENSION|No test suite found|No test files found|Failed to resolve import|Transform failed|Unexpected token|Test Files\s+.*no tests|does not provide an export named|ENOENT|Unhandled Error)/i;
+  /(Failed to load|Cannot find module|ERR_MODULE_NOT_FOUND|ERR_UNKNOWN_FILE_EXTENSION|ERR_UNSUPPORTED_TYPESCRIPT_SYNTAX|No test suite found|No test files found|Failed to resolve import|Transform failed|Test Files\s+.*no tests|does not provide an export named|ENOENT|Unhandled Error|SyntaxError: The requested module)/i;
 
 export function classifyExec(exitCode: number | null, output: string): ExecResult["status"] {
   if (exitCode === 0) return "pass";
@@ -257,8 +263,9 @@ export async function runAttack(
 }
 
 /**
- * Restart safety: kill every sandbox tagged app=faultline. Called once at
- * server boot — no legitimate runs exist before the first request.
+ * Restart safety: kill sandboxes owned by THIS instance (tagged with our
+ * host id) plus any untagged legacy ones older than 30 minutes. Called once
+ * at server boot — no legitimate runs exist on this instance yet.
  */
 export async function reapOrphanSandboxes(): Promise<number> {
   const apiKey = process.env.E2B_API_KEY;
@@ -269,6 +276,10 @@ export async function reapOrphanSandboxes(): Promise<number> {
     while (paginator.hasNext) {
       const items = await paginator.nextItems();
       for (const info of items) {
+        const ownedByUs = info.metadata?.host === INSTANCE_ID;
+        const legacyStale =
+          !info.metadata?.host && info.startedAt && Date.now() - new Date(info.startedAt).getTime() > 30 * 60_000;
+        if (!ownedByUs && !legacyStale) continue;
         try {
           if (await Sandbox.kill(info.sandboxId, { apiKey })) killed++;
         } catch {

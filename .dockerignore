@@ -1,0 +1,8 @@
+.next
+node_modules
+data
+.env
+.git
+AGENTS-PLAN
+eval/results
+*.log

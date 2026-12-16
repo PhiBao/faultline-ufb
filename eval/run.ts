@@ -71,7 +71,7 @@ async function runItem(item: GoldItem) {
   if (attacks.length === 0) throw new Error(`no attacks generated: ${generationErrors.map((g) => g.role + "=" + g.error).join(" | ").slice(0, 350)}`);
 
   // dual sandboxes: head = buggy, base = fixed
-  const [headSbx, baseSbx] = await Promise.all([ExecSandbox.create(300_000), ExecSandbox.create(300_000)]);
+  const [headSbx, baseSbx] = await Promise.all([ExecSandbox.create(600_000), ExecSandbox.create(600_000)]);
   let baselinePassed: boolean | null = null;
   try {
     const [hp, bp] = await Promise.all([

@@ -314,7 +314,7 @@ async function createSandboxWithRetry(label: string, ctx: RunContext): Promise<E
   let lastErr: unknown = null;
   for (let attempt = 1; attempt <= 2; attempt++) {
     try {
-      const sbx = await ExecSandbox.create(300_000);
+      const sbx = await ExecSandbox.create(600_000);
       log(ctx, "info", `${label} sandbox ${sbx.id} booted`);
       return sbx;
     } catch (e) {

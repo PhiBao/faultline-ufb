@@ -1,4 +1,4 @@
-app = "faultline"
+app = "faultline-ufb"
 primary_region = "iad"
 
 [build]
@@ -32,9 +32,3 @@ primary_region = "iad"
     hard_limit = 50
     soft_limit = 40
     type = "connections"
-
-[[checks]]
-  type = "cmd"
-  command = ["curl", "-fsS", "http://localhost:3000/"]
-  interval = "30s"
-  timeout = "5s"
