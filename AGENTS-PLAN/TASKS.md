@@ -112,7 +112,8 @@ Do not: poll instead of SSE; invent numbers; use any color outside the tokens.
 Done when: a live run renders end to end in the browser with correct states at every phase; motion disabled check passes.
 Verify: `pnpm dev` + run a real PR; screenshot in task notes
 
-### T12 — Findings dock + repro artifacts
+### T12 — Findings dock + repro artifacts ✅
+Note: full finding cards (crash block expandable, collapsible failing test, copy repro command, downloadable test file, severity/dup/baseline chips, origin model) + test-file route.
 Depends on: T11
 Files: `src/components/findings-dock.tsx`, `finding-card.tsx`, `src/app/api/runs/[id]/attacks/[attackId]/test-file/route.ts`
 Uses: DESIGN.md findings card, ARCHITECTURE reproCmd

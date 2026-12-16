@@ -225,6 +225,9 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
             onFindingUpdate={(f) =>
               setFindings((list) => list.map((x) => (x.id === f.id ? f : x)))
             }
+            onChallenge={() => {
+              /* wired in T13 */
+            }}
           />
         </aside>
       </main>
