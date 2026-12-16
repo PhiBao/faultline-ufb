@@ -362,22 +362,27 @@ export async function callJsonWithFallback<T>(
   opts: StreamOptions,
   validate: (parsed: unknown) => T,
 ): Promise<{ data: T; usage: CallUsage; raw: string; usedId: string }> {
-  const ids = [spec.id, ...spec.fallbacks];
+  // Router (`auto`) is a per-turn lottery: try twice rejecting known-slow
+  // routes (cheap early abort), then accept ANY route so attacks still land,
+  // then the fallback router (also accepts any route). Abort signals stop all.
+  const attempts: { id: string; reject: boolean }[] = opts.rejectSlowRoutes
+    ? [
+        { id: spec.id, reject: true },
+        { id: spec.id, reject: true },
+        { id: spec.id, reject: false },
+        ...spec.fallbacks.map((id) => ({ id, reject: false })),
+      ]
+    : [spec.id, ...spec.fallbacks].map((id) => ({ id, reject: false }));
+
   let lastErr: unknown = null;
-  for (let idx = 0; idx < ids.length; idx++) {
-    const id = ids[idx];
-    // The primary router (`auto`) is a per-turn lottery: re-roll up to 3 times
-    // if it lands on a known-slow route; fallbacks get one attempt.
-    const rolls = idx === 0 ? 3 : 1;
-    for (let roll = 0; roll < rolls; roll++) {
-      try {
-        const r = await callJson(id, opts, validate);
-        return { ...r, usedId: id };
-      } catch (e) {
-        lastErr = e;
-        if (e instanceof SlowRouteError && roll < rolls - 1) continue;
-        break;
-      }
+  for (const a of attempts) {
+    if (opts.signal?.aborted) throw new Error("Request was aborted.");
+    try {
+      const r = await callJson(a.id, { ...opts, rejectSlowRoutes: a.reject }, validate);
+      return { ...r, usedId: a.id };
+    } catch (e) {
+      lastErr = e;
+      if (opts.signal?.aborted) throw e;
     }
   }
   throw lastErr ?? new Error("all router IDs failed");

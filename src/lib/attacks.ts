@@ -118,7 +118,7 @@ export function buildRolePrompt(
 }
 
 /** One `auto` turn generating a role's attack set. Returns drafts + usage. */
-export const PERSONA_BUDGET_MS = 90_000;
+export const PERSONA_BUDGET_MS = 120_000;
 
 export async function generateAttacksForRole(
   role: (typeof GENERATION_ROLES)[number],
