@@ -1,0 +1,112 @@
+{
+  "items": {
+    "slugify-backslash": {
+      "id": "slugify-backslash",
+      "note": "backslash removed when it is the separator or preserved",
+      "proseAlarms": 0,
+      "proseFindings": [],
+      "faultlineFindings": 1,
+      "faultlineClusters": [
+        "multi-character preserveCharacters containing backslash still strips backslash"
+      ],
+      "counts": {
+        "attacks": 12,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "costUsd": 0.05643,
+      "wallMs": 178549
+    },
+    "slugify-locale": {
+      "id": "slugify-locale",
+      "note": "locale option dropping letters for Turkish and Azerbaijani",
+      "proseAlarms": 0,
+      "proseFindings": [],
+      "faultlineFindings": 1,
+      "faultlineClusters": [
+        "locale-tr-preserve-dotless-i"
+      ],
+      "counts": {
+        "attacks": 24,
+        "survived": 13,
+        "preexisting": 0,
+        "errored": 1
+      },
+      "costUsd": 0.09509,
+      "wallMs": 211253
+    },
+    "nanoid-byte-request": {
+      "id": "nanoid-byte-request",
+      "error": "Error: model did not return valid JSON after retry: empty output (reasoning likely consumed the token budget)"
+    },
+    "hono-jwt-b64sig": {
+      "id": "hono-jwt-b64sig",
+      "note": "throw JwtTokenInvalid when the signature is not valid base64",
+      "proseAlarms": 0,
+      "proseFindings": [],
+      "faultlineFindings": 0,
+      "faultlineClusters": [],
+      "counts": {
+        "attacks": 24,
+        "survived": 24,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "costUsd": 0.04318,
+      "wallMs": 132928
+    },
+    "cookie-boolean-attrs": {
+      "id": "cookie-boolean-attrs",
+      "note": "skip over of boolean attributes",
+      "proseAlarms": 2,
+      "proseFindings": [
+        {
+          "file": "src/index.ts",
+          "description": "parseSetCookie now assigns `domain` and `path` unconditionally in the switch, even when the attribute has no `=` (e.g. `parseSetCookie(\"key=value; Domain\")` or `\"key=value; Path\"`). Previously these attributes were only handled in the `eqIdx !== -1` branch, so the result had no `domain`/`path` property. Now the returned object gains an own property with value `undefined`, changing `Object.keys`/`i"
+        },
+        {
+          "file": "src/index.ts",
+          "description": "stringifySetCookie changed `enc(cookie.value || \"\")` to `cookie.value ? enc(cookie.value) : \"\"`. With a custom `encode` option, an empty-string (or undefined) cookie value is no longer passed to the encoder. Previously `encode(\"\")` was invoked and its return value used; now the encoder is skipped and the value is forced to `\"\"`, so custom encoders that transform empty input produce different outpu"
+        }
+      ],
+      "faultlineFindings": 10,
+      "faultlineClusters": [
+        "bare-domain-no-key",
+        "valid-domain-then-bare-domain",
+        "valid-path-then-bare-path",
+        "stringify-empty-value-encode",
+        "bare-domain-among-attrs",
+        "trailing-valueless-domain-does-not-erase-valid-domain",
+        "custom-encode-output-for-empty-value-is-validated",
+        "custom-encode-invoked-for-empty-value",
+        "stringify-empty-value-encode-throws",
+        "stringify-empty-value-invalid-encoded-typeerror"
+      ],
+      "counts": {
+        "attacks": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "costUsd": 0.04916,
+      "wallMs": 198236
+    },
+    "hono-accept-neg-q": {
+      "id": "hono-accept-neg-q",
+      "note": "clamp a negative q to 0, not 1",
+      "proseAlarms": 0,
+      "proseFindings": [],
+      "faultlineFindings": 0,
+      "faultlineClusters": [],
+      "counts": {
+        "attacks": 24,
+        "survived": 24,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "costUsd": 0.09042,
+      "wallMs": 130151
+    }
+  }
+}

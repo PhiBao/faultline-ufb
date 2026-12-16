@@ -90,7 +90,27 @@ export const REASONING_MODEL: ModelSpec = {
   price: [0.375, 0.0075, 1.5],
 };
 
-export function priceOf(modelId: string): [number, number, number] {
+// Published serverless rates per 1M tokens [input, cached, output] for models
+// Nexus Auto actually serves (so cost estimates track the SERVED model).
+const SERVED_PRICES: Record<string, [number, number, number]> = {
+  "deepseek-v4p1-flash-1214-ultrafast": [0.375, 0.0075, 1.5],
+  "deepseek-v4p1-flash-1214": [0.15, 0.003, 0.6],
+  "deepseek-v4p1-flash-1017-ultrafast": [1.2, 0.024, 4.8],
+  "deepseek-v4p1-flash-1017": [0.3, 0.006, 1.2],
+  "glm-5p3-flash": [0.15, 0.03, 0.5],
+  "glm-5p3": [1.4, 0.26, 4.4],
+  "kimi-k3": [3.0, 0.3, 15.0],
+  "kimi-k3p1-pro": [2.0, 0.2, 10.0],
+};
+
+export function priceOf(modelId: string, servedModel?: string): [number, number, number] {
+  if (servedModel) {
+    const key = servedModel.replace(/^accounts\/fireworks\/(?:models|routers)\//, "");
+    if (SERVED_PRICES[key]) return SERVED_PRICES[key];
+    for (const [k, v] of Object.entries(SERVED_PRICES)) {
+      if (key.startsWith(k)) return v;
+    }
+  }
   const all: ModelSpec[] = [...GENERATION_ROLES, REASONING_MODEL];
   for (const m of all) {
     if (m.id === modelId) return m.price;
@@ -216,7 +236,7 @@ export async function streamChat(
   const genMs = firstTokenAt !== null ? msTotal - (firstTokenAt - t0) : null;
   const tokPerSec = genMs && genMs > 0 ? Number((tokensOut / (genMs / 1000)).toFixed(1)) : null;
 
-  const [pin, , pout] = priceOf(modelId);
+  const [pin, , pout] = priceOf(modelId, servedModel);
   const usage: CallUsage = {
     modelId,
     tokensIn,

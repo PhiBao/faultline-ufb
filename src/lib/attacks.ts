@@ -112,7 +112,7 @@ export function buildRolePrompt(
         `PR title: ${pr.title}\nPR author: ${pr.author}\n${pr.body ? `PR body: ${pr.body}\n` : ""}` +
         `${pr.truncated ? "NOTE: this PR was truncated by Faultline's size caps; the files below are the largest changed ones.\n\n" : ""}` +
         `${fileBlocks}\n\n` +
-        "Write 3 to 6 attacks as JSON — never the PR's stated intent, always adjacent unintended effects.",
+        "Write 6 attacks as JSON — never the PR's stated intent, always adjacent unintended effects.",
     },
   ];
 }

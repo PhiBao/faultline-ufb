@@ -1,0 +1,97 @@
+{
+  "date": "2026-12-16T15:33:49.113Z",
+  "context": {
+    "item": "slugify-options-undefined",
+    "repo": "sindresorhus/slugify",
+    "files": [
+      "index.js"
+    ]
+  },
+  "note": "Same 4 adversarial personas, same prompt, same real diff, 4 parallel turns per router. auto routes to Fireworks-hosted open models (observed served model per persona); firerouter serves standard-tier deepseek-v4p1-flash-1214. tok/s measured from stream deltas; cost is an estimate at published rates.",
+  "auto": {
+    "modelId": "auto",
+    "wallMs": 33597,
+    "attacks": 24,
+    "personasOk": 4,
+    "personasFailed": 0,
+    "tokensIn": 20345,
+    "tokensOut": 23970,
+    "medianTokPerSec": 725.6,
+    "estCostUsd": 0.04358,
+    "perPersona": [
+      {
+        "role": "boundary",
+        "attacks": 6,
+        "ms": 17042,
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokPerSec": 1029.5
+      },
+      {
+        "role": "contract",
+        "attacks": 6,
+        "ms": 13857,
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokPerSec": 663.5
+      },
+      {
+        "role": "invariants",
+        "attacks": 6,
+        "ms": 24982,
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokPerSec": 725.6
+      },
+      {
+        "role": "chaos",
+        "attacks": 6,
+        "ms": 33592,
+        "served": "deepseek-v4p1-flash-1214-ultrafast",
+        "tokPerSec": 708.8
+      }
+    ]
+  },
+  "standard": {
+    "modelId": "firerouter",
+    "wallMs": 52110,
+    "attacks": 24,
+    "personasOk": 4,
+    "personasFailed": 0,
+    "tokensIn": 21581,
+    "tokensOut": 12342,
+    "medianTokPerSec": 337.1,
+    "estCostUsd": 0.02466,
+    "perPersona": [
+      {
+        "role": "boundary",
+        "attacks": 6,
+        "ms": 20295,
+        "served": "deepseek-v4p1-flash-1214",
+        "tokPerSec": 327
+      },
+      {
+        "role": "contract",
+        "attacks": 6,
+        "ms": 15688,
+        "served": "deepseek-v4p1-flash-1214",
+        "tokPerSec": 337.1
+      },
+      {
+        "role": "invariants",
+        "attacks": 6,
+        "ms": 43636,
+        "served": "deepseek-v4p1-flash-1214",
+        "tokPerSec": 464.6
+      },
+      {
+        "role": "chaos",
+        "attacks": 6,
+        "ms": 52110,
+        "served": "glm-5p3",
+        "tokPerSec": 159.5
+      }
+    ]
+  },
+  "ratio": {
+    "wallSpeedup": 1.55,
+    "tokPerSecRatio": 2.15
+  }
+}

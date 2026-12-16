@@ -10,8 +10,8 @@ Faultline is the adversarial verifier for AI-written code. Paste any public GitH
 
 ## Try it in 60 seconds
 
-1. Open the live app and paste a public PR URL from a Node/TS repo with a runnable test script (vitest, jest, or node:test). Example: `github.com/honojs/hono/pull/4293`.
-2. Watch the run: the attack wall fills as the three personas generate tests, then each attack flips **survived** (green) or **broken** (red) as it executes in both sandboxes. The HUD shows the served model, measured tok/s, tokens, and estimated cost live.
+1. Open the live app. The landing page shows **finished runs** (public records from real PRs) and one-click example PR chips; or paste any public PR URL from a Node/TS repo with a runnable test script (vitest, jest, or node:test). Example: `github.com/honojs/hono/pull/4293`.
+2. Watch the run: the attack wall fills as the four personas generate ~24 tests (in parallel with sandbox prep), then each attack flips **survived** (green) or **broken** (red) as it executes in both sandboxes. The HUD shows every served model, measured tok/s, tokens, and estimated cost live.
 3. Open any broken finding: it carries the failing test code (downloadable), the raw crash output, the exact repro command (`git checkout <head> && npx vitest run <file>`), and a **challenge** box. Disagree with a finding? Challenge it — the author defends with code evidence, concedes, or writes a focused re-attack and executes it for real (a finding can be withdrawn; withdrawals stay visible).
 
 > Scope (honest): public Node/TS repos with a runnable test script. Large PRs are truncated with a visible label (≤30 files / ≤1,500 diff lines); >500-file PRs are rejected. See [Limitations](#limitations-and-roadmap).
@@ -55,8 +55,9 @@ What becomes possible that was not before:
 - **Regression semantics in the generator**: personas are instructed to assert behavior that was valid **before** the PR and exclude intended changes shown in the diff/tests; inputs must respect the declared types.
 - **Root-cause clustering** of independent attacks by normalized crash signature.
 - **Trust through withdrawal**: challenges can change a verdict only via a real re-execution, and withdrawn findings stay visible.
+- **Speed as volume**: four adversarial personas × 6 attacks (24) run in parallel through Nexus Auto — 24 attacks in 33.6s at 726 tok/s median vs 52.1s at 337 tok/s on the standard tier for the same prompts (ablation in `eval/results/speed.json`). The ultra-fast tier buys more adversarial coverage per minute, not just lower latency.
 
-What technology enables it: Fireworks Nexus Auto routing each generation turn to open-weight models (observed: `deepseek-v4p1-flash-1214-ultrafast` at 700–1,300 tok/s measured); E2B sandboxes for isolated dual execution; strict JSON attack contracts with a one-shot repair loop.
+What technology enables it: Fireworks Nexus Auto routing each generation turn to open-weight models (observed: `deepseek-v4p1-flash-1214-ultrafast` at 663–1,030 tok/s measured in the ablation); E2B sandboxes for isolated dual execution; strict JSON attack contracts with an `intentCheck` field and a one-shot repair loop.
 
 ## Hackathon Relevance
 
@@ -71,15 +72,16 @@ What technology enables it: Fireworks Nexus Auto routing each generation turn to
 
 | What Fireworks does in Faultline | Exact files / lines |
 |---|---|
-| Runtime client: OpenAI-compatible SDK at `https://api.fireworks.ai/inference/v1`; server-side key only | `src/lib/fireworks.ts:8`, `src/lib/fireworks.ts:94-112` |
-| Model registry: three adversarial personas + Nexus Auto (`auto`) for repair, challenge, baseline; open-weight-only by construction (no closed creds) | `src/lib/fireworks.ts:37-79` |
-| Streaming with measured tok/s (stream deltas + usage), TTFT, cost accounting | `src/lib/fireworks.ts:154-221` |
-| Strict-JSON calls with parse-validate-retry (incl. empty-output reasoning-burn retry) | `src/lib/fireworks.ts:247-310` |
-| Attack generation fan-out — 3 personas in parallel, one `auto` turn each | `src/lib/attacks.ts:66-130`, `src/lib/orchestrator.ts:239-292` |
-| Repair loop — one `auto` call per non-running attack with the execution error | `src/lib/attacks.ts:218-259`, `src/lib/orchestrator.ts:379-428` |
+| Runtime client: OpenAI-compatible SDK at `https://api.fireworks.ai/inference/v1`; server-side key only | `src/lib/fireworks.ts:8`, `src/lib/fireworks.ts:118-140` |
+| Model registry: four adversarial personas + Nexus Auto (`auto`) for repair, challenge, baseline; open-weight-only by construction (no closed creds) | `src/lib/fireworks.ts:37-90` |
+| Per-served-model pricing table (cost estimates track the model that actually served the turn) | `src/lib/fireworks.ts:95-116` |
+| Streaming with measured tok/s (stream deltas + usage), TTFT, cost accounting | `src/lib/fireworks.ts:185-252` |
+| Strict-JSON calls with parse-validate-retry + router fallback chain (`auto` → `firerouter`) | `src/lib/fireworks.ts:278-358` |
+| Attack generation fan-out — 4 personas in parallel, one `auto` turn each, overlapped with sandbox prep | `src/lib/attacks.ts:71-145`, `src/lib/orchestrator.ts:254-354` |
+| Repair loop — one `auto` call per non-running attack with the execution error | `src/lib/attacks.ts:228-270`, `src/lib/orchestrator.ts:434-486` |
 | Challenge chat + re-attack planning — `auto` defends/concedes/writes a focused re-attack | `src/lib/challenge.ts:91-215` |
-| Baseline comparison eval — same `auto` router, single-model review | `eval/baseline.ts:30-78` |
-| Per-run model/token/cost stats → HUD + share page + eval results | `src/lib/orchestrator.ts:213-237`, `src/lib/types.ts:23-51` |
+| Baseline comparison + single-shot test-writer + clean-PR alarm study + speed ablation — all via `auto` | `eval/baseline.ts`, `eval/testwriter.ts`, `eval/cleanpr.ts`, `eval/speed.ts` |
+| Per-run model/token/cost stats → HUD + share page + eval results | `src/lib/orchestrator.ts:228-250`, `src/lib/types.ts:23-55` |
 
 E2B is execution plumbing (disclosed): `src/lib/sandbox.ts` (dual sandboxes, Node 22 runtime, baseline gate, isolated attack runs, repair classification, orphan reaping).
 
@@ -109,6 +111,29 @@ The harness (`eval/`) evaluates real historical bug-fix commits from public repo
 **Totals**: 15/16 bugs reproduced (blind: 3/3) · baseline flagged 16/16 · avg wall 126s/item · total est. cost $0.71.
 
 **Honest reading of this table.** (1) The gold set tests *reproduction*: can Faultline generate and execute a test that fails on the buggy state and passes on the fixed state, on a real historical bug it never saw (the fix and its tests are hidden; titles are neutralized; 3 items were blind and all 3 reproduced). The one miss (`nanoid-cli-fractional`) targets a CLI entry script (`bin/nanoid.js`) — attacks ran but failed on both refs; CLI targets are out of v1 scope and disclosed. (2) The single-model-review baseline *also* identifies the known bug in prose on 16/16 of these small pairs (manual review recorded in `eval/results/manual-baseline.json`) — a strong reviewer can spot a reversed single-commit change. Faultline's contribution is therefore not "higher spotting recall" on tiny diffs: it is **proof** — every finding is an executed repro, nothing unverified is reported, and 6–18 attacks that hit the same bug collapse into one finding (`×N`). On a real clean PR (`hono#4293`, no valid-input regression), Faultline reports 0 findings (18 attacks, 18 survived) and the baseline also reports 0 (`eval/results/baseline-clean.json`). The production problem Faultline targets — fabricated findings from prose review — is documented by Doist's engineering write-up (~10–18% fabricated). (3) `baselinePassed=false` on some rows means the repo's own suite failed on the fixed ref in our sandbox (environment, e.g. test requiring build artifacts) — findings are labeled `unresolved-baseline` in the UI when that happens; verdicts still require differential failure. (4) Cost/wall include all generation + execution; the baseline's cost (~$0.002–0.009) excludes any execution because it never executes anything.
+
+### Speed ablation — does ultra-fast matter?
+
+`eval/speed.ts` runs the same 4 personas, same prompt, same real diff (24 attacks) on Nexus Auto vs the standard tier (`firerouter` → `deepseek-v4p1-flash-1214`), sequentially:
+
+| Router | Wall (24 attacks) | Median tok/s (measured) | Est. cost | Served |
+|---|---|---|---|---|
+| Nexus Auto (`auto`, ultra-fast routing) | **33.6s** | **725.6** | $0.044 | `deepseek-v4p1-flash-1214-ultrafast` ×4 personas (663–1,030 tok/s) |
+| Standard tier (`firerouter`) | 52.1s | 337.1 | $0.025 | `deepseek-v4p1-flash-1214` |
+
+Ultra-fast buys ~1.55× wall speedup and ~2.15× token throughput on this workload, which is what makes 24 parallel adversarial attacks per PR affordable in an interactive run. Raw: `eval/results/speed.json`.
+
+### Single-shot test-writer baseline — "why not just ask a model to write a failing test?"
+
+`eval/testwriter.ts` asks one model (Nexus Auto, one turn) to write ONE failing test for each of the same 16 pairs (buggy head vs fixed base), then executes it on both snapshots:
+
+| Approach | Bugs reproduced | Failure modes |
+|---|---|---|
+| Faultline (4 personas, ~18–24 attacks, repair loop, differential filter) | **15 / 16** (3/3 blind) | 1 CLI-target miss |
+| Single-shot test writer (1 turn, 1 test, no repair) | **8 / 16** (2/3 blind) | 7 tests errored (didn't run), 1 failed on both refs |
+
+The ensemble + repair loop + differential filter roughly doubles reproduction while keeping findings verified. Raw: `eval/results/testwriter-results.json`.
+
 
 Re-run it yourself: `pnpm exec tsx eval/run.ts && pnpm exec tsx eval/baseline.ts && pnpm exec tsx eval/report.ts` (uses local git mirrors; set `EVAL_REPO_DIR` if you want a different cache path). Raw per-item results live in `eval/results/`.
 
@@ -145,6 +170,12 @@ pnpm test              # 31 unit tests (verdict matrix, prompts, parsers, store,
 pnpm typecheck && pnpm lint && pnpm build
 pnpm exec tsx scripts/e2e-one-run.ts github.com/honojs/hono/pull/4293   # full pipeline in-process
 pnpm exec tsx scripts/spike-models.ts     # model/router probe (writes eval/results/models.json)
+pnpm exec tsx eval/run.ts                 # gold-set eval (16 historical bug-fix commits)
+pnpm exec tsx eval/baseline.ts            # prose-review baseline on the same pairs
+pnpm exec tsx eval/testwriter.ts          # single-shot test-writer baseline
+pnpm exec tsx eval/cleanpr.ts             # clean/intent-PR alarm study
+pnpm exec tsx eval/speed.ts               # ultra-fast vs standard-tier generation ablation
+pnpm exec tsx eval/report.ts              # aggregate -> eval/results/report.json + table.md
 ```
 
 **Environment variables** (`.env.example`): `FIREWORKS_API_KEY` (server-side only), `E2B_API_KEY`, `GITHUB_TOKEN` (optional, raises GitHub rate limits), `BASE_URL`, `MAX_CONCURRENT_RUNS` (default 4), `RUN_TIMEOUT_MS` (default 300000), `DATA_DIR` (SQLite location, default `./data`), `E2B_TEMPLATE` (default `code-interpreter-v1`).
@@ -166,6 +197,9 @@ pnpm exec tsx scripts/spike-models.ts     # model/router probe (writes eval/resu
 | Attack execution + differential verdicts | **Real, live** | E2B dual sandboxes; every finding has a repro command; `EVIDENCE.md` |
 | Gold-set eval numbers | **Measured** | `eval/results/goldset-results.json`, `eval/results/report.json` (re-runnable) |
 | Baseline comparison (single-model review) | **Measured**, heuristic+manual flag documented in `eval/results/` | `eval/baseline.ts`, `eval/report.ts` |
+| Single-shot test-writer baseline | **Measured** | `eval/testwriter.ts`, `eval/results/testwriter-results.json` |
+| Speed ablation (auto vs standard tier) | **Measured** | `eval/speed.ts`, `eval/results/speed.json` |
+| Clean/intent-PR alarm study | **Measured** (eval design note disclosed) | `eval/cleanpr.ts`, `eval/results/cleanpr-results.json` |
 | Cost figures | **Estimate** (published per-token rates) — labeled "est" in UI | `src/lib/fireworks.ts` price table |
 | tok/s | **Measured** from stream deltas (all generated tokens incl. reasoning) | `src/lib/fireworks.ts:154-221` |
 | Unit tests | Real (`pnpm test`, 31 tests) | `src/lib/__tests__/` |
@@ -175,6 +209,7 @@ pnpm exec tsx scripts/spike-models.ts     # model/router probe (writes eval/resu
 
 See [SECURITY.md](SECURITY.md) for the full review. Highlights:
 - Keys never reach the client bundle (grep-verified); sandboxes receive no secrets; generated code executes only in E2B VMs (5-min deadline, killed on done/failed/deadline, orphans reaped at boot).
+- Server-side `GITHUB_TOKEN` is used read-only for public PR metadata (file contents come from `raw.githubusercontent.com`, zero API quota); for production, use a fine-grained read-only public-repo PAT.
 - Strict PR URL validation (no traversal), sanitized attack file paths, forbidden-import guard on generated tests, prompt-injection hardening (PR text is untrusted data; execution is ground truth).
 - Abuse limits: 2 active runs/IP, 4 global, 20 SSE clients, 10 challenges/run, 1 concurrent challenge/finding, PR size caps, `pnpm audit` clean.
 - Restart safety: unfinished runs marked failed, orphan sandboxes reaped at boot.
@@ -187,7 +222,9 @@ See [SECURITY.md](SECURITY.md) for the full review. Highlights:
 - **Baseline gate**: if the repo's own suite fails on the base ref, findings are labeled `unresolved-baseline` (attribution uncertain).
 - **Public runs, no accounts**: anyone can view run/share pages; do not use private PRs. Rate limits are in-process.
 - **Prompt injection**: a malicious PR could try to steer generation; every reported finding still requires a real failing execution, but attack coverage could be affected.
-- **CLI/large-PR latency**: typical run ~1.5–3 min (install + baseline dominate); large dependency trees take longer. Truncation caps apply above 30 files / 1,500 lines.
+- **Intent-check is heuristic**: the generator excludes behavior the PR title/body says it intends to change (via an `intentCheck` field per attack). On PRs whose intent is vague or unstated, intended changes can still surface as differential failures — we observed this in an exploratory reversed-fix-commit study (`eval/cleanpr.ts`, `eval/results/cleanpr-results.json`); on live PRs with real titles (hono#4293, cookie#300) the verdict was 0 findings.
+- **Run latency**: typical run ~1.5–3 min; generation runs in parallel with sandbox prep and the baseline suite overlaps head-side attacks, so the sandbox install and generation (whichever is slower) dominate. Large dependency trees take longer. Truncation caps apply above 30 files / 1,500 lines.
+- **Router variance**: Nexus Auto occasionally routes a generation turn to a slower model (observed 135–350 tok/s vs ~700–1,030 on the ultra-fast route) or returns empty content for the JSON prompt; a router fallback (`firerouter`) retries once and partial runs are labeled in the HUD.
 - **Sandbox network**: sandboxes need outbound network for npm; generated code is statically barred from network/fs/process imports and runs without secrets in a disposable VM.
 
 **Roadmap**: GitHub Action / CI gating (run on every PR, post findings as checks); multi-language (Python, Go); auto-fix suggestions grounded in the failing repro; richer clustering (embedding-based); team workspaces and billing; a public benchmark built on the eval harness.
