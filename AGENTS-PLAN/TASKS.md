@@ -141,7 +141,8 @@ Do not: require auth or a running server-side job; expose keys or full sandbox l
 Done when: a completed run's `/r/:id` renders logged-out in a fresh browser; OG image references the run.
 Verify: curl + fresh-browser check of a real run link
 
-### T15 — Failure-state hardening and abuse limits
+### T15 — Failure-state hardening and abuse limits ✅
+Note: deadline now sets aborted + kills sandboxes + phases throwIfAborted; boot cleanup fails stale runs and reaps orphan sandboxes (metadata app=faultline); global/IP/SSE caps tested; truncation/baseline/dropout states already wired. 30/30 tests.
 Depends on: T10
 Files: `src/lib/orchestrator.ts`, `sandbox.ts`, `ratelimit.ts`, `src/app/api/**` guards, tests
 Uses: DECISIONS D6/D7/D15/D20

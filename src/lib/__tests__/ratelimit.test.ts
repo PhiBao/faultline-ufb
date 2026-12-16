@@ -6,7 +6,7 @@ import assert from "node:assert/strict";
 
 process.env.DATA_DIR = `/tmp/opencode/faultline-test-rl-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`;
 
-const { tryAcquireRunSlot, releaseRunSlot, tryAcquireSse, releaseSse } = await import("../ratelimit.ts");
+const { tryAcquireRunSlot, releaseRunSlot, tryAcquireSse, releaseSse, registerActiveCounter } = await import("../ratelimit.ts");
 
 test("per-IP active run cap", () => {
   const ip = "10.0.0.1";
@@ -39,4 +39,16 @@ test("SSE client cap", () => {
   releaseSse();
   assert.equal(tryAcquireSse(), true);
   releaseSse();
+});
+
+test("global active cap from store counter refuses new runs", () => {
+  let active = 4; // MAX_CONCURRENT_RUNS default
+  registerActiveCounter(() => active);
+  const r = tryAcquireRunSlot("10.9.9.9");
+  assert.equal(r.ok, false);
+  assert.ok(r.reason?.includes("server busy"));
+  active = 1;
+  assert.equal(tryAcquireRunSlot("10.9.9.9").ok, true);
+  releaseRunSlot("10.9.9.9");
+  registerActiveCounter(() => 0);
 });

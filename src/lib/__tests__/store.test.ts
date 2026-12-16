@@ -114,3 +114,21 @@ test("logs persist in order", () => {
   const logs = store.getLogs(id);
   assert.deepEqual(logs.map((l) => l.text), ["first", "second"]);
 });
+
+test("failStaleRuns marks unfinished runs failed and leaves terminal ones", () => {
+  const a = newId("run");
+  const b = newId("run");
+  const c = newId("run");
+  store.createRun(a, "https://github.com/o/r/pull/10", "o/r", 10, Date.now());
+  store.createRun(b, "https://github.com/o/r/pull/11", "o/r", 11, Date.now());
+  store.createRun(c, "https://github.com/o/r/pull/12", "o/r", 12, Date.now());
+  store.updateRun(a, { status: "executing" });
+  store.updateRun(b, { status: "done" });
+  store.updateRun(c, { status: "failed", error: "earlier failure" });
+  const changed = store.failStaleRuns("server restarted mid-run");
+  assert.ok(changed >= 1);
+  assert.equal(store.getRun(a)?.status, "failed");
+  assert.equal(store.getRun(a)?.error, "server restarted mid-run");
+  assert.equal(store.getRun(b)?.status, "done");
+  assert.equal(store.getRun(c)?.error, "earlier failure");
+});

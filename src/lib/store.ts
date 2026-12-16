@@ -152,6 +152,13 @@ export function getRun(id: string): Run | null {
   return r ? rowToRun(r) : null;
 }
 
+export function failStaleRuns(reason: string): number {
+  const r = db
+    .prepare(`UPDATE runs SET status='failed', error=? WHERE status NOT IN ('done','failed')`)
+    .run(reason);
+  return r.changes;
+}
+
 export function activeRunCount(): number {
   return (countActive.get() as { n: number }).n;
 }

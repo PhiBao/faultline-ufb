@@ -32,6 +32,7 @@ export class ExecSandbox {
       apiKey,
       timeoutMs,
       template: process.env.E2B_TEMPLATE ?? "code-interpreter-v1",
+      metadata: { app: "faultline" },
     });
     return new ExecSandbox(sbx);
   }
@@ -212,4 +213,30 @@ export async function runAttack(
     output,
     ms: r.ms,
   };
+}
+
+/**
+ * Restart safety: kill every sandbox tagged app=faultline. Called once at
+ * server boot — no legitimate runs exist before the first request.
+ */
+export async function reapOrphanSandboxes(): Promise<number> {
+  const apiKey = process.env.E2B_API_KEY;
+  if (!apiKey) return 0;
+  let killed = 0;
+  try {
+    const paginator = Sandbox.list({ apiKey, query: { metadata: { app: "faultline" } } });
+    while (paginator.hasNext) {
+      const items = await paginator.nextItems();
+      for (const info of items) {
+        try {
+          if (await Sandbox.kill(info.sandboxId, { apiKey })) killed++;
+        } catch {
+          // already gone
+        }
+      }
+    }
+  } catch {
+    // E2B unavailable at boot — not fatal
+  }
+  return killed;
 }

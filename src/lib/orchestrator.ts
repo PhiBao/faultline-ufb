@@ -51,9 +51,14 @@ export function emit(runId: string, event: SSEEvent): void {
 export interface RunContext {
   run: Run;
   stats: RunStats;
+  aborted?: boolean;
   prContext?: import("./github").PrContext;
   sandboxes?: { head?: import("./sandbox").ExecSandbox; base?: import("./sandbox").ExecSandbox };
   [key: string]: unknown;
+}
+
+export function throwIfAborted(ctx: RunContext): void {
+  if (ctx.aborted) throw new Error("run aborted at deadline");
 }
 
 export function log(ctx: RunContext, level: LogLine["level"], text: string): void {
@@ -101,7 +106,9 @@ export function startRun(run: Run): void {
   const ctx: RunContext = { run, stats: { ...EMPTY_STATS, models: [] } };
   const deadline = setTimeout(() => {
     if (active.has(run.id)) {
+      ctx.aborted = true;
       failRun(ctx, `run exceeded the ${(timeoutMs / 1000).toFixed(0)}s deadline — sandboxes killed`);
+      void killSandboxes(ctx);
     }
   }, timeoutMs);
 
@@ -136,12 +143,18 @@ async function pipeline(ctx: RunContext): Promise<void> {
   const t0 = Date.now();
   log(ctx, "info", `faultline run started — ${ctx.run.prUrl}`);
 
-  await phaseFetch(ctx); // T06 wires the real GitHub ingest
-  await phaseGenerate(ctx); // T07 wires attack generation
-  await phaseSandboxPrep(ctx); // T08 wires E2B sandboxes
-  await phaseBaseline(ctx); // T08 wires the baseline gate
-  await phaseExecute(ctx); // T08 wires per-attack execution
-  await phaseVerdict(ctx); // T09 wires differential verdicts
+  await phaseFetch(ctx);
+  throwIfAborted(ctx);
+  await phaseGenerate(ctx);
+  throwIfAborted(ctx);
+  await phaseSandboxPrep(ctx);
+  throwIfAborted(ctx);
+  await phaseBaseline(ctx);
+  throwIfAborted(ctx);
+  await phaseExecute(ctx);
+  throwIfAborted(ctx);
+  await phaseVerdict(ctx);
+  throwIfAborted(ctx);
 
   ctx.stats.wallMs = Date.now() - t0;
   persistStats(ctx);
@@ -373,6 +386,7 @@ async function phaseExecute(ctx: RunContext): Promise<void> {
   log(ctx, "info", `executing ${attacks.length} attacks against PR head and base (concurrency ${EXEC_CONCURRENCY})…`);
 
   const results = await mapLimit(attacks, EXEC_CONCURRENCY, async (attack) => {
+    throwIfAborted(ctx);
     let head = await runAttack(headSbx, attack.testFile, attack.testCode, pr.runner);
     let base = await runAttack(baseSbx, attack.testFile, attack.testCode, pr.runner);
 
@@ -468,4 +482,23 @@ async function phaseVerdict(ctx: RunContext): Promise<void> {
     "info",
     `verdicts: ${ctx.stats.findings} broken · ${ctx.stats.survivors} survived · ${ctx.stats.preexisting} preexisting · ${ctx.stats.errored} errored`,
   );
+}
+
+// ---- boot cleanup (restart safety) ----
+const BOOT_FLAG = "__faultline_boot_cleanup__";
+const g = globalThis as unknown as Record<string, boolean>;
+if (!g[BOOT_FLAG]) {
+  g[BOOT_FLAG] = true;
+  try {
+    const stale = store.failStaleRuns("server restarted mid-run — run did not finish");
+    if (stale > 0) console.log(`[faultline] marked ${stale} stale run(s) failed after restart`);
+  } catch {
+    // store not ready
+  }
+  void import("./sandbox")
+    .then((m) => m.reapOrphanSandboxes())
+    .then((n) => {
+      if (n > 0) console.log(`[faultline] reaped ${n} orphaned sandbox(es) at boot`);
+    })
+    .catch(() => {});
 }
