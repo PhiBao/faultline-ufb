@@ -21,7 +21,7 @@ async function runRouter(modelId: string, pr: Awaited<ReturnType<typeof buildPai
           messages: buildRolePrompt(role, pr),
           maxTokens: 12000,
           temperature: 0.8,
-          reasoningEffort: "none",
+          reasoningEffort: "low",
         },
         validateDrafts,
       );

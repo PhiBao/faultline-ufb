@@ -329,8 +329,8 @@ export async function callJson<T>(
       jsonMode: attempt === 0,
       temperature: attempt === 0 ? opts.temperature : 0.2,
       // Empty output usually means reasoning consumed the token budget:
-      // retry with low effort and a larger budget.
-      reasoningEffort: attempt === 0 ? opts.reasoningEffort : "low",
+      // retry with reasoning OFF and a larger budget (fast + reliable).
+      reasoningEffort: attempt === 0 ? opts.reasoningEffort : "none",
       maxTokens: attempt === 0 ? opts.maxTokens : Math.min(20000, Math.round((opts.maxTokens ?? 4096) * 1.6)),
     });
     lastRaw = r.text;
