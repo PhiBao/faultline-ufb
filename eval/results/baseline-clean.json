@@ -1,0 +1,12 @@
+{
+  "pr": "honojs/hono#4293",
+  "faultlineVerdict": {
+    "attacks": 18,
+    "survived": 18,
+    "findings": 0
+  },
+  "baselineFindings": [],
+  "baselineCount": 0,
+  "costUsd": 0.00473,
+  "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+}

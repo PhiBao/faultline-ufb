@@ -179,7 +179,7 @@ export function attackCommand(testFile: string, runner: string | null): string {
     case "node:test":
       return `node --experimental-strip-types --test ${testFile}`;
     default:
-      return `npx vitest run ${testFile} --reporter=basic --coverage.enabled=false`;
+      return `npx vitest run ${testFile} --reporter=dot --coverage.enabled=false`;
   }
 }
 

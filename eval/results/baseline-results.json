@@ -6,12 +6,12 @@
       "findings": [
         {
           "file": "index.js",
-          "description": "buildPatternSlug no longer discards combining marks that follow a removed character when `transliterate: false`. Previously the pattern was `(?:[^<negation>]\\p{M}*)+`, so a removed character plus any trailing combining marks (e.g. an emoji followed by a variation selector like U+FE0F, or a symbol followed by a combining mark) were consumed together and replaced by the separator. Now the pattern is just `[^<negation>]+`, and since `\\p{M}` is part of the negation set, those marks are never matched and survive into the output. For example, `slugify('❤️', {transliterate: false})` previously produc"
+          "description": "With `transliterate: false`, `buildPatternSlug` no longer appends `\\p{M}*` to the removal pattern (it changed from `(?:[^…]\\p{M}*)+` to `[^…]+`). Because `\\p{M}` is included in the negation set when transliteration is disabled, combining marks are never matched by `[^…]`, so they are no longer discarded along with a preceding removed character. Inputs like an emoji followed by a variation selector (e.g. `😀️`) or punctuation followed by a combining mark previously had the mark stripped together with the removed character; now the removed character is dropped but the orphaned combining mark/var"
         }
       ],
-      "costUsd": 0.00346,
-      "tokPerSec": 838.9,
-      "wallMs": 9096,
+      "costUsd": 0.00398,
+      "tokPerSec": 1142,
+      "wallMs": 2627,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "slugify-options-undefined": {
@@ -20,16 +20,24 @@
       "findings": [
         {
           "file": "index.js",
-          "description": "The options merge no longer filters out `undefined` values (`...options` replaced the `Object.fromEntries(...filter(([, value]) => value !== undefined))` logic). Previously an explicitly-`undefined` option fell back to its default; now it overwrites the default with `undefined`, changing behavior for valid calls. Examples: `slugify('foo bar', {separator: undefined})` returned `'foo-bar'` before and now returns `'fooundefinedbar'` (the pattern replacement function returns `undefined`, which `String#replace` stringifies, and `removeMootSeparators` is skipped because `options.separator` is falsy)"
+          "description": "The options merge no longer filters out `undefined` values (`...options` replaced the `Object.fromEntries(...filter(value !== undefined))` logic). Callers that pass an explicit `undefined` for an option now override the default instead of falling back to it. For example, `slugify('foo bar', {separator: undefined})` previously used `'-'` and returned `'foo-bar'`; now `options.separator` is `undefined`, so the replacement callback returns `undefined`, which `String.prototype.replace` stringifies, producing `'undefined'` (and `removeMootSeparators` is skipped)."
         },
         {
           "file": "index.js",
-          "description": "Because `undefined` options are no longer replaced by defaults, passing `{preserveCharacters: undefined}` now throws a `TypeError` in `buildPatternSlug` (`for (const character of options.preserveCharacters)` iterates `undefined`), and passing `{customReplacements: undefined}` now throws a `TypeError` when spreading `...options.customReplacements` into the `Map` (or iterating it in the non-transliterating branch). Both calls previously worked and used the empty-array defaults."
+          "description": "Because `undefined` now overrides defaults, `slugify('fooBar', {decamelize: undefined})` no longer decamelizes (default was `true`), and `slugify('FooBar', {lowercase: undefined})` no longer lowercases (default was `true`), also widening the negation set in `buildPatternSlug` to keep `A-Z`. Similarly `{transliterate: undefined}` now takes the non-transliterating branch instead of the default `true`."
+        },
+        {
+          "file": "index.js",
+          "description": "Passing `{preserveCharacters: undefined}` now throws `TypeError: options.preserveCharacters is not iterable` in `buildPatternSlug`, whereas before the default `[]` was used and the call succeeded."
+        },
+        {
+          "file": "index.js",
+          "description": "Passing `{customReplacements: undefined}` now throws `TypeError` when spreading `...options.customReplacements` into the `Map` (and in the non-transliterating `for...of` loop), whereas before the default `[]` was used and the call succeeded."
         }
       ],
-      "costUsd": 0.00319,
-      "tokPerSec": 874.3,
-      "wallMs": 2636,
+      "costUsd": 0.0028,
+      "tokPerSec": 647.6,
+      "wallMs": 2736,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "slugify-backslash": {
@@ -38,16 +46,12 @@
       "findings": [
         {
           "file": "index.js",
-          "description": "The new `string = string.replaceAll('\\\\', '')` unconditionally deletes every backslash from the slug, so inputs that previously kept backslashes now lose them. For example, `slugify('a\\\\b', {preserveCharacters: ['\\\\']})` previously returned `a\\\\b` and now returns `ab`; likewise a `customReplacements` entry whose replacement value contains a backslash (e.g. `[['x', '\\\\']]`) is now silently stripped."
-        },
-        {
-          "file": "index.js",
-          "description": "Using a backslash as the separator is now broken: `slugify('foo bar', {separator: '\\\\'})` previously produced `foo\\\\bar`, but the new stripping pass removes the inserted separators and returns `foobar`, merging words together."
+          "description": "The new `string = string.replaceAll('\\\\', '')` unconditionally deletes every backslash from the slug, which breaks valid configurations that intentionally produce backslashes. For example, `slugify('foo bar', {separator: '\\\\'})` previously returned `foo\\bar` but now returns `foobar` (all separators are removed). Likewise, `slugify('a\\\\b', {preserveCharacters: ['\\\\']})` previously preserved the backslash (`a\\b`) and now returns `ab`, and `customReplacements` whose replacement value contains a backslash (e.g. `[['x', '\\\\']]`) previously kept it in the output but now have it stripped."
         }
       ],
-      "costUsd": 0.00217,
-      "tokPerSec": 765.6,
-      "wallMs": 6062,
+      "costUsd": 0.00285,
+      "tokPerSec": 942.4,
+      "wallMs": 2233,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "slugify-preserve-translit": {
@@ -56,12 +60,12 @@
       "findings": [
         {
           "file": "index.js",
-          "description": "buildPatternSlug now builds the slug regex with the `v` flag when `transliterate: false` (previously `u`). In `v` mode, character classes require escaping of additional characters that `escape-string-regexp` does not escape (notably `/`, and double punctuators such as `&&`, `!!`, `##`, `%%`, `,,`, `::`, `;;`, `<<`, `==`, `>>`, `@@`, `~~`). As a result, valid inputs that previously worked now throw a SyntaxError at regex construction, e.g. `slugify('foo/bar', {transliterate: false, preserveCharacters: ['/']})` or `slugify('a!b', {transliterate: false, preserveCharacters: ['!', '!']})`. Addition"
+          "description": "buildPatternSlug now builds the slug-stripping regex with the `v` flag when `transliterate: false` (previously `u`). `escapeStringRegexp` does not escape `/` or reserved double punctuators (`&&`, `!!`, `##`, `$$`, `%%`, `**`, `++`, `,,`, `..`, `::`, `;;`, `<<`, `==`, `>>`, `??`, `@@`, `^^`, `~~`), all of which are syntax errors inside a `v`-mode character class. Consequently, valid calls that previously worked now throw a SyntaxError when constructing the regex, e.g. `slugify('a/b', {transliterate: false, preserveCharacters: ['/']})`, `slugify('a&&b', {transliterate: false, preserveCharacters:"
         }
       ],
-      "costUsd": 0.00618,
-      "tokPerSec": 867.3,
-      "wallMs": 5326,
+      "costUsd": 0.0066,
+      "tokPerSec": 735,
+      "wallMs": 10542,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "slugify-locale": {
@@ -70,12 +74,12 @@
       "findings": [
         {
           "file": "index.js",
-          "description": "The lowercase step now applies `toLocaleLowerCase(options.locale)` even when `transliterate` is true (the default), whereas before it only used the locale when transliteration was disabled. With a locale such as `'tr'` (or `'az'`, `'lt'`, etc.), locale-aware lowercasing produces non-ASCII characters (e.g. `I` → `ı`), but `buildPatternSlug` still builds an ASCII-only pattern (`[^a-z\\d]+`) when transliteration is enabled, so those characters are replaced by the separator and then stripped. For example, `slugify('Istanbul', {locale: 'tr'})` previously returned `'istanbul'` and now returns `'stanb"
+          "description": "The lowercase step no longer restricts locale-aware lowercasing to the non-transliterating branch: it changed from `options.locale && !options.transliterate ? toLocaleLowerCase(locale) : toLowerCase()` to `options.locale ? toLocaleLowerCase(locale) : toLowerCase()`. With the default `transliterate: true` and a locale such as `'tr'`, the previously ASCII transliterated string is now lowercased with locale rules, producing non-ASCII characters (e.g. `I` → `ı`). Since `buildPatternSlug` only permits `a-z`, `A-Z`, and digits when transliterating, those characters are then stripped, so e.g. `slugif"
         }
       ],
-      "costUsd": 0.00292,
-      "tokPerSec": 715.8,
-      "wallMs": 2536,
+      "costUsd": 0.00216,
+      "tokPerSec": 417.8,
+      "wallMs": 2920,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "slugify-counter": {
@@ -98,16 +102,16 @@
       "findings": [
         {
           "file": "index.browser.js",
-          "description": "In `customRandom`'s power-of-two branch, `let j = (size |= 0)` was changed to `let j = size`, removing the integer coercion of `size`. For a fractional size (e.g. `customAlphabet(urlAlphabet)(5.5)` or `customRandom(alphabet, 5.5, random)` with a power-of-two alphabet), the loop index `j` is now fractional, so `bytes[j]` is `undefined` (typed-array fractional index) and `undefined & mask` yields `0`, producing an ID of `ceil(size)` copies of `alphabet[0]` instead of `floor(size)` random characters. Before, `size |= 0` truncated the size and indexed valid bytes. This also affects `customAlphabet"
+          "description": "In customRandom's power-of-two branch, `let j = (size |= 0)` was changed to `let j = size`, dropping the integer coercion. For a non-integer size such as `gen(5.5)`, `j` is now fractional, so `bytes[j]` is `undefined`, `undefined & mask` is 0, and the loop appends `alphabet[0]` repeatedly until `id.length >= size`. Before, `size |= 0` truncated to 5 and the call returned 5 random characters; now it returns 6 copies of the first alphabet character. The uncoerced `size` is also passed to `getRandom`, so a custom getRandom receives a non-integer length."
         },
         {
           "file": "index.js",
-          "description": "In `customRandom`'s power-of-two branch, `let i = (size |= 0)` was changed to `let i = size`, removing the integer coercion of `size`. For a fractional size (e.g. `customRandom(alphabet, 5.5, random)` with a power-of-two alphabet, or `customAlphabet` fallback path with a non-integer size), the loop index `i` is fractional, so `bytes[i]` is `undefined` and `undefined & mask` is `0`, returning `ceil(size)` copies of `alphabet[0]` instead of `floor(size)` random characters as before. Additionally, `size` is no longer coerced once, so `id.length >= size` now compares against the original value (an"
+          "description": "In customRandom's power-of-two branch, `let i = (size |= 0)` was changed to `let i = size`, dropping the integer coercion. For a non-integer size such as `gen(5.5)`, `i` is now fractional, so `bytes[i]` is `undefined`, `undefined & mask` is 0, and the loop appends `alphabet[0]` repeatedly until `id.length >= size`. Before, `size |= 0` truncated to 5 and the call returned 5 random characters; now it returns 6 copies of the first alphabet character. The uncoerced `size` is also passed to `getRandom`, so a custom getRandom receives a non-integer length."
         }
       ],
-      "costUsd": 0.00727,
-      "tokPerSec": 885.1,
-      "wallMs": 5400,
+      "costUsd": 0.00524,
+      "tokPerSec": 714.9,
+      "wallMs": 21990,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "nanoid-byte-request": {
@@ -115,17 +119,17 @@
       "note": "size customRandom's byte request from the ID length",
       "findings": [
         {
-          "file": "index.browser.js",
-          "description": "`step` is now computed once at generator-creation time from `defaultSize` instead of from the requested `size` on each call. If the generator is created with a falsy/zero `defaultSize` (e.g. `customAlphabet('abc', 0)` or `customRandom(alphabet, 0, getRandom)`) and then invoked with an explicit positive size like `gen(10)`, `step` becomes `0`, so `getRandom(0)` returns an empty array and the `while (true)` loop never terminates (previously `step` was derived from the passed `size` and the call succeeded). Likewise, `customRandom(alphabet, undefined, getRandom)(10)` now yields `step = NaN`, prod"
+          "file": "index.js",
+          "description": "In `customRandom`, `step` is now computed once from `defaultSize` instead of per-call from the requested `size`. When `defaultSize` is 0 (e.g. `customAlphabet(alphabet, 0)` on the fallback path for non-string/over-256/non-latin1 alphabets, or a direct `customRandom(alphabet, 0, random)` call) and the returned generator is then invoked with an explicit positive size like `gen(5)`, `step` becomes 0, so `getRandom(0)` returns an empty buffer and the `while (true)` loop spins forever. Before the change, `step` was derived from the actual `size` and the call returned a valid ID. Similarly, a negati"
         },
         {
-          "file": "index.js",
-          "description": "Same regression: `step` is hoisted out of the returned closure and computed from `defaultSize` rather than the per-call `size`. Creating a generator with `defaultSize` of `0` or `undefined` (e.g. `customAlphabet('abc', 0)` then calling `gen(10)`, or `customRandom(alphabet, undefined, getRandom)(10)`) now produces `step` of `0`/`NaN`, so `getRandom(step)` returns an empty buffer and the `while (true)` loop spins forever; previously `step` was computed from the requested `size` and the call returned a valid ID. Calls with `size > defaultSize` also now require many more `getRandom` invocations."
+          "file": "index.browser.js",
+          "description": "In `customRandom`, `step` is now computed once from `defaultSize` instead of per-call from the requested `size`. When `defaultSize` is 0 (e.g. `customRandom(alphabet, 0, getRandom)` or `customAlphabet(alphabet, 0)` for a non-power-of-two alphabet) and the returned generator is invoked with an explicit positive size like `gen(5)`, `step` is 0, so `getRandom(0)` returns an empty array and the `while (true)` loop never terminates. Before the change, `step` was computed from the actual `size` and the call returned a valid ID. A negative `defaultSize` likewise yields a negative `step`, causing `get"
         }
       ],
-      "costUsd": 0.00354,
-      "tokPerSec": 801.7,
-      "wallMs": 10627,
+      "costUsd": 0.00494,
+      "tokPerSec": 742.6,
+      "wallMs": 4628,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "nanoid-cli-fractional": {
@@ -134,12 +138,12 @@
       "findings": [
         {
           "file": "bin/nanoid.js",
-          "description": "The size validation was weakened from `!Number.isInteger(size)` to `Number.isNaN(size)`. Previously, non-integer positive values such as `nanoid -s 1.5` or `nanoid -s 2.5` were rejected with 'Size must be positive integer' (exit code 1). Now they pass validation and proceed to generate an ID, so the CLI no longer errors on these inputs. Additionally, `-s Infinity` (Number('Infinity') is not NaN and not <= 0) now passes validation where it previously errored; with `--alphabet` this can cause `customAlphabet`'s `while (i--)` loop to never terminate for non-integer sizes, hanging the process."
+          "description": "Replacing `!Number.isInteger(size)` with `Number.isNaN(size)` means non-integer sizes are no longer rejected. Inputs like `nanoid -s 1.5` (or `-s 0.5`, `-s Infinity`, `-s 1e-1`) previously exited with 'Size must be positive integer'; now they pass validation and are passed to `nanoid(size)` / `customAlphabet(alphabet, size)`, whose generation loop uses `while (size--)`. For fractional sizes this loop never terminates (e.g. 1.5 -> 0.5 -> -0.5 -> ... all truthy), so the CLI hangs forever instead of erroring."
         }
       ],
-      "costUsd": 0.0045,
-      "tokPerSec": 1501.4,
-      "wallMs": 3627,
+      "costUsd": 0.00138,
+      "tokPerSec": 1225.7,
+      "wallMs": 2987,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "nanoid-cli-alphabet": {
@@ -148,12 +152,16 @@
       "findings": [
         {
           "file": "bin/nanoid.js",
-          "description": "The `--alphabet`/`-a` validation (`if (!alphabet || alphabet.length > 256) error(...)`) was removed. Previously, `nanoid -a` with a missing value or `nanoid -a \"\"` exited with \"Alphabet must contain from 1 to 256 symbols\"; now `alphabet` is `undefined`/`''` (falsy), so the `if (alphabet)` branch is skipped and the CLI silently prints a default-alphabet `nanoid(size)` instead of erroring. Likewise, an alphabet longer than 256 characters no longer errors and instead silently generates IDs using only the first 256 characters (since `customAlphabet` masks bytes to 0-255)."
+          "description": "Removing the alphabet validation means `nanoid -a \"\"` (or `nanoid -a` with no value) no longer exits with 'Alphabet must contain from 1 to 256 symbols'. Since the empty/undefined alphabet is falsy, the `if (alphabet)` branch is skipped and the CLI silently prints a default-alphabet nanoid instead of failing."
+        },
+        {
+          "file": "bin/nanoid.js",
+          "description": "Alphabets longer than 256 symbols are no longer rejected; `nanoid -a <257+ chars>` previously errored out, but now passes the oversized alphabet straight to `customAlphabet`, producing (biased) output instead of the expected error."
         }
       ],
-      "costUsd": 0.00326,
-      "tokPerSec": 880.2,
-      "wallMs": 3208,
+      "costUsd": 0.00134,
+      "tokPerSec": 652.7,
+      "wallMs": 3321,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "cookie-boolean-attrs": {
@@ -162,20 +170,16 @@
       "findings": [
         {
           "file": "src/index.ts",
-          "description": "stringifySetCookie now always calls the configured `encode` function on empty/undefined cookie values (`enc(cookie.value || \"\")`). Previously, falsy values (`undefined` or `\"\"`) skipped encoding and produced an empty value. With a custom `encode` option, `stringifySetCookie({ name: 'a', value: undefined }, { encode })` or `value: ''` now invokes `encode('')`, which can throw or return a non-empty string, changing the serialized output."
+          "description": "stringifySetCookie now calls the custom `encode` function on empty or undefined cookie values (`enc(cookie.value || \"\")`), whereas before it skipped encoding and used `\"\"`. With a custom encoder that throws or returns non-empty output for `\"\"`, previously working calls like `stringifySetCookie('foo', '')` or `stringifySetCookie({ name: 'foo', value: undefined })` now throw or produce a different cookie value."
         },
         {
           "file": "src/index.ts",
-          "description": "parseSetCookie no longer recognizes boolean attributes when they include an `=` value. Previously `parseSetCookie('foo=bar; HttpOnly=1')` set `httpOnly: true` (and similarly for `Secure=...` and `Partitioned=...`). After the change, the `eqIdx !== -1` branch only handles value-bearing attributes, so these boolean flags are ignored."
-        },
-        {
-          "file": "src/index.ts",
-          "description": "parseSetCookie no longer creates `domain`/`path` properties for attributes without an `=` value. Previously `parseSetCookie('foo=bar; Domain')` produced `{ domain: undefined }` (property present), while now the property is absent, changing `'domain' in result` and `Object.keys(result)` behavior."
+          "description": "parseSetCookie no longer recognizes boolean attributes (`HttpOnly`, `Secure`, `Partitioned`) when they are written with an `=` sign, e.g. `foo=bar; HttpOnly=1` or `foo=bar; Secure=`. Before, the switch on attribute name set the flag regardless of whether a value was present; now the `eqIdx !== -1` branch only handles value-bearing attributes, so these flags are silently dropped."
         }
       ],
-      "costUsd": 0.00724,
-      "tokPerSec": 705.2,
-      "wallMs": 5384,
+      "costUsd": 0.00907,
+      "tokPerSec": 670.7,
+      "wallMs": 23368,
       "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     },
     "hono-replace-url-param": {
@@ -237,6 +241,94 @@
     "hono-router-backreference": {
       "id": "hono-router-backreference",
       "error": "Error: model did not return valid JSON after retry: Unexpected end of JSON input"
+    },
+    "hono-jwt-b64sig": {
+      "id": "hono-jwt-b64sig",
+      "note": "throw JwtTokenInvalid when the signature is not valid base64",
+      "findings": [
+        {
+          "file": "src/utils/jwt/jwt.ts",
+          "description": "In `verify`, the try/catch around `decodeBase64Url(tokenParts[2])` was removed. Previously, a token whose signature segment is not valid base64url (e.g. contains invalid characters or bad padding) caused `decodeBase64Url` to throw and was converted into `JwtTokenInvalid`. Now the raw error from `decodeBase64Url` propagates instead, so callers that catch `JwtTokenInvalid` (or rely on the documented JWT error types) will no longer handle malformed-signature tokens as before."
+        }
+      ],
+      "costUsd": 0.00224,
+      "tokPerSec": 1460.3,
+      "wallMs": 1397,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    "hono-accept-neg-q": {
+      "id": "hono-accept-neg-q",
+      "note": "clamp a negative q to 0, not 1",
+      "findings": [
+        {
+          "file": "src/utils/accept.ts",
+          "description": "parseQuality now returns 1 for any finite negative q value (e.g. `text/html;q=-0.5`), whereas before it returned 0. Previously negative q values were clamped to the lowest quality (0); now they are clamped to the highest (1), so such entries are treated as top priority and sorted first instead of last."
+        }
+      ],
+      "costUsd": 0.00212,
+      "tokPerSec": 791.2,
+      "wallMs": 12309,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    "hono-accept-q-case": {
+      "id": "hono-accept-q-case",
+      "note": "treat the q parameter name as case-insensitive",
+      "findings": [
+        {
+          "file": "src/utils/accept.ts",
+          "description": "The change removes the case-insensitive fallback for the quality parameter: previously `parseAccept` read `accept.params.q ?? accept.params.Q`, now it only reads `accept.params.q`. Headers using the uppercase spelling (e.g. `text/html;Q=0.5, application/json;q=0.9`) previously yielded q=0.5 for the first entry and sorted accordingly; now the `Q` parameter is ignored, so that entry gets the default q=1 and is ordered/weighted differently."
+        }
+      ],
+      "costUsd": 0.00187,
+      "tokPerSec": 521.5,
+      "wallMs": 7587,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    "hono-linear-empty-seg": {
+      "id": "hono-linear-empty-seg",
+      "note": "don't match an empty path segment as a param",
+      "findings": [
+        {
+          "file": "src/router/linear-router/router.ts",
+          "description": "The empty-segment guard (`if (endValuePos === pos + 1) continue ROUTES_LOOP`) in the `:label` branch was removed and replaced with a check that only fires when no further slash exists and `pos + 1 === path.length`. As a result, paths containing an empty segment that is the final segment (e.g. `//` or `/u//`) now match `:label` routes with an empty-string param value, whereas before they were rejected. For example, with route `/:label`, path `//` previously produced no match but now matches with `label === ''`; with route `/:label/:label2`, path `/u//` previously produced no match but now match"
+        }
+      ],
+      "costUsd": 0.00529,
+      "tokPerSec": 788.7,
+      "wallMs": 8576,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    "hono-aws-binary-xml": {
+      "id": "hono-aws-binary-xml",
+      "note": "treat binary +xml archive media types as binary",
+      "findings": [
+        {
+          "file": "src/adapter/aws-lambda/handler.ts",
+          "description": "The `i` (case-insensitive) flag was removed from the regex in `defaultIsContentTypeBinary`. Previously content types with uppercase/mixed-case text types (e.g. `Text/Plain`, `APPLICATION/JSON`, `text/HTML`) were recognized as non-binary and returned as plain text. Now they no longer match the regex, so `defaultIsContentTypeBinary` returns `true` and those responses are base64-encoded, changing the response body/`isBase64Encoded` behavior for valid inputs."
+        },
+        {
+          "file": "src/adapter/aws-lambda/handler.ts",
+          "description": "The explicit special-case returning `true` for `application/vnd.apple.installer+xml` and `application/vnd.mozilla.xul+xml` was removed. Previously these were treated as binary (base64-encoded). Now they match the `+xml` branch of the regex and are treated as text, so responses with these content types are no longer base64-encoded, a behavioral regression."
+        }
+      ],
+      "costUsd": 0.00552,
+      "tokPerSec": 693.3,
+      "wallMs": 11580,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
+    },
+    "nanoid-zero-size-browser": {
+      "id": "nanoid-zero-size-browser",
+      "note": "0-size browser customAlphabet",
+      "findings": [
+        {
+          "file": "index.browser.js",
+          "description": "The `if (!size) return ''` guard was removed from the function returned by `customRandom`. Previously, calling the generated function with a falsy size (e.g. `0`, `null`, `NaN`, or `''`) returned an empty string; now the loop runs and returns a 1-character ID (since `id.length >= size` is satisfied after the first character). This is a behavioral regression for valid inputs like `customAlphabet('abc')(0)` or `customRandom(...)(0)`."
+        }
+      ],
+      "costUsd": 0.00104,
+      "tokPerSec": 730.8,
+      "wallMs": 2321,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast"
     }
   }
 }

@@ -15,7 +15,7 @@ test("baselineCommand picks the repo runner", () => {
 test("attackCommand runs one file in isolation", () => {
   assert.equal(
     attackCommand("faultline-attacks/x.faultline.test.ts", "vitest"),
-    "npx vitest run faultline-attacks/x.faultline.test.ts --reporter=basic --coverage.enabled=false",
+    "npx vitest run faultline-attacks/x.faultline.test.ts --reporter=dot --coverage.enabled=false",
   );
   assert.equal(
     attackCommand("faultline-attacks/x.faultline.test.ts", "jest"),

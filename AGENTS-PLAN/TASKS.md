@@ -132,7 +132,7 @@ Do not: let the model edit verdicts directly — only a re-run of real attacks c
 Done when: challenging a finding either defends it with quoted code or triggers a real re-attack whose result updates the card.
 Verify: manual on a real run (both paths exercised)
 
-### T14 — Public share pages
+### T14 — Public share pages ✅
 Depends on: T12
 Files: `src/app/r/[id]/page.tsx`, OG metadata
 Uses: DESIGN.md screen 3
@@ -188,7 +188,7 @@ Do not: claim anything the eval doesn't show; skip the mocked/labeled verificati
 Done when: README renders correctly, all links resolve logged-out, sponsor map links to real lines.
 Verify: link-check pass (script or manual) from logged-out browser
 
-### T20 — Identity polish + anti-slop review
+### T20 — Identity polish + anti-slop review (in progress — OG image, apple icon, landing/run copy fixes, withdrawn-aware verdict; final pass at T22)
 Depends on: T11, T14
 Files: `public/favicon*`, `public/og.png`, wordmark SVG, `src/app/**` (polish pass)
 Uses: DESIGN.md identity + anti-slop rules
@@ -197,7 +197,8 @@ Do not: add decoration to fix a hierarchy problem; ship purple/rounded/glass any
 Done when: checklist in task notes all-green; favicon shows in browser chrome; OG preview renders.
 Verify: visual checklist + `pnpm build`
 
-### T21 — Deploy to Fly.io
+### T21 — Deploy to Fly.io ✅
+Note: app faultline-ufb on Fly (iad, shared-cpu-2x/4gb, volume faultline_data at /data). Dockerfile multi-stage with Next standalone; secrets set via fly secrets; live smoke run hono#4293 completed done in 168s (18 survived, 0 findings). Boot reaper scoped by host metadata; per-IP slots released on finish; error persisted on failed runs.
 Depends on: T10 (earliest possible; ideally right after T10, before UI completion)
 Files: `fly.toml`, `Dockerfile` (Next standalone), deploy notes
 Uses: DECISIONS D19

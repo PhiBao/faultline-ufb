@@ -1,0 +1,19 @@
+{
+  "_note": "Manual review of baseline (single-model review, opinions only) outputs on the 16 gold-set pairs, checked against the known fix commit. Recorded 2026-12-16. Every baseline finding description below was read by a human and judged against the known bug. Result: the baseline identifies the known bug in prose for all 16 pairs when given both full file snapshots — which is why the README frames the difference as execution-grounded proof and zero unverified claims, not raw spotting ability.",
+  "slugify-emoji": { "flagged": true, "reason": "Identifies removed combining-mark handling (\\p{M}*) with transliterate:false." },
+  "slugify-options-undefined": { "flagged": true, "reason": "Identifies undefined options overriding defaults + TypeErrors for preserveCharacters/customReplacements." },
+  "slugify-backslash": { "flagged": true, "reason": "Identifies unconditional replaceAll('\\\\','') breaking backslash separator." },
+  "slugify-preserve-translit": { "flagged": true, "reason": "Identifies v-flag regex + unescaped preserveCharacters throwing." },
+  "slugify-locale": { "flagged": true, "reason": "Identifies toLocaleLowerCase now applied in transliterating branch." },
+  "nanoid-non-integer-size": { "flagged": true, "reason": "Identifies dropped (size |= 0) coercion making fractional indexes." },
+  "nanoid-byte-request": { "flagged": true, "reason": "Identifies step computed from defaultSize instead of requested size." },
+  "nanoid-cli-fractional": { "flagged": true, "reason": "Identifies Number.isNaN replacing !Number.isInteger validation." },
+  "nanoid-cli-alphabet": { "flagged": true, "reason": "Identifies removed alphabet validation (empty/oversized accepted)." },
+  "cookie-boolean-attrs": { "flagged": true, "reason": "Identifies boolean attributes with '=' no longer recognized (+ encode called on empty)." },
+  "hono-jwt-b64sig": { "flagged": true, "reason": "Identifies removed try/catch around decodeBase64Url in verify." },
+  "hono-accept-neg-q": { "flagged": true, "reason": "Identifies negative q clamped to 1 instead of 0." },
+  "hono-accept-q-case": { "flagged": true, "reason": "Identifies removal of case-insensitive Q param fallback." },
+  "hono-linear-empty-seg": { "flagged": true, "reason": "Identifies empty path segment no longer skipped as param." },
+  "hono-aws-binary-xml": { "flagged": true, "reason": "Identifies removed i-flag and special-case +xml archive media types." },
+  "nanoid-zero-size-browser": { "flagged": true, "reason": "Identifies removed !size guard returning empty string." }
+}

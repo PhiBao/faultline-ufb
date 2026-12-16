@@ -176,7 +176,51 @@
     },
     "nanoid-non-integer-size": {
       "id": "nanoid-non-integer-size",
-      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+      "repo": "ai/nanoid",
+      "fixSha": "0b2cec58ffd5ddc45978bf75a3bab46f53c76128",
+      "blind": false,
+      "note": "non-integer size in customRandom",
+      "reproduced": true,
+      "regressionAttacks": 11,
+      "clusters": [
+        {
+          "title": "index-customRandom-fractional-size-1.5-truncates",
+          "duplicates": 6,
+          "signature": "name: '…'",
+          "crashHead": "ndom-fractional-size-1-5-truncates.faultline.test.ts:7:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.176658",
+          "testFile": "index-customrandom-fractional-size-1-5-truncates.faultline.test.ts"
+        },
+        {
+          "title": "browser-customRandom-fractional-size-1.5-truncates",
+          "duplicates": 5,
+          "signature": "name: '…'",
+          "crashHead": "ndom-fractional-size-1-5-truncates.faultline.test.ts:7:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.786054",
+          "testFile": "browser-customrandom-fractional-size-1-5-truncates.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 12,
+        "runnable": 11,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 1
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "browser-custom-random-fractional-size-abcdefgh",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/browser-custom-random-fractional-size-abcdefgh.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: browser-custom-random-fractional-size-abcdefgh.faultline.test.ts\nnot ok 1 - browser-custom-random-fractional-size-abcdefgh.faultline.test.ts\n  ---\n  duration_ms: 51.411256\n  location: '/home/user/repo/browser-custom-random-fractional-size-abcdefgh.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.009057",
+          "base": "me/user/repo/browser-custom-random-fractional-size-abcdefgh.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 67.196432"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 736.2,
+      "costUsd": 0.05232,
+      "tokensIn": 20547,
+      "tokensOut": 29746,
+      "wallMs": 149216
     },
     "slugify-counter": {
       "id": "slugify-counter",
@@ -520,15 +564,225 @@
     },
     "hono-jwt-b64sig": {
       "id": "hono-jwt-b64sig",
-      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+      "repo": "honojs/hono",
+      "fixSha": "52febbcc30bc509d5e4987577e63906fe08fc471",
+      "blind": false,
+      "note": "throw JwtTokenInvalid when the signature is not valid base64",
+      "reproduced": true,
+      "regressionAttacks": 16,
+      "clusters": [
+        {
+          "title": "verify-signature-invalid-char",
+          "duplicates": 10,
+          "signature": "assertionerror: expected error to be instance of jwttokeninvalid",
+          "crashHead": "acter throws JwtTokenInvali…\n    \u001b[90m  6|\u001b[39m   \u001b[35mconst\u001b[39m token \u001b[33m=\u001b[39m \u001b[32m'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.e30.!'\u001b[39m\n    \u001b[90m  7|\u001b[39m   await expect(verify(token, 'secret', 'HS256')).rejects.toThrow(JwtTo…\n    \u001b[90m   |\u001b[39m                                                 \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/jwt/verify-signature-invalid-char.faultline.test.ts"
+        },
+        {
+          "title": "invalid-sig-bang",
+          "duplicates": 6,
+          "signature": "assertionerror: expected domexception{ stack: '…' } to be an instance of jwttokeninvalid",
+          "crashHead": "erify\u001b[39m(\u001b[32m`\u001b[39m\u001b[36m${\u001b[39mheader\u001b[36m}\u001b[39m\u001b[32m.\u001b[39m\u001b[36m${\u001b[39mpayload\u001b[36m}\u001b[39m\u001b[32m.!!!`\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'secret-key'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'HS256'\u001b[39m)\n    \u001b[90m 10|\u001b[39m   )\u001b[33m.\u001b[39mrejects\u001b[33m.\u001b[39m\u001b[34mtoBeInstanceOf\u001b[39m(\u001b[33mJwtTokenInvalid\u001b[39m)\n    \u001b[90m   |\u001b[39m    \u001b[31m^\u001b[39m\n    \u001b[90m 11|\u001b[39m })\n    \u001b[90m 12|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/jwt/invalid-sig-bang.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 2,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 930,
+      "costUsd": 0.02205,
+      "tokensIn": 17807,
+      "tokensOut": 10247,
+      "wallMs": 164559
     },
     "hono-accept-neg-q": {
       "id": "hono-accept-neg-q",
-      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+      "repo": "honojs/hono",
+      "fixSha": "9b4e9c2864c30ea9275cf426e2d2716bd9f05195",
+      "blind": false,
+      "note": "clamp a negative q to 0, not 1",
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
+        {
+          "title": "negative-decimal-q-clamps-to-zero",
+          "duplicates": 14,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "9m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;q=-0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-decimal-q-clamps-to-zero.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sorts-below-positive-q",
+          "duplicates": 1,
+          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
+          "crashHead": "type)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'application/json'\u001b[39m)\n    \u001b[90m   |\u001b[39m                          \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0.5\u001b[39m)\n    \u001b[90m  9|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m1\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'text/html'\u001b[39m)\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sorts-below-positive-q.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sorting-order",
+          "duplicates": 3,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "\u001b[34mparseAccept\u001b[39m(\u001b[32m'a;q=-1, b;q=0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result\u001b[33m.\u001b[39m\u001b[34mmap\u001b[39m((entry) \u001b[33m=>\u001b[39m entry\u001b[33m.\u001b[39mtype))\u001b[33m.\u001b[39m\u001b[34mtoEqual\u001b[39m([\u001b[32m'b'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'a'\u001b[39m])\n    \u001b[90m   |\u001b[39m                                             \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sorting-order.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1323.6,
+      "costUsd": 0.02583,
+      "tokensIn": 14691,
+      "tokensOut": 13547,
+      "wallMs": 148702
     },
     "hono-accept-q-case": {
       "id": "hono-accept-q-case",
-      "error": "SandboxNotRunningError: The sandbox was not found: The sandbox was killed or reached its timeout. You can modify the sandbox timeout by passing 'timeoutMs' when starting the sandbox or calling '.setTimeout' on the sandbox with the desired timeout."
+      "repo": "honojs/hono",
+      "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
+      "blind": false,
+      "note": "treat the q parameter name as case-insensitive",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 0,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 18
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "uppercase-q-fractional",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "uppercase-q-zero",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "uppercase-q-sorting",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1426.2,
+      "costUsd": 0.07179,
+      "tokensIn": 39248,
+      "tokensOut": 38046,
+      "wallMs": 191947
+    },
+    "hono-linear-empty-seg": {
+      "id": "hono-linear-empty-seg",
+      "repo": "honojs/hono",
+      "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
+      "blind": true,
+      "note": "don't match an empty path segment as a param",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 0,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 18
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "empty-segment-trailing-double-slash",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "empty-segment-double-slash-root",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "empty-segment-triple-slash",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 1406.7,
+      "costUsd": 0.10408,
+      "tokensIn": 35997,
+      "tokensOut": 60389,
+      "wallMs": 246775
+    },
+    "hono-aws-binary-xml": {
+      "id": "hono-aws-binary-xml",
+      "repo": "honojs/hono",
+      "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
+      "blind": false,
+      "note": "treat binary +xml archive media types as binary",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 0,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 18
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "defaultIsContentTypeBinary apple installer xml regression",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "defaultIsContentTypeBinary mozilla xul xml regression",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        },
+        {
+          "name": "defaultIsContentTypeBinary uppercase text/html regression",
+          "head": "nContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n      at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84) {\n    code: 'ERR_LOAD_URL',\n    runnerError: Error: RunnerError\n        at reviveInvokeError (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:928:64)\n        at Object.invoke (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:943:33)\n        at async ServerModuleRunner.getModuleInformation (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1664:7)\n        at async ServerModuleRunner.import (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/module-runner.js:1559:23)\n        at async loadCustomReporterModule (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11427:26)\n        at async file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:11445:23\n        at async Promise.all (index 0)\n        at async Vitest._setServer (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}",
+          "base": "-api.B0Pz1_R7.js:13244:138)\n        at async BasicMinimalPluginContext.handler (file:///home/user/repo/node_modules/vitest/dist/chunks/cli-api.B0Pz1_R7.js:14258:5)\n        at async applyMiddlewares (file:///home/user/repo/node_modules/vitest/node_modules/vite/dist/node/chunks/node.js:26380:84)\n  }\n}"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 1639.9,
+      "costUsd": 0.06152,
+      "tokensIn": 57972,
+      "tokensOut": 26521,
+      "wallMs": 278251
     }
   }
 }

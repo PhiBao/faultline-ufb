@@ -104,9 +104,14 @@ function main() {
   const totalCost = ran.reduce((a, r) => a + (r.costUsd ?? 0), 0) + Object.values(baseline.items).reduce((a, b) => a + (b.costUsd ?? 0), 0);
   const avgWall = ran.length ? ran.reduce((a, r) => a + (r.wallSec ?? 0), 0) / ran.length : 0;
 
+  const cleanBaseline = existsSync("eval/results/baseline-clean.json")
+    ? JSON.parse(readFileSync("eval/results/baseline-clean.json", "utf8"))
+    : null;
+
   const report = {
     generatedAt: new Date().toISOString(),
-    note: "Gold set = real historical bug-fix commits, presented as differential pairs (head=buggy state, base=fixed state, fix/test files hidden). Reproduced = at least one generated attack fails on the buggy state and passes on the fixed state. Baseline = single-model review (opinions only, no execution) on the same pair.",
+    note: "Gold set = real historical bug-fix commits, presented as differential pairs (head=buggy state, base=fixed state, fix/test files hidden). Reproduced = at least one generated attack fails on the buggy state and passes on the fixed state. Baseline = single-model review (opinions only, no execution) on the same pair. Honest framing: the baseline identifies the known bug in prose on most/all small pairs too — Faultline's contribution is executed proof (repro), not raw spotting. On the clean PR hono#4293 both report zero findings.",
+    cleanPrCheck: cleanBaseline,
     totals: {
       items: gold.items.length,
       ran: ran.length,
