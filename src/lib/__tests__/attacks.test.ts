@@ -14,6 +14,7 @@ import { GENERATION_ROLES } from "../fireworks.ts";
 const goodDraft = {
   name: "negative cursor",
   hypothesis: "parseCursor accepts -1",
+  intentCheck: "PR only changes base64 decoding; negative offsets are an unintended side effect.",
   targetFile: "src/messages.ts",
   testFile: "faultline-attacks/negative-cursor.faultline.test.ts",
   testCode: "import { test, expect } from 'vitest';\nimport { parseCursor } from '../src/messages';\ntest('rejects -1', () => { expect(parseCursor('LTE=').offset).toBe(0); });",
@@ -34,6 +35,10 @@ test("validateDrafts rejects missing fields and non-test code", () => {
   assert.throws(
     () => validateDrafts({ attacks: [{ ...goodDraft, name: "" }] }),
     /name missing/,
+  );
+  assert.throws(
+    () => validateDrafts({ attacks: [{ ...goodDraft, intentCheck: "" }] }),
+    /intentCheck/,
   );
 });
 

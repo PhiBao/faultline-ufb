@@ -101,6 +101,7 @@ export interface Attack {
   role: string; // boundary | contract | chaos | repair | challenge
   name: string;
   hypothesis: string;
+  intentCheck?: string;
   targetFile?: string;
   testFile: string;
   testCode: string;
