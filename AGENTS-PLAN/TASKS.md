@@ -32,7 +32,8 @@ Do not: continue to T07 if any gate fails — apply the fallback ladder first an
 Done when: (pass gate D9) all three generation roles produce a valid JSON attack array from the sample diff; `models.json` records measured tok/s for each; `auto` answers.
 Verify: `pnpm tsx scripts/spike-models.ts` (exit 0 + JSON file written)
 
-### T04 — SPIKE: E2B sandbox execution (critical path)
+### T04 — SPIKE: E2B sandbox execution (critical path) ✅
+Note: PASS on hono#4293 at both refs. Finding: base template (512MiB) OOMs on npm install → use code-interpreter-v1 (node 20.20, npm 10.8, git 2.47, 2GiB, ~2s boot). boot 0.6s, install ~50s, baseline ~42s, single test 2.2s, total 97–104s per sandbox (gate ≤3min). Optimizations for T08: baseline only on base sandbox; head+base in parallel; attack runs concurrent (3) per sandbox.
 Depends on: T01
 Files: `src/lib/sandbox.ts`, `scripts/spike-sandbox.ts`
 Uses: ARCHITECTURE.md (sandbox engine), DECISIONS D5/D10
