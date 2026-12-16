@@ -135,6 +135,7 @@ export interface Finding {
   challenge?: {
     messages: ChallengeMessage[];
     reAttackId?: string;
+    withdrawn?: boolean;
   };
 }
 

@@ -122,7 +122,8 @@ Do not: truncate the crash output silently (expand instead); hide withdrawn/erro
 Done when: each finding on a real run shows a copyable repro and downloadable test file; verified by opening the download.
 Verify: manual on a real run + `pnpm build`
 
-### T13 — Challenge chat
+### T13 — Challenge chat ✅
+Note: challenge.ts (defend/withdraw/recheck plan via auto; recheck executes a real focused re-attack in fresh sandboxes and can withdraw), API route, slide-over drawer. Live verify: challenge on a getter-edge finding → withdrawn in 9.4s with quoted code evidence.
 Depends on: T12
 Files: `src/lib/challenge.ts`, `src/app/api/runs/[id]/findings/[fid]/challenge/route.ts`, `src/components/challenge-drawer.tsx`
 Uses: DECISIONS D13, `fireworks.ts` (`auto`)

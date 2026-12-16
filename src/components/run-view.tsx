@@ -12,6 +12,7 @@ import { Hud } from "./hud";
 import { AttackTile } from "./attack-tile";
 import { ConsoleStrip } from "./console";
 import { FindingsDock } from "./findings-dock";
+import { ChallengeDrawer } from "./challenge-drawer";
 import { SeismoMark } from "./wordmark";
 
 export interface RunSnapshot {
@@ -38,6 +39,7 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
   const [attacks, setAttacks] = useState<Attack[]>(initial.attacks);
   const [findings, setFindings] = useState<Finding[]>(initial.findings);
   const [logs, setLogs] = useState<LogLine[]>(initial.logs);
+  const [challengeFinding, setChallengeFinding] = useState<Finding | null>(null);
   const esRef = useRef<EventSource | null>(null);
 
   useEffect(() => {
@@ -225,12 +227,22 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
             onFindingUpdate={(f) =>
               setFindings((list) => list.map((x) => (x.id === f.id ? f : x)))
             }
-            onChallenge={() => {
-              /* wired in T13 */
-            }}
+            onChallenge={(f) => setChallengeFinding(f)}
           />
         </aside>
       </main>
+
+      {challengeFinding && (
+        <ChallengeDrawer
+          finding={challengeFinding}
+          runId={run.id}
+          onClose={() => setChallengeFinding(null)}
+          onUpdate={(f) => {
+            setFindings((list) => list.map((x) => (x.id === f.id ? f : x)));
+            setChallengeFinding(f);
+          }}
+        />
+      )}
     </div>
   );
 }

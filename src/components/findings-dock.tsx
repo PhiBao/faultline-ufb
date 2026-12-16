@@ -41,7 +41,7 @@ function FindingCard({
   const [showFullCrash, setShowFullCrash] = useState(false);
   const crashLines = finding.crashOutput.split("\n");
   const crashShown = showFullCrash ? finding.crashOutput : crashLines.slice(0, 8).join("\n");
-  const withdrawn = finding.challenge?.reAttackId && finding.title.startsWith("[withdrawn]");
+  const withdrawn = !!finding.challenge?.withdrawn;
 
   return (
     <article
@@ -69,6 +69,11 @@ function FindingCard({
           </div>
         </header>
 
+        {withdrawn && (
+          <div className="label-mono !text-[9px] !text-text-dim border border-line-strong px-1.5 py-1">
+            withdrawn after challenge — kept visible, no longer counted as a finding
+          </div>
+        )}
         {finding.unresolvedBaseline && (
           <div className="label-mono !text-[9px] !text-fault border border-fault-deep px-1.5 py-1">
             unresolved-baseline: base suite did not pass — attribution uncertain
