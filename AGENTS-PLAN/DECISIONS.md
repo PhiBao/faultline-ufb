@@ -22,3 +22,5 @@ These are settled. The build follows them. Changes require founder approval.
 - **D18 — Provenance/AI disclosure**: README states the project was planned by an agent-assisted discovery process and built by the coding agent on Nexus Auto (open models), lists reused libraries, and links the planning files in the repo (`AGENTS-PLAN/`). No secrets in planning files (checked before commit).
 - **D19 — Deploy**: Fly.io `<app>.fly.dev`, single 2×4 machine, volume for SQLite, deployed at T21 and kept live. Logged-out access checks on every public link before submission.
 - **D20 — Costs**: Fireworks ≤ $40, E2B within $100 credit, Fly ≤ $5. Stop and consult the founder at 70% of any budget.
+
+- **D21 — GitHub client** *(amended during T06)*: octokit was swapped for plain `fetch` against three GitHub REST endpoints (pull meta, files list with pagination, raw contents) after the current octokit release failed to load (`@octokit/auth-unauthenticated` missing package exports). The surface used is tiny and stable; fewer dependencies, works in Next and tsx contexts identically. `GITHUB_TOKEN` optional as planned.

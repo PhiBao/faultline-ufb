@@ -145,15 +145,46 @@ async function pipeline(ctx: RunContext): Promise<void> {
   log(ctx, "info", `run finished in ${(ctx.stats.wallMs / 1000).toFixed(1)}s`);
 }
 
-// ---- stub phases (T05) -----------------------------------------------------
-// Each advances the state machine honestly and immediately raises the
-// "not wired" failure. Replaced by real implementations in T06–T10.
+// ---- real phases (wired incrementally in T06–T10) ----
+
+import { fetchPrContext, GithubError, type PrContext } from "./github";
 
 async function phaseFetch(ctx: RunContext): Promise<void> {
   setStatus(ctx, "fetching");
-  log(ctx, "info", "fetching PR context…");
-  // STUB(T06): real ingest in src/lib/github.ts
-  throw new Error("engine not wired yet: PR ingest lands in T06");
+  log(ctx, "info", `fetching PR context for ${ctx.run.repo}#${ctx.run.prNumber}…`);
+  const [owner, name] = ctx.run.repo.split("/");
+  try {
+    const pr: PrContext = await fetchPrContext(owner, name, ctx.run.prNumber);
+    ctx.prContext = pr;
+    ctx.run.headSha = pr.headSha;
+    ctx.run.baseSha = pr.baseSha;
+    ctx.run.truncated = pr.truncated;
+    store.updateRun(ctx.run.id, {
+      headSha: pr.headSha,
+      baseSha: pr.baseSha,
+      truncated: pr.truncated,
+    });
+    log(
+      ctx,
+      "info",
+      `PR "${pr.title.slice(0, 80)}" · ${pr.files.length}/${pr.totalFiles} files · ${pr.totalDiffLines} diff lines${pr.truncated ? " · TRUNCATED (D6 caps)" : ""} · runner=${pr.runner ?? "unknown"}`,
+    );
+    if (!pr.runner) {
+      throw new GithubError(
+        "unsupported",
+        "this repo has no recognizable test runner (vitest / jest / node:test) — out of v1 scope",
+      );
+    }
+    if (!pr.testScript) {
+      throw new GithubError(
+        "unsupported",
+        "this repo's package.json has no test script — out of v1 scope (Faultline needs a baseline suite to verify against)",
+      );
+    }
+  } catch (e) {
+    if (e instanceof GithubError) throw new Error(`${e.code}: ${e.message}`);
+    throw e;
+  }
 }
 
 async function phaseGenerate(ctx: RunContext): Promise<void> {

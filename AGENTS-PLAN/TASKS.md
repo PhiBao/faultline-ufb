@@ -51,7 +51,8 @@ Do not: fake attack generation or execution results (no invented findings at any
 Done when: `curl -X POST /api/runs` with a sample URL returns a runId; SSE stream emits `run:status` transitions; run JSON persists.
 Verify: `pnpm test src/lib` (store + ratelimit unit tests) + manual curl script in task notes
 
-### T06 — GitHub PR ingest
+### T06 — GitHub PR ingest ✅
+Note: plain fetch against 3 GitHub REST endpoints (octokit release had broken package exports → removed, see D21). Real PR hono#4293 fetched in 2.2s: patch + content + runner=vitest + testScript. 12/12 tests green.
 Depends on: T05
 Files: `src/lib/github.ts`, `src/lib/__tests__/github.test.ts`
 Uses: ARCHITECTURE.md (data flow), DECISIONS D6
