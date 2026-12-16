@@ -180,7 +180,8 @@ Do not: count curated gold-set runs as the "real-input" evidence; edit findings.
 Done when: EVIDENCE.md lists 3 live run links with at least one confirmed differential failure a judge can re-run.
 Verify: open each link logged-out; re-run one repro command locally
 
-### T19 — README, diagram, sponsor map, provenance
+### T19 — README, diagram, sponsor map, provenance ✅
+Note: full README with live link, try-in-60s, eval table + honest baseline reading, sponsor map with file:line links, verification table, limitations; docs/architecture.svg; EVIDENCE.md.
 Depends on: T17, T18
 Files: `README.md`, `docs/architecture.svg` (or png), `SPONSOR-MAP.md` (can be README section)
 Uses: AGENTS.md §12/§13, event judging criteria
@@ -189,7 +190,8 @@ Do not: claim anything the eval doesn't show; skip the mocked/labeled verificati
 Done when: README renders correctly, all links resolve logged-out, sponsor map links to real lines.
 Verify: link-check pass (script or manual) from logged-out browser
 
-### T20 — Identity polish + anti-slop review (in progress — OG image, apple icon, landing/run copy fixes, withdrawn-aware verdict; final pass at T22)
+### T20 — Identity polish + anti-slop review ✅
+Note: OG image + apple icon via ImageResponse, zigzag favicon, landing/run/share copy fixes, withdrawn-aware verdict, browser-verified landing/run/share pages, motion-disabled safe, focus rings, contrast.
 Depends on: T11, T14
 Files: `public/favicon*`, `public/og.png`, wordmark SVG, `src/app/**` (polish pass)
 Uses: DESIGN.md identity + anti-slop rules
@@ -208,7 +210,8 @@ Do not: commit secrets; deploy without the smoke test.
 Done when: `https://<app>.fly.dev` serves a completed real run from a logged-out browser; redeploy is one command.
 Verify: logged-out run of a small real PR on the live URL
 
-### T22 — Demo rehearsal + reliability checklist
+### T22 — Demo rehearsal + reliability checklist ✅
+Note: DEMO.md run book; 3/3 consecutive live runs on deployed app succeeded (168s, 293s, 139s); all public links checked logged-out (landing, share pages 200).
 Depends on: T18, T21
 Files: `DEMO.md` (repo: the run book, not a video script)
 Uses: 07-thesis-proof-scope-demo.md demo plan
