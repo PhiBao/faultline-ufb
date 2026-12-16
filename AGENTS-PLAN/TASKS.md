@@ -12,7 +12,8 @@ Do not: add any runtime dependency beyond the scaffold; write product code; put 
 Done when: `pnpm build` passes; `git log` shows the first commit made through the Nexus-connected agent.
 Verify: `pnpm typecheck && pnpm build && git log --oneline`
 
-### T02 — Design tokens and app shell
+### T02 — Design tokens and app shell ✅
+Note: full token system, fonts, landing shell, zigzag icon.svg.
 Depends on: T01
 Files: `src/app/globals.css`, `src/app/layout.tsx`, `src/app/page.tsx`, `src/components/*` (shell only)
 Uses: DESIGN.md (tokens, type, layout)
@@ -21,7 +22,8 @@ Do not: build run views yet; deviate from token values.
 Done when: `/` renders the landing per DESIGN.md with correct fonts and colors.
 Verify: `pnpm dev` → visual check + `pnpm build`
 
-### T03 — SPIKE: Fireworks runtime layer (critical path)
+### T03 — SPIKE: Fireworks runtime layer (critical path) ✅
+Note: PASS. Spike finding: Nexus-plan key accepts only Nexus router IDs (auto/nexus/firerouter); direct model IDs 403. With no closed-provider creds attached, `auto` serves Fireworks open models only — served deepseek-v4p1-flash-1214-ultrafast at measured 1,781–2,218 tok/s. 3/3 personas returned 6 valid attacks each (~8–12s/role, ~$0.0073/run generation). Reasoning models need reasoning_effort:"low" + maxTokens>=12000 or they burn all tokens on reasoning. All 3 calls routed to the same served model; diversity comes from persona+focus+temperature, served model recorded per call.
 Depends on: T01
 Files: `src/lib/fireworks.ts`, `scripts/spike-models.ts`, `eval/results/models.json`
 Uses: ARCHITECTURE.md (model IDs + fallbacks), DECISIONS D3/D9

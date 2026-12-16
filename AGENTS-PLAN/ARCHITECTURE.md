@@ -96,14 +96,14 @@ Fly.io, single machine (2 vCPU / 4 GB), `fly.toml` with Next standalone build, p
 
 ## Model IDs (runtime, all open-weight)
 
+*Amended by T03 spike finding:* the Nexus-plan key accepts only Nexus router IDs via API; direct open-model IDs return 403. With no closed-provider credentials attached to requests, `auto` serves Fireworks-hosted open models only (open-weight-only by construction). The served model is recorded per call (`response.model`) and displayed in the HUD.
+
 | Role | Model ID | Fallback |
 |---|---|---|
-| Attack generation A | `accounts/fireworks/routers/deepseek-v4p1-flash-1017-ultrafast` | `accounts/fireworks/models/deepseek-v4p1-flash-1017` |
-| Attack generation B | `accounts/fireworks/routers/kimi-k3-fast` | `accounts/fireworks/models/kimi-k3` |
-| Attack generation C | `accounts/fireworks/models/glm-5p3-flash` | `accounts/fireworks/models/glm-5p3` |
-| Repair, chat, summaries | `auto` (Nexus Auto router) | pinned `glm-5p3-flash` |
+| Attack generation (3 personas: boundary / contract / chaos) | `auto` (Nexus Auto; currently routes to `deepseek-v4p1-flash-1214-ultrafast` at 1,781–2,218 tok/s measured) | `firerouter` |
+| Repair, chat, summaries | `auto` (Nexus Auto) | `firerouter` |
 
-T03 verifies each ID live (a 5-token streaming ping per ID) and records actual tok/s in `eval/results/models.json`; fallbacks activate on 404/403/timeout. All generation uses `response_format: json_object` (or schema-strict JSON instructions + parse-validate-retry once) — verify support per model in T03.
+Generation calls use `reasoning_effort: "low"` and `max_tokens: 12000` (runaway reasoning otherwise consumes the budget with zero content — T03 finding). `response_format: json_object` verified working via `auto`. T03 evidence: `eval/results/models.json`.
 
 ## Contracts (`src/lib/types.ts`)
 

@@ -1,0 +1,100 @@
+{
+  "date": "2026-12-16T03:04:01.557Z",
+  "purpose": "T03 spike — verify runtime router IDs, JSON attack output, measured tok/s",
+  "routerProbe": {
+    "finding": "Nexus-plan key accepts only the Nexus router IDs via API (auto / nexus / firerouter); direct open-model IDs return 403. With no closed-provider credentials attached, auto serves Fireworks-hosted open models only. Observed served model for easy turns: deepseek-v4p1-flash-1214-ultrafast."
+  },
+  "roles": {
+    "ping_auto": {
+      "usedId": "auto",
+      "ms": 1148,
+      "ttft": 1141,
+      "tokPerSec": 1714.3,
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+      "text": "pong"
+    },
+    "boundary": {
+      "ok": true,
+      "usedId": "auto",
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+      "attacks": 6,
+      "ms": 9721,
+      "ttftMs": 1609,
+      "tokPerSec": 1781.1,
+      "tokensIn": 1920,
+      "tokensOut": 1261,
+      "estCostUsd": 0.00261,
+      "names": [
+        "negative cursor offset accepted",
+        "negative zero offset not normalized",
+        "fractional cursor offset accepted",
+        "infinite cursor offset accepted",
+        "hex numeric literal accepted as cursor",
+        "malformed base64 padding accepted"
+      ]
+    },
+    "contract": {
+      "ok": true,
+      "usedId": "auto",
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+      "attacks": 6,
+      "ms": 11670,
+      "ttftMs": 1520,
+      "tokPerSec": 1804,
+      "tokensIn": 1614,
+      "tokensOut": 1003,
+      "estCostUsd": 0.00211,
+      "names": [
+        "plain integer cursor backward compatibility",
+        "plain decimal cursor backward compatibility",
+        "plain hex cursor backward compatibility",
+        "invalid cursor should not silently become zero",
+        "base64 Infinity must not become non-finite offset",
+        "base64 hex literal must not be accepted as decimal cursor"
+      ]
+    },
+    "chaos": {
+      "ok": true,
+      "usedId": "auto",
+      "servedModel": "deepseek-v4p1-flash-1214-ultrafast",
+      "attacks": 6,
+      "ms": 8476,
+      "ttftMs": 1599,
+      "tokPerSec": 2218.3,
+      "tokensIn": 1868,
+      "tokensOut": 1260,
+      "estCostUsd": 0.00259,
+      "names": [
+        "negative cursor accepted",
+        "infinity cursor accepted",
+        "hex literal cursor misparsed",
+        "fractional cursor accepted",
+        "malformed base64 with garbage accepted",
+        "legacy plain numeric cursor broken"
+      ]
+    }
+  },
+  "usage": {
+    "models": [
+      {
+        "id": "auto",
+        "calls": 3,
+        "tokensIn": 5402,
+        "tokensOut": 3524,
+        "ms": 6560,
+        "tokPerSec": 2218.3,
+        "estCostUsd": 0.00731175
+      }
+    ],
+    "totals": {
+      "tokensIn": 5402,
+      "tokensOut": 3524,
+      "estCostUsd": 0.00731175
+    }
+  },
+  "gate": {
+    "rolesOk": 3,
+    "required": 3,
+    "pass": true
+  }
+}
