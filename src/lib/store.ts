@@ -96,7 +96,6 @@ const updRun = db.prepare(
   `UPDATE runs SET status=?, error=?, head_sha=?, base_sha=?, truncated=?, baseline_passed=?, stats_json=? WHERE id=?`,
 );
 const getRunRow = db.prepare(`SELECT * FROM runs WHERE id = ?`);
-const listRunIds = db.prepare(`SELECT id FROM runs ORDER BY created_at DESC LIMIT ?`);
 const countActive = db.prepare(
   `SELECT COUNT(*) AS n FROM runs WHERE status NOT IN ('done','failed')`,
 );

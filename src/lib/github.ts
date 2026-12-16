@@ -58,10 +58,7 @@ function headers(raw: boolean): Record<string, string> {
   return h;
 }
 
-async function gh<T>(
-  path: string,
-  code: string,
-): Promise<T> {
+async function gh<T>(path: string): Promise<T> {
   let res: Response;
   try {
     res = await fetch(`${API}${path}`, { headers: headers(false), signal: AbortSignal.timeout(20_000) });
@@ -120,7 +117,7 @@ export async function fetchPrContext(
   repoName: string,
   prNumber: number,
 ): Promise<PrContext> {
-  const pr = await gh<GhPull>(`/repos/${owner}/${repoName}/pulls/${prNumber}`, "pr").catch(
+  const pr = await gh<GhPull>(`/repos/${owner}/${repoName}/pulls/${prNumber}`).catch(
     (e) => {
       if (e instanceof GithubError) throw e;
       throw new GithubError("fetch_failed", String(e));
@@ -140,7 +137,6 @@ export async function fetchPrContext(
   for (let page = 1; page <= 10; page++) {
     const batch = await gh<GhPullFile[]>(
       `/repos/${owner}/${repoName}/pulls/${prNumber}/files?per_page=100&page=${page}`,
-      "files",
     );
     rawFiles.push(...batch);
     if (batch.length < 100) break;

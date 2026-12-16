@@ -150,7 +150,7 @@ export function draftsToAttacks(
       : undefined;
     const dir = target ? dirnameOf(target) : defaultDir;
     const slug = safeTestFile(d.name).replace(/^faultline-attacks\//, "");
-    let testFile = (dir ? dir + "/" : "") + slug;
+    const testFile = (dir ? dir + "/" : "") + slug;
     // dedupe filenames
     let n = 1;
     let candidate = testFile;

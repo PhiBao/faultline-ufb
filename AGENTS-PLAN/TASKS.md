@@ -102,7 +102,8 @@ Do not: leave any stub in the pipeline; swallow errors silently.
 Done when: a real public PR completes the whole pipeline through the API with persisted findings/stats; one run end to end takes ≤ 3 min typical.
 Verify: `pnpm tsx scripts/e2e-one-run.ts <prUrl>` twice (two different PRs)
 
-### T11 — Live run view UI
+### T11 — Live run view UI ✅
+Note: SSE-driven run view — header+HUD, pipeline rail, attack wall with all tile states, console strip, verdict panel + dock shell, empty/error/baseline-failed states. Build green.
 Depends on: T05, T10
 Files: `src/app/run/[id]/page.tsx`, `src/components/run-view.tsx`, `pipeline-rail.tsx`, `attack-tile.tsx`, `console.tsx`, `hud.tsx`
 Uses: DESIGN.md screen 2, SSE events

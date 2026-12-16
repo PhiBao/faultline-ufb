@@ -249,7 +249,6 @@ export async function callJson<T>(
   opts: StreamOptions,
   validate: (parsed: unknown) => T,
 ): Promise<{ data: T; usage: CallUsage; raw: string }> {
-  let lastUsage: CallUsage | null = null;
   let lastRaw = "";
   let lastError = "";
 
@@ -268,7 +267,6 @@ export async function callJson<T>(
             },
           ];
     const r = await streamChat(modelId, { ...opts, messages, jsonMode: true, temperature: attempt === 0 ? opts.temperature : 0.2 });
-    lastUsage = r.usage;
     lastRaw = r.text;
     const stripped = r.text
       .trim()
