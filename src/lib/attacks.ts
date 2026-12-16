@@ -5,6 +5,7 @@
 
 import {
   GENERATION_ROLES,
+  REASONING_MODEL,
   callJson,
   type CallUsage,
 } from "./fireworks";
@@ -208,4 +209,41 @@ export function buildRepairPrompt(
         "Return the repaired, complete, runnable test file.",
     },
   ];
+}
+
+/**
+ * One-shot repair: rewrite a non-running attack using its execution error.
+ * Returns the repaired code + usage, or null if the model could not fix it.
+ */
+export async function repairAttackCode(
+  attack: { testFile: string; testCode: string; name: string; hypothesis: string },
+  errorOutput: string,
+  runner: string | null,
+): Promise<{ testCode: string; usage: CallUsage } | null> {
+  try {
+    const { data, usage } = await callJson(
+      REASONING_MODEL.id,
+      {
+        messages: buildRepairPrompt(
+          { ...attack, id: "", runId: "", role: "", model: "auto", phase: "ready" } as Attack,
+          errorOutput,
+          runner,
+        ),
+        maxTokens: 8000,
+        temperature: 0.2,
+        reasoningEffort: "low",
+      },
+      (parsed) => {
+        const o = parsed as { testCode?: unknown };
+        if (typeof o.testCode !== "string" || !/test\s*\(|it\s*\(/.test(o.testCode)) {
+          throw new Error("repaired testCode missing or has no test()");
+        }
+        if (forbiddenModules(o.testCode)) throw new Error("repaired testCode uses forbidden modules");
+        return { testCode: o.testCode };
+      },
+    );
+    return { testCode: data.testCode, usage };
+  } catch {
+    return null;
+  }
 }

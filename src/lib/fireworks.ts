@@ -266,12 +266,25 @@ export async function callJson<T>(
                 `Return ONLY the corrected JSON. No prose, no markdown fences.`,
             },
           ];
-    const r = await streamChat(modelId, { ...opts, messages, jsonMode: true, temperature: attempt === 0 ? opts.temperature : 0.2 });
+    const r = await streamChat(modelId, {
+      ...opts,
+      messages,
+      jsonMode: true,
+      temperature: attempt === 0 ? opts.temperature : 0.2,
+      // Empty output usually means reasoning consumed the token budget:
+      // retry with low effort and a larger budget.
+      reasoningEffort: attempt === 0 ? opts.reasoningEffort : "low",
+      maxTokens: attempt === 0 ? opts.maxTokens : Math.min(20000, Math.round((opts.maxTokens ?? 4096) * 1.6)),
+    });
     lastRaw = r.text;
     const stripped = r.text
       .trim()
       .replace(/^```(?:json)?\s*/i, "")
       .replace(/```\s*$/, "");
+    if (!stripped) {
+      lastError = "empty output (reasoning likely consumed the token budget)";
+      continue;
+    }
     try {
       const parsed = JSON.parse(stripped);
       return { data: validate(parsed), usage: r.usage, raw: r.text };

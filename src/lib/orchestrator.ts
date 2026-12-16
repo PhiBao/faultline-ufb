@@ -295,8 +295,7 @@ import {
   runAttack,
 } from "./sandbox";
 import { classifyAttack, clusterRegressions, makeFinding, rollupStats } from "./differential";
-import { REASONING_MODEL, callJson } from "./fireworks";
-import { buildRepairPrompt } from "./attacks";
+import { repairAttackCode } from "./attacks";
 
 async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
   const out: R[] = new Array(items.length);
@@ -394,8 +393,9 @@ async function phaseExecute(ctx: RunContext): Promise<void> {
     // error text, then re-run once (DECISIONS D11).
     if (head.status === "error" || base.status === "error") {
       const errText = head.status === "error" ? head.output : base.output;
-      const repaired = await repairAttack(ctx, attack, errText, pr.runner);
+      const repaired = await repairAttackCode(attack, errText, pr.runner);
       if (repaired) {
+        addUsage(ctx, repaired.usage);
         attack.testCode = repaired.testCode;
         attack.phase = "repairing";
         store.updateAttack(attack);
@@ -425,36 +425,6 @@ async function phaseExecute(ctx: RunContext): Promise<void> {
             ? "preexisting"
             : "errored";
     log(ctx, "info", `[${tag}] ${a.name.slice(0, 70)} (head ${a.head?.status} · base ${a.base?.status} · ${a.head?.ms ?? "?"}ms)`);
-  }
-}
-
-async function repairAttack(
-  ctx: RunContext,
-  attack: Attack,
-  errorOutput: string,
-  runner: string | null,
-): Promise<{ testCode: string } | null> {
-  try {
-    const { data, usage } = await callJson(
-      REASONING_MODEL.id,
-      {
-        messages: buildRepairPrompt(attack, errorOutput, runner),
-        maxTokens: 8000,
-        temperature: 0.2,
-        reasoningEffort: "low",
-      },
-      (parsed) => {
-        const o = parsed as { testCode?: unknown };
-        if (typeof o.testCode !== "string" || !/test\s*\(|it\s*\(/.test(o.testCode)) {
-          throw new Error("repaired testCode missing or has no test()");
-        }
-        return { testCode: o.testCode };
-      },
-    );
-    addUsage(ctx, usage);
-    return data;
-  } catch {
-    return null;
   }
 }
 

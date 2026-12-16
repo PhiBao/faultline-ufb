@@ -178,7 +178,7 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
                 {run.status === "done" && (
                   <>
                     {" · "}
-                    <span className="text-break">{broken} broken</span>
+                    <span className="text-break">{broken} attacks broken</span>
                     {" · "}
                     <span className="text-survive">{survived} survived</span>
                     {preexisting > 0 && <> · {preexisting} preexisting</>}

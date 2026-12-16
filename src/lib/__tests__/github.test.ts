@@ -51,6 +51,10 @@ test("detectRunnerFromPackageJson: vitest / jest / node:test / none", () => {
     detectRunnerFromPackageJson(JSON.stringify({ scripts: { test: "node --test" } })),
     { runner: "node:test", testScript: "node --test" },
   );
+  assert.deepEqual(
+    detectRunnerFromPackageJson(JSON.stringify({ devDependencies: { "better-node-test": "^1" }, scripts: { test: "bnt" } })),
+    { runner: "node:test", testScript: "bnt" },
+  );
   assert.deepEqual(detectRunnerFromPackageJson(JSON.stringify({ scripts: { test: "echo nope" } })), {
     runner: null,
     testScript: "echo nope",

@@ -38,7 +38,7 @@ export default function Home() {
             {
               n: "01",
               k: "GENERATE",
-              d: "~18 attack tests, fanned out across three open model families at up to 1,200 tok/s.",
+              d: "~18 attack tests across three adversarial personas, routed through Nexus Auto at up to 1,200+ tok/s.",
             },
             {
               n: "02",
@@ -48,7 +48,7 @@ export default function Home() {
             {
               n: "03",
               k: "PROVE",
-              d: "Only differential failures survive: fails on the PR, passes on main. The crash output is the finding.",
+              d: "Only differential failures are reported: fails on the PR, passes on main. The crash output is the finding.",
             },
           ].map((s) => (
             <div key={s.n} className="px-6 py-6">

@@ -247,7 +247,8 @@ export function detectRunnerFromPackageJson(
     const scriptHas = (tool: string) => script?.includes(tool) ?? false;
     if (deps["vitest"] || scriptHas("vitest")) return { runner: "vitest", testScript: script };
     if (deps["jest"] || scriptHas("jest")) return { runner: "jest", testScript: script };
-    if (scriptHas("node --test")) return { runner: "node:test", testScript: script };
+    if (scriptHas("node --test") || deps["better-node-test"] || scriptHas("bnt "))
+      return { runner: "node:test", testScript: script };
     return { runner: null, testScript: script };
   } catch {
     return { runner: null, testScript: null };

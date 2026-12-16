@@ -1,0 +1,122 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" font-family="'IBM Plex Mono', ui-monospace, monospace">
+  <rect width="1200" height="720" fill="#0B0E11"/>
+  <style>
+    .lbl { font-size: 11px; letter-spacing: 0.12em; fill: #8A97A5; }
+    .ttl { font-size: 13px; fill: #E8EDF2; }
+    .sm { font-size: 10px; fill: #55616E; }
+    .num { font-size: 11px; fill: #8A97A5; }
+    .box { fill: #12161B; stroke: #1F262D; stroke-width: 1; }
+    .amber { stroke: #FFB224; fill: none; stroke-width: 1.5; }
+    .arrow { stroke: #2E3944; stroke-width: 1.5; fill: none; marker-end: url(#a); }
+  </style>
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#2E3944"/>
+    </marker>
+  </defs>
+
+  <!-- title -->
+  <text x="40" y="46" font-size="18" fill="#E8EDF2" font-family="'Space Grotesk', sans-serif" letter-spacing="0.06em">FAULTLINE — HOW A RUN EXECUTES</text>
+  <polyline points="40,58 120,58 128,50 140,66 150,54 158,62 166,58 280,58" fill="none" stroke="#FFB224" stroke-width="2"/>
+  <text x="40" y="82" class="sm">One process on Fly.io (Next.js 15 + in-process orchestrator + SQLite). Every model turn goes through the Fireworks Nexus router (`auto`, open-weight models only). All generated code executes only inside E2B sandboxes.</text>
+
+  <!-- 1 PR input -->
+  <g transform="translate(40,110)">
+    <rect width="210" height="86" class="box"/>
+    <text x="14" y="24" class="lbl">01 · INPUT</text>
+    <text x="14" y="46" class="ttl">Public PR URL</text>
+    <text x="14" y="64" class="sm">github.com/owner/repo/pull/N</text>
+    <text x="14" y="78" class="sm">validated regex · rate-limited</text>
+  </g>
+  <path d="M250 153 H310" class="arrow"/>
+
+  <!-- 2 GitHub -->
+  <g transform="translate(310,110)">
+    <rect width="230" height="86" class="box"/>
+    <text x="14" y="24" class="lbl">02 · INGEST</text>
+    <text x="14" y="46" class="ttl">GitHub REST (3 endpoints)</text>
+    <text x="14" y="64" class="sm">meta · diff · contents at head+base</text>
+    <text x="14" y="78" class="sm">caps: 30 files / 1,500 lines (labeled)</text>
+  </g>
+  <path d="M540 153 H600" class="arrow"/>
+
+  <!-- 3 generation -->
+  <g transform="translate(600,96)">
+    <rect width="560" height="130" class="box"/>
+    <text x="14" y="24" class="lbl">03 · GENERATE — 3 ADVERSARIAL PERSONAS IN PARALLEL</text>
+    <g transform="translate(14,40)">
+      <rect width="168" height="72" fill="#0B0E11" stroke="#FFB224" stroke-width="1"/>
+      <text x="10" y="22" class="lbl" fill="#FFB224">BOUNDARY</text>
+      <text x="10" y="42" class="sm">edges, legacy formats,</text>
+      <text x="10" y="56" class="sm">malformed inputs</text>
+    </g>
+    <g transform="translate(196,40)">
+      <rect width="168" height="72" fill="#0B0E11" stroke="#FFB224" stroke-width="1"/>
+      <text x="10" y="22" class="lbl" fill="#FFB224">CONTRACT</text>
+      <text x="10" y="42" class="sm">old guarantees: shapes,</text>
+      <text x="10" y="56" class="sm">ordering, formats</text>
+    </g>
+    <g transform="translate(378,40)">
+      <rect width="168" height="72" fill="#0B0E11" stroke="#FFB224" stroke-width="1"/>
+      <text x="10" y="22" class="lbl" fill="#FFB224">CHAOS</text>
+      <text x="10" y="42" class="sm">error paths, state,</text>
+      <text x="10" y="56" class="sm">repeated calls</text>
+    </g>
+    <text x="14" y="126" class="num">each persona: one `auto` turn → ~6 strict-JSON test files (measured ~700–1,300 tok/s)</text>
+  </g>
+  <path d="M880 226 V280" class="arrow"/>
+
+  <!-- 4 sandboxes -->
+  <g transform="translate(600,280)">
+    <rect width="560" height="170" class="box"/>
+    <text x="14" y="24" class="lbl">04 · EXECUTE — DUAL E2B SANDBOXES (ISOLATED, NO SECRETS)</text>
+    <g transform="translate(14,40)">
+      <rect width="252" height="108" fill="#070A0D" stroke="#2E3944"/>
+      <text x="12" y="22" class="lbl" fill="#FF5C4D">HEAD SANDBOX</text>
+      <text x="12" y="42" class="sm">PR head SHA · node 22 · install</text>
+      <text x="12" y="58" class="sm">each attack file run isolated</text>
+      <text x="12" y="74" class="sm">60s timeout · captured output</text>
+      <text x="12" y="96" class="num">≈ 15–30s per batch (3 concurrent)</text>
+    </g>
+    <g transform="translate(294,40)">
+      <rect width="252" height="108" fill="#070A0D" stroke="#2E3944"/>
+      <text x="12" y="22" class="lbl" fill="#3DD68C">BASE SANDBOX</text>
+      <text x="12" y="42" class="sm">base SHA · node 22 · install</text>
+      <text x="12" y="58" class="sm">baseline suite gate first</text>
+      <text x="12" y="74" class="sm">same attack files, same runner</text>
+      <text x="12" y="96" class="num">repair loop: 1 `auto` fix on exec error</text>
+    </g>
+  </g>
+  <path d="M600 365 H540" class="arrow" transform="rotate(180 570 365)"/>
+
+  <!-- 5 differential verdict -->
+  <g transform="translate(40,300)">
+    <rect width="490" height="150" class="box"/>
+    <text x="14" y="24" class="lbl">05 · DIFFERENTIAL VERDICT</text>
+    <text x="14" y="50" class="ttl">fail on head  +  pass on base  =  REGRESSION</text>
+    <text x="14" y="72" class="sm">fail+fail → preexisting · pass → survived · exec error → errored</text>
+    <text x="14" y="94" class="sm">regressions clustered by root-cause signature (one finding per bug)</text>
+    <text x="14" y="122" class="num" fill="#FF5C4D">ONLY executed failures become findings — no opinions</text>
+  </g>
+
+  <!-- 6 finding -->
+  <g transform="translate(40,480)">
+    <rect width="1120" height="150" class="box"/>
+    <text x="14" y="24" class="lbl">06 · PROOF ARTIFACT — FINDING CARD (PUBLIC /r/:id)</text>
+    <text x="14" y="50" class="ttl">failing test code  +  raw crash output  +  copyable repro  +  origin model  +  duplicate count</text>
+    <rect x="14" y="64" width="680" height="70" fill="#070A0D" stroke="#1F262D"/>
+    <text x="24" y="84" class="num" fill="#FF5C4D">git checkout &lt;headSha&gt; &amp;&amp; npx vitest run &lt;testFile&gt;</text>
+    <text x="24" y="102" class="num">AssertionError: expected … to be …   ← fails on the PR, passes on base</text>
+    <text x="24" y="120" class="sm">challenge → author defends with code, concedes, or runs a real re-attack (can withdraw)</text>
+    <g transform="translate(714,64)">
+      <rect width="392" height="70" fill="#070A0D" stroke="#1F262D"/>
+      <text x="12" y="22" class="sm">measured HUD per run:</text>
+      <text x="12" y="40" class="num">served model · tok/s · tokens · est. $ · wall time</text>
+      <text x="12" y="58" class="sm">gold-set eval: real historical bug-fix commits</text>
+    </g>
+  </g>
+
+  <!-- footer -->
+  <text x="40" y="676" class="sm">Builder &amp; runtime share one router: OpenCode on Nexus Auto built this app; the app's brain is the same `auto` endpoint (no closed-model credentials attached → open weights only).</text>
+  <text x="40" y="696" class="sm">Fireworks Ultra-fast Buildathon · Indie · open-weight-only · Faultline</text>
+</svg>

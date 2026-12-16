@@ -13,10 +13,13 @@ export interface CmdResult {
 }
 
 const REPO_DIR = "/home/user/repo";
+const NODE22_DIR = "/home/user/node22";
+const NODE22_VERSION = "v22.14.0";
 
 export class ExecSandbox {
   private sbx: Sandbox;
   readonly id: string;
+  private pathPrefix = "";
 
   private constructor(sbx: Sandbox) {
     this.sbx = sbx;
@@ -40,8 +43,9 @@ export class ExecSandbox {
   /** Run a fixed shell command; never throws on non-zero exit. */
   async run(cmd: string, opts?: { timeoutMs?: number; cwd?: string }): Promise<CmdResult> {
     const t0 = Date.now();
+    const fullCmd = this.pathPrefix ? `${this.pathPrefix}${cmd}` : cmd;
     try {
-      const r = await this.sbx.commands.run(cmd, {
+      const r = await this.sbx.commands.run(fullCmd, {
         timeoutMs: opts?.timeoutMs ?? 60_000,
         cwd: opts?.cwd ?? REPO_DIR,
       });
@@ -69,6 +73,28 @@ export class ExecSandbox {
     }
   }
 
+  /**
+   * Ensure Node 22 is the active node (the E2B template ships Node 20; modern
+   * repos require >=22). Downloads the official tarball once per sandbox.
+   */
+  async ensureNode22(): Promise<void> {
+    const v = await this.run("node --version", { timeoutMs: 10_000, cwd: "/home/user" });
+    const major = Number((v.stdout.match(/v(\d+)/) ?? [])[1] ?? 0);
+    if (major >= 22) {
+      return; // already on node 22 (keep any existing PATH prefix)
+    }
+    const cmd = `curl -fsSL https://nodejs.org/dist/${NODE22_VERSION}/node-${NODE22_VERSION}-linux-x64.tar.xz | tar -xJ -C /home/user && rm -rf ${NODE22_DIR} && mv /home/user/node-${NODE22_VERSION}-linux-x64 ${NODE22_DIR}`;
+    const r = await this.run(cmd, { timeoutMs: 120_000, cwd: "/home/user" });
+    if (r.exitCode !== 0) {
+      throw new Error(`node 22 install failed: ${(r.stderr || r.stdout).slice(0, 200)}`);
+    }
+    this.pathPrefix = `export PATH="${NODE22_DIR}/bin:$PATH"; `;
+    const check = await this.run("node --version", { timeoutMs: 10_000, cwd: "/home/user" });
+    if (!check.stdout.includes("v22")) {
+      throw new Error(`node 22 activation failed: ${check.stdout.slice(0, 80)}`);
+    }
+  }
+
   async writeFile(path: string, content: string): Promise<void> {
     await this.sbx.files.write(path, content);
   }
@@ -88,8 +114,13 @@ export async function prepareRepo(
   repo: string,
   sha: string,
 ): Promise<{ ok: true; installMs: number } | { ok: false; reason: string }> {
+  try {
+    await sbx.ensureNode22();
+  } catch (e) {
+    return { ok: false, reason: String(e).slice(0, 200) };
+  }
   const clone = await sbx.run(
-    `mkdir -p ${REPO_DIR} && cd ${REPO_DIR} && git init -q && git remote add origin https://github.com/${repo}.git && git fetch --depth 1 origin ${sha} --quiet && git checkout -q FETCH_HEAD && git log -1 --format=%h`,
+    `mkdir -p ${REPO_DIR} && cd ${REPO_DIR} && (git rev-parse --git-dir >/dev/null 2>&1 || git init -q) && (git remote get-url origin >/dev/null 2>&1 || git remote add origin https://github.com/${repo}.git) && git fetch --depth 1 origin ${sha} --quiet && git checkout -q FETCH_HEAD && git log -1 --format=%h`,
     { timeoutMs: 90_000, cwd: "/home/user" },
   );
   if (clone.exitCode !== 0) {
@@ -97,20 +128,29 @@ export async function prepareRepo(
   }
 
   const t0 = Date.now();
-  // npm ci when a lockfile exists, else npm install. Both quiet, no audit.
-  const hasLock = await sbx.run(`test -f ${REPO_DIR}/package-lock.json && echo lock || echo nolock`, {
-    timeoutMs: 10_000,
-  });
-  const installCmd =
-    hasLock.stdout.trim() === "lock"
-      ? "npm ci --no-audit --no-fund --loglevel=error"
-      : "npm install --no-audit --no-fund --loglevel=error";
-  const install = await sbx.run(installCmd, { timeoutMs: 180_000 });
+  // Lockfile-aware install: pnpm-lock → corepack pnpm; package-lock → npm ci;
+  // otherwise npm install. Each has one fallback (npm --legacy-peer-deps).
+  const lock = await sbx.run(
+    `test -f ${REPO_DIR}/pnpm-lock.yaml && echo pnpm || (test -f ${REPO_DIR}/package-lock.json && echo npm || echo none)`,
+    { timeoutMs: 10_000 },
+  );
+  const kind = lock.stdout.trim();
+  const primary =
+    kind === "pnpm"
+      ? "COREPACK_ENABLE_DOWNLOAD_PROMPT=0 corepack pnpm install --frozen-lockfile --reporter=silent"
+      : kind === "npm"
+        ? "npm ci --no-audit --no-fund --loglevel=error"
+        : "npm install --no-audit --no-fund --loglevel=error";
+  let install = await sbx.run(primary, { timeoutMs: 240_000 });
   if (install.exitCode !== 0) {
-    return {
-      ok: false,
-      reason: `dependency install failed (${installCmd}): ${(install.stderr || install.stdout).slice(-400)}`,
-    };
+    const fallback = "npm install --legacy-peer-deps --no-audit --no-fund --loglevel=error";
+    install = await sbx.run(fallback, { timeoutMs: 240_000 });
+    if (install.exitCode !== 0) {
+      return {
+        ok: false,
+        reason: `dependency install failed (${primary} → ${fallback}): ${(install.stderr || install.stdout).slice(-400)}`,
+      };
+    }
   }
   return { ok: true, installMs: Date.now() - t0 };
 }
@@ -133,7 +173,7 @@ export function attackCommand(testFile: string, runner: string | null): string {
     case "jest":
       return `npx jest ${testFile}`;
     case "node:test":
-      return `node --test ${testFile}`;
+      return `node --experimental-strip-types --test ${testFile}`;
     default:
       return `npx vitest run ${testFile} --reporter=basic --coverage.enabled=false`;
   }
@@ -197,7 +237,7 @@ export async function runAttack(
     if (runner === "jest") {
       r = await sbx.run(`npx jest ${testFile} --testMatch "**/*.faultline.test.ts"`, { timeoutMs: 65_000 });
     } else if (runner === "node:test") {
-      r = await sbx.run(`node --test ${testFile}`, { timeoutMs: 65_000 });
+      r = await sbx.run(`node --experimental-strip-types --test ${testFile}`, { timeoutMs: 65_000 });
     } else {
       await sbx.writeFile(`${REPO_DIR}/faultline.vitest.config.mjs`, FALLBACK_VITEST_CONFIG);
       r = await sbx.run(

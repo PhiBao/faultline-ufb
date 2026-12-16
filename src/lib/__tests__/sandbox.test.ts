@@ -23,7 +23,7 @@ test("attackCommand runs one file in isolation", () => {
   );
   assert.equal(
     attackCommand("faultline-attacks/x.faultline.test.ts", "node:test"),
-    "node --test faultline-attacks/x.faultline.test.ts",
+    "node --experimental-strip-types --test faultline-attacks/x.faultline.test.ts",
   );
 });
 

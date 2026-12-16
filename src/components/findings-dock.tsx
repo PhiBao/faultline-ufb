@@ -181,7 +181,9 @@ export function FindingsDock({
   onChallenge: (f: Finding) => void;
 }) {
   void onFindingUpdate;
-  const broken = attacks.filter((a) => a.verdict === "regression").length;
+  const withdrawnCount = findings.filter((x) => x.challenge?.withdrawn).length;
+  const activeFindings = findings.filter((x) => !x.challenge?.withdrawn);
+  const broken = activeFindings.length;
   const survived = attacks.filter((a) => a.verdict === "survived").length;
   const preexisting = attacks.filter((a) => a.verdict === "preexisting").length;
   const errored = attacks.filter((a) => a.verdict === "errored").length;
@@ -206,10 +208,11 @@ export function FindingsDock({
             {broken > 0 ? (
               <>
                 <div className="font-display text-2xl" style={{ color: "var(--break)" }}>
-                  {findings.length} BROKEN
+                  {broken} BROKEN
                 </div>
                 <div className="num text-xs text-text-dim mt-1">
                   {survived} survived · {preexisting} preexisting · {errored} errored
+                  {withdrawnCount > 0 && ` · ${withdrawnCount} withdrawn`}
                 </div>
                 <p className="text-xs text-text-dim mt-2">
                   Each finding failed on the PR head and passed on base. The crash output is the proof.

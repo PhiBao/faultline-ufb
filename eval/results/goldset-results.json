@@ -1,0 +1,530 @@
+{
+  "items": {
+    "slugify-options-undefined": {
+      "id": "slugify-options-undefined",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "f797b6e378a4a80536edbd0967ac0858099bc324",
+      "blind": false,
+      "note": "options set to undefined overriding the defaults",
+      "reproduced": true,
+      "regressionAttacks": 14,
+      "clusters": [
+        {
+          "title": "separator-undefined-uses-default",
+          "duplicates": 14,
+          "signature": "name: '…'",
+          "crashHead": "po/separator-undefined-uses-default.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 79.847975",
+          "testFile": "separator-undefined-uses-default.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 4,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 740.9,
+      "costUsd": 0.02571,
+      "tokensIn": 22086,
+      "tokensOut": 11620,
+      "wallMs": 72663
+    },
+    "slugify-emoji": {
+      "id": "slugify-emoji",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "8b71983f3eb8cb111ee86828439293bc5cadd373",
+      "blind": false,
+      "note": "discarded emoji leaving invisible combining marks",
+      "reproduced": true,
+      "regressionAttacks": 17,
+      "clusters": [
+        {
+          "title": "emoji-variation-selector-preserved-when-transliterate-false",
+          "duplicates": 17,
+          "signature": "name: '…'",
+          "crashHead": "-preserved-when-transliterate-false.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.000424",
+          "testFile": "emoji-variation-selector-preserved-when-transliterate-false.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 17,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 1
+      },
+      "baselinePassed": true,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 740.8,
+      "costUsd": 0.05606,
+      "tokensIn": 27229,
+      "tokensOut": 30569,
+      "wallMs": 78508
+    },
+    "slugify-backslash": {
+      "id": "slugify-backslash",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "72080bb42d44b1f226dda43aaadbc17adb50cf94",
+      "blind": false,
+      "note": "backslash removed when it is the separator or preserved",
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
+        {
+          "title": "backslash-separator-basic",
+          "duplicates": 18,
+          "signature": "name: '…'",
+          "crashHead": "user/repo/backslash-separator-basic.faultline.test.ts:7:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 85.718587",
+          "testFile": "backslash-separator-basic.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 897.6,
+      "costUsd": 0.05103,
+      "tokensIn": 26649,
+      "tokensOut": 27361,
+      "wallMs": 67813
+    },
+    "slugify-preserve-translit": {
+      "id": "slugify-preserve-translit",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "13baa5465f494291ef50a6a5e436ef2e5c2f52da",
+      "blind": false,
+      "note": "preserveCharacters throwing for some characters when transliterate",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 0,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 18
+      },
+      "baselinePassed": true,
+      "errorSamples": [
+        {
+          "name": "preserveCharacters forward slash with transliterate disabled",
+          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.507719",
+          "base": "cters with forward slash works when transliterate is disabled\n  ---\n  duration_ms: 2.315917\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 79.264068"
+        },
+        {
+          "name": "preserveCharacters doubled exclamation with transliterate disabled",
+          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 77.254629",
+          "base": "ion in preserveCharacters works when transliterate is disabled\n  ---\n  duration_ms: 2.278843\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.82408"
+        },
+        {
+          "name": "preserveCharacters doubled ampersand with transliterate disabled",
+          "head": "s:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 79.295849",
+          "base": "and in preserveCharacters works when transliterate is disabled\n  ---\n  duration_ms: 2.396671\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 1\n# fail 0\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 94.60851"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1003.6,
+      "costUsd": 0.05838,
+      "tokensIn": 26669,
+      "tokensOut": 32252,
+      "wallMs": 97635
+    },
+    "slugify-locale": {
+      "id": "slugify-locale",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "6ba9215ca79eaa7df2240a658fb9f2eda1426a58",
+      "blind": true,
+      "note": "locale option dropping letters for Turkish and Azerbaijani",
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
+        {
+          "title": "locale-tr-single-uppercase-i",
+          "duplicates": 18,
+          "signature": "name: '…'",
+          "crashHead": "r/repo/locale-tr-single-uppercase-i.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 93.230783",
+          "testFile": "locale-tr-single-uppercase-i.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 905.7,
+      "costUsd": 0.02375,
+      "tokensIn": 22379,
+      "tokensOut": 10236,
+      "wallMs": 86381
+    },
+    "nanoid-non-integer-size": {
+      "id": "nanoid-non-integer-size",
+      "error": "Error: no attacks generated: boundary=Error: model did not return valid JSON after retry: Unexpected end of JSON input | contract=Error: model did not return valid JSON after retry: Unexpected end of JSON input | chaos=Error: model did not return valid JSON after retry: Unexpected end of JSON input"
+    },
+    "slugify-counter": {
+      "id": "slugify-counter",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "6d9750130927ac1ef478d277a53d14244a5d54a1",
+      "blind": false,
+      "note": "slugifyWithCounter returning the same slug twice",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 0,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 18
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "counter collision with space-separated numeric suffix",
+          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
+          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
+        },
+        {
+          "name": "counter collision after numberless counter exceeds two",
+          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
+          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
+        },
+        {
+          "name": "case-insensitive collision with lowercase disabled",
+          "head": "9AxcPO.js:13231:20)\n        at async Vitest._start (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}",
+          "base": "e_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:13070:3)\n        at async createVitest (file:///home/user/.npm/_npx/69c381f8ad94b576/node_modules/vitest/dist/chunks/cli-api.9v9AxcPO.js:14224:3)\n  }\n}"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 964.8,
+      "costUsd": 0.09476,
+      "tokensIn": 41892,
+      "tokensOut": 52699,
+      "wallMs": 122902
+    },
+    "nanoid-byte-request": {
+      "id": "nanoid-byte-request",
+      "repo": "ai/nanoid",
+      "fixSha": "ccb0e6ee5582eeb241ed3ea361eb98d5c5c7aea4",
+      "blind": false,
+      "note": "size customRandom's byte request from the ID length",
+      "reproduced": true,
+      "regressionAttacks": 12,
+      "clusters": [
+        {
+          "title": "customRandom zero defaultSize with explicit size 1",
+          "duplicates": 3,
+          "signature": "tap version n",
+          "crashHead": "-defaultsize-with-explicit-size-1.faultline.test.ts:13:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.729314",
+          "testFile": "customrandom-zero-defaultsize-with-explicit-size-1.faultline.test.ts"
+        },
+        {
+          "title": "customAlphabet unicode alphabet with negative defaultSize",
+          "duplicates": 4,
+          "signature": "name: '…'",
+          "crashHead": "alphabet-with-negative-defaultsize.faultline.test.ts:7:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.445008",
+          "testFile": "customalphabet-unicode-alphabet-with-negative-defaultsize.faultline.test.ts"
+        },
+        {
+          "title": "browser customRandom zero defaultSize with explicit size 1",
+          "duplicates": 2,
+          "signature": "tap version n",
+          "crashHead": "-defaultsize-with-explicit-size-1.faultline.test.ts:13:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.357107",
+          "testFile": "browser-customrandom-zero-defaultsize-with-explicit-size-1.faultline.test.ts"
+        },
+        {
+          "title": "browser-custom-random-step-size-id",
+          "duplicates": 3,
+          "signature": "name: '…'",
+          "crashHead": "rowser-custom-random-step-size-id.faultline.test.ts:14:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 74.784593",
+          "testFile": "browser-custom-random-step-size-id.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 12,
+        "runnable": 12,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1268.4,
+      "costUsd": 0.03679,
+      "tokensIn": 21776,
+      "tokensOut": 19085,
+      "wallMs": 122665
+    },
+    "nanoid-cli-fractional": {
+      "id": "nanoid-cli-fractional",
+      "repo": "ai/nanoid",
+      "fixSha": "58193a1d3aab9877315c42e995eb94667e0b1a4a",
+      "blind": false,
+      "note": "CLI validation of fractional and infinite ID sizes",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 18,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 972.4,
+      "costUsd": 0.05503,
+      "tokensIn": 10969,
+      "tokensOut": 33945,
+      "wallMs": 119819
+    },
+    "cookie-boolean-attrs": {
+      "id": "cookie-boolean-attrs",
+      "repo": "jshttp/cookie",
+      "fixSha": "71798d72650df42288f74e5ab49b65ec44df74fe",
+      "blind": false,
+      "note": "skip over of boolean attributes",
+      "reproduced": true,
+      "regressionAttacks": 18,
+      "clusters": [
+        {
+          "title": "parseSetCookie: HttpOnly with assigned value",
+          "duplicates": 8,
+          "signature": "expected undefined to be true // object.is equality",
+          "crashHead": "32m- Expected:\u001b[39m \ntrue\n\n\u001b[31m+ Received:\u001b[39m \nundefined\n\n ❯ src/parsesetcookie-httponly-with-assigned-value.faultline.test.ts:6:24\n      4| test(\"parseSetCookie sets httpOnly for 'HttpOnly=1'\", () => {\n      5|   const res = parseSetCookie(\"foo=bar; HttpOnly=1\");\n      6|   expect(res.httpOnly).toBe(true);\n       |                        ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parsesetcookie-httponly-with-assigned-value.faultline.test.ts"
+        },
+        {
+          "title": "parseSetCookie: Domain attribute without '='",
+          "duplicates": 4,
+          "signature": "expected false to be true // object.is equality",
+          "crashHead": "okie-domain-attribute-without.faultline.test.ts:6:63\n      4| test(\"parseSetCookie keeps an own 'domain' property for bare 'Domain'\"…\n      5|   const res = parseSetCookie(\"foo=bar; Domain\");\n      6|   expect(Object.prototype.hasOwnProperty.call(res, \"domain\")).toBe(tru…\n       |                                                               ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parsesetcookie-domain-attribute-without.faultline.test.ts"
+        },
+        {
+          "title": "stringifySetCookie: custom encode called on empty value",
+          "duplicates": 3,
+          "signature": "expected '…' to be '…' // object.is equality",
+          "crashHead": "\u001b[32m\"foo=\"\u001b[39m\nReceived: \u001b[31m\"foo=\u001b[7mx\u001b[27m\"\u001b[39m\n\n ❯ src/stringifysetcookie-custom-encode-called-on-empty-value.faultline.test.ts:7:15\n      5|   const encode = (s: string) => (s === \"\" ? \"x\" : s);\n      6|   const res = stringifySetCookie({ name: \"foo\", value: \"\" }, { encode …\n      7|   expect(res).toBe(\"foo=\");\n       |               ^\n      8| });\n      9| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringifysetcookie-custom-encode-called-on-empty-value.faultline.test.ts"
+        },
+        {
+          "title": "stringifySetCookie: custom encode throwing on empty value",
+          "duplicates": 1,
+          "signature": "empty not allowed",
+          "crashHead": "ifySetCookie does not throw when custom encode rejects emp…\n      5|   const encode = (s: string) => {\n      6|     if (s === \"\") throw new Error(\"empty not allowed\");\n       |                         ^\n      7|     return s;\n      8|   };\n ❯ stringifySetCookie src/index.ts:304:17\n ❯ src/stringifysetcookie-custom-encode-throwing-on-empty-value.faultline.test.ts:9:10\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringifysetcookie-custom-encode-throwing-on-empty-value.faultline.test.ts"
+        },
+        {
+          "title": "stringify-empty-value-does-not-throw",
+          "duplicates": 1,
+          "signature": "expected [function] to not throw an error but '…' was thrown",
+          "crashHead": "an error but 'Error: empty not allowed' was thrown\n\n\u001b[32m- Expected:\u001b[39m \nundefined\n\n\u001b[31m+ Received:\u001b[39m \n\"Error: empty not allowed\"\n\n ❯ src/stringify-empty-value-does-not-throw.faultline.test.ts:11:9\n      9|   expect(() =>\n     10|     stringifySetCookie({ name: 'a', value: '' }, { encode }),\n     11|   ).not.toThrow();\n       |         ^\n     12| });\n     13| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-empty-value-does-not-throw.faultline.test.ts"
+        },
+        {
+          "title": "parse-set-cookie-domain-valueless-overwrites",
+          "duplicates": 1,
+          "signature": "expected '…' to be undefined",
+          "crashHead": "d:\u001b[39m \n\"example.com\"\n\n ❯ src/parse-set-cookie-domain-valueless-overwrites.faultline.test.ts:6:25\n      4| test('a later valueless domain attribute overwrites the previous domai…\n      5|   const cookie = parseSetCookie('foo=bar; domain=example.com; domain');\n      6|   expect(cookie.domain).toBeUndefined();\n       |                         ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parse-set-cookie-domain-valueless-overwrites.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 922,
+      "costUsd": 0.05033,
+      "tokensIn": 30954,
+      "tokensOut": 25812,
+      "wallMs": 50174
+    },
+    "hono-replace-url-param": {
+      "id": "hono-replace-url-param",
+      "repo": "honojs/hono",
+      "fixSha": "528c479b63adac93f403633915be864ea9a80626",
+      "blind": false,
+      "note": "escape the parameter name in replaceUrlParam",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 18,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1114.5,
+      "costUsd": 0.02216,
+      "tokensIn": 8529,
+      "tokensOut": 12639,
+      "wallMs": 96767
+    },
+    "hono-method-override-ctype": {
+      "id": "hono-method-override-ctype",
+      "error": "Error: no attacks generated: boundary=Error: model did not return valid JSON after retry: Unexpected end of JSON input | contract=Error: model did not return valid JSON after retry: Unexpected end of JSON input | chaos=Error: model did not return valid JSON after retry: Unexpected end of JSON input"
+    },
+    "nanoid-cli-alphabet": {
+      "id": "nanoid-cli-alphabet",
+      "repo": "ai/nanoid",
+      "fixSha": "ca08cb09b1ef3f1a87373f9fc0ebe5d132326e38",
+      "blind": true,
+      "note": "cli alphabet validation",
+      "reproduced": true,
+      "regressionAttacks": 6,
+      "clusters": [
+        {
+          "title": "empty-alphabet-short-flag",
+          "duplicates": 6,
+          "signature": "name: '…'",
+          "crashHead": "ctual: ~\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///home/user/repo/bin/empty-alphabet-short-flag.faultline.test.ts:25:10)\n    async Test.run (node:internal/test_runner/test:980:9)\n    async startSubtestAfterBootstrap (node:internal/test_runner/harness:296:3)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 102.208628",
+          "testFile": "bin/empty-alphabet-short-flag.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 18,
+        "runnable": 12,
+        "survived": 0,
+        "preexisting": 6,
+        "errored": 6
+      },
+      "baselinePassed": false,
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 854.3,
+      "costUsd": 0.04967,
+      "tokensIn": 5136,
+      "tokensOut": 31829,
+      "wallMs": 261748
+    },
+    "hono-linear-zero-char": {
+      "id": "hono-linear-zero-char",
+      "repo": "honojs/hono",
+      "fixSha": "397574c1a3839429e322e489f9ef4a7b4e4b2fa5",
+      "blind": false,
+      "note": "match a regex parameter that matches zero characters",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 18,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1062.7,
+      "costUsd": 0.03229,
+      "tokensIn": 13605,
+      "tokensOut": 18128,
+      "wallMs": 98177
+    },
+    "hono-linear-literal-suffix": {
+      "id": "hono-linear-literal-suffix",
+      "repo": "honojs/hono",
+      "fixSha": "e04b4f2fd72bf9f91b124ad6d422bc7eee39a074",
+      "blind": false,
+      "note": "reject a literal suffix after a regex parameter",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 18,
+        "runnable": 18,
+        "survived": 0,
+        "preexisting": 18,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 811.4,
+      "costUsd": 0.04834,
+      "tokensIn": 12324,
+      "tokensOut": 29146,
+      "wallMs": 82775
+    },
+    "hono-router-backreference": {
+      "id": "hono-router-backreference",
+      "repo": "honojs/hono",
+      "fixSha": "03358245b7398ee121e9262d4df60465358ff85c",
+      "blind": true,
+      "note": "reject a regex parameter with a backreference or named group",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 6,
+        "runnable": 6,
+        "survived": 0,
+        "preexisting": 6,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 765.5,
+      "costUsd": 0.01773,
+      "tokensIn": 5881,
+      "tokensOut": 10349,
+      "wallMs": 89945
+    }
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "description": "Gold set: real historical bug-fix commits from popular Node/TS repos. Each item is presented as a differential pair: head = buggy state (the fix commit's parent), base = fixed state (the fix commit), with the maintainers' fix and test files hidden. 'Reproduced' = a generated attack fails on the buggy state and passes on the fixed state. Items marked blind=true were never inspected while tuning prompts.",
+  "selection": "Commits matching fix/bug messages, 2-8 changed files incl. source + test, <=120 changed lines, runnable on vitest or node:test. Titles are from the real fix commits and are NOT shown to the model during the run (leak prevention).",
+  "items": [
+    {
+      "id": "slugify-emoji",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "8b71983f3eb8cb111ee86828439293bc5cadd373",
+      "blind": false,
+      "note": "discarded emoji leaving invisible combining marks"
+    },
+    {
+      "id": "slugify-options-undefined",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "f797b6e378a4a80536edbd0967ac0858099bc324",
+      "blind": false,
+      "note": "options set to undefined overriding the defaults"
+    },
+    {
+      "id": "slugify-backslash",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "72080bb42d44b1f226dda43aaadbc17adb50cf94",
+      "blind": false,
+      "note": "backslash removed when it is the separator or preserved"
+    },
+    {
+      "id": "slugify-preserve-translit",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "13baa5465f494291ef50a6a5e436ef2e5c2f52da",
+      "blind": false,
+      "note": "preserveCharacters throwing for some characters when transliterate"
+    },
+    {
+      "id": "slugify-locale",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "6ba9215ca79eaa7df2240a658fb9f2eda1426a58",
+      "blind": true,
+      "note": "locale option dropping letters for Turkish and Azerbaijani"
+    },
+    {
+      "id": "slugify-counter",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "6d9750130927ac1ef478d277a53d14244a5d54a1",
+      "blind": false,
+      "note": "slugifyWithCounter returning the same slug twice"
+    },
+    {
+      "id": "nanoid-non-integer-size",
+      "repo": "ai/nanoid",
+      "fixSha": "0b2cec58ffd5ddc45978bf75a3bab46f53c76128",
+      "blind": false,
+      "note": "non-integer size in customRandom"
+    },
+    {
+      "id": "nanoid-byte-request",
+      "repo": "ai/nanoid",
+      "fixSha": "ccb0e6ee5582eeb241ed3ea361eb98d5c5c7aea4",
+      "blind": false,
+      "note": "size customRandom's byte request from the ID length"
+    },
+    {
+      "id": "nanoid-cli-fractional",
+      "repo": "ai/nanoid",
+      "fixSha": "58193a1d3aab9877315c42e995eb94667e0b1a4a",
+      "blind": false,
+      "note": "CLI validation of fractional and infinite ID sizes"
+    },
+    {
+      "id": "nanoid-cli-alphabet",
+      "repo": "ai/nanoid",
+      "fixSha": "ca08cb09b1ef3f1a87373f9fc0ebe5d132326e38",
+      "blind": true,
+      "note": "cli alphabet validation"
+    },
+    {
+      "id": "cookie-boolean-attrs",
+      "repo": "jshttp/cookie",
+      "fixSha": "71798d72650df42288f74e5ab49b65ec44df74fe",
+      "blind": false,
+      "note": "skip over of boolean attributes"
+    },
+    {
+      "id": "hono-jwt-b64sig",
+      "repo": "honojs/hono",
+      "fixSha": "52febbcc30bc509d5e4987577e63906fe08fc471",
+      "blind": false,
+      "note": "throw JwtTokenInvalid when the signature is not valid base64"
+    },
+    {
+      "id": "hono-accept-neg-q",
+      "repo": "honojs/hono",
+      "fixSha": "9b4e9c2864c30ea9275cf426e2d2716bd9f05195",
+      "blind": false,
+      "note": "clamp a negative q to 0, not 1"
+    },
+    {
+      "id": "hono-accept-q-case",
+      "repo": "honojs/hono",
+      "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
+      "blind": false,
+      "note": "treat the q parameter name as case-insensitive"
+    },
+    {
+      "id": "hono-linear-empty-seg",
+      "repo": "honojs/hono",
+      "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
+      "blind": true,
+      "note": "don't match an empty path segment as a param"
+    },
+    {
+      "id": "hono-aws-binary-xml",
+      "repo": "honojs/hono",
+      "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
+      "blind": false,
+      "note": "treat binary +xml archive media types as binary"
+    }
+  ]
+}
