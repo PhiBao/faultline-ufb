@@ -61,6 +61,7 @@ CREATE TABLE IF NOT EXISTS findings (
   verdict TEXT NOT NULL,
   challenge_json TEXT,
   unresolved_baseline INTEGER NOT NULL DEFAULT 0,
+  duplicate_count INTEGER NOT NULL DEFAULT 1,
   created_at INTEGER NOT NULL
 );
 CREATE INDEX IF NOT EXISTS idx_findings_run ON findings(run_id);
@@ -76,6 +77,11 @@ CREATE INDEX IF NOT EXISTS idx_logs_run ON logs(run_id);
 
 try {
   db.exec(`ALTER TABLE findings ADD COLUMN unresolved_baseline INTEGER NOT NULL DEFAULT 0`);
+} catch {
+  // column already exists
+}
+try {
+  db.exec(`ALTER TABLE findings ADD COLUMN duplicate_count INTEGER NOT NULL DEFAULT 1`);
 } catch {
   // column already exists
 }
@@ -207,8 +213,8 @@ function rowToAttack(r: Record<string, unknown>): Attack {
 // ---- findings ----
 
 const insFinding = db.prepare(
-  `INSERT INTO findings (id, run_id, attack_id, title, severity, hypothesis, test_code, crash_output, repro_cmd, origin_model, target_file, verdict, challenge_json, unresolved_baseline, created_at)
-   VALUES (@id, @runId, @attackId, @title, @severity, @hypothesis, @testCode, @crashOutput, @reproCmd, @originModel, @targetFile, @verdict, @challenge, @unresolved, @createdAt)`,
+  `INSERT INTO findings (id, run_id, attack_id, title, severity, hypothesis, test_code, crash_output, repro_cmd, origin_model, target_file, verdict, challenge_json, unresolved_baseline, duplicate_count, created_at)
+   VALUES (@id, @runId, @attackId, @title, @severity, @hypothesis, @testCode, @crashOutput, @reproCmd, @originModel, @targetFile, @verdict, @challenge, @unresolved, @dupCount, @createdAt)`,
 );
 const updFinding = db.prepare(`UPDATE findings SET challenge_json = ? WHERE id = ?`);
 const getFindingsByRun = db.prepare(`SELECT * FROM findings WHERE run_id = ? ORDER BY created_at`);
@@ -220,7 +226,8 @@ export function insertFinding(f: Finding, createdAt: number): void {
     hypothesis: f.hypothesis, testCode: f.testCode, crashOutput: f.crashOutput,
     reproCmd: f.reproCmd, originModel: f.originModel, targetFile: f.targetFile ?? null,
     verdict: f.verdict, challenge: f.challenge ? JSON.stringify(f.challenge) : null,
-    unresolved: f.unresolvedBaseline ? 1 : 0, createdAt,
+    unresolved: f.unresolvedBaseline ? 1 : 0,
+    dupCount: f.duplicateCount ?? 1, createdAt,
   });
 }
 
@@ -253,6 +260,7 @@ function rowToFinding(r: Record<string, unknown>): Finding {
     verdict: r.verdict as Finding["verdict"],
     challenge: r.challenge_json ? JSON.parse(r.challenge_json as string) : undefined,
     ...(r.unresolved_baseline ? { unresolvedBaseline: true } : {}),
+    ...(r.duplicate_count && Number(r.duplicate_count) > 1 ? { duplicateCount: Number(r.duplicate_count) } : {}),
   };
 }
 

@@ -84,7 +84,7 @@ test("buildRolePrompt includes PR data and role persona/focus", () => {
     assert.ok(msgs[1].content.includes(role.focus));
     assert.ok(msgs[1].content.includes("Fix cursor"));
     assert.ok(msgs[1].content.includes("src/cursor.ts"));
-    assert.ok(msgs[0].content.includes("faultline-attacks/"));
+    assert.ok(msgs[0].content.includes(".faultline.test.ts"));
     assert.ok(msgs[0].content.includes("UNTRUSTED DATA"));
   }
 });

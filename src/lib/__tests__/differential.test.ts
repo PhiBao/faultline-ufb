@@ -10,6 +10,8 @@ import {
   trimCrashOutput,
   makeFinding,
   rollupStats,
+  crashSignature,
+  clusterRegressions,
 } from "../differential.ts";
 import type { Attack, ExecResult } from "../types.ts";
 
@@ -128,4 +130,28 @@ test("rollupStats counts every verdict honestly", () => {
   assert.equal(stats.preexisting, 1);
   assert.equal(stats.errored, 1);
   assert.equal(stats.attacksGenerated, 6);
+});
+
+test("crashSignature collapses values, paths, and line numbers", () => {
+  const a = crashSignature("× test one 9ms\n→ opt.priority.charAt is not a function\n❯ src/utils/x.test.ts:12:5");
+  const b = crashSignature("× test two 4ms\n→ opt.priority.charAt is not a function\n❯ src/utils/y.test.ts:88:1");
+  assert.equal(a, b);
+  const c = crashSignature("AssertionError: expected 'a=b; Priority=LOW' to be 'a=b; Priority=lOW'");
+  const d = crashSignature("AssertionError: expected 'x=1; Priority=High' to be 'x=1; Priority=high'");
+  assert.equal(c, d);
+  assert.notEqual(a, c);
+});
+
+test("clusterRegressions groups duplicates and keeps the first", () => {
+  const attacks = [
+    mkAttack({ id: "a1", head: fail("→ opt.priority.charAt is not a function"), base: pass(), verdict: "regression", targetFile: "src/x.ts" }),
+    mkAttack({ id: "a2", head: fail("→ opt.priority.charAt is not a function"), base: pass(), verdict: "regression", targetFile: "src/x.ts" }),
+    mkAttack({ id: "a3", head: fail("AssertionError: expected 'A' to be 'B'"), base: pass(), verdict: "regression", targetFile: "src/x.ts" }),
+    mkAttack({ id: "a4", head: pass(), base: pass(), verdict: "survived" }),
+  ];
+  const clusters = clusterRegressions(attacks);
+  assert.equal(clusters.length, 2);
+  assert.equal(clusters[0].representative.id, "a1");
+  assert.equal(clusters[0].duplicates, 2);
+  assert.equal(clusters[1].duplicates, 1);
 });

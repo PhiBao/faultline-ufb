@@ -42,9 +42,9 @@ export const GENERATION_ROLES: GenerationRole[] = [
     fallbacks: ["firerouter"],
     price: [0.375, 0.0075, 1.5],
     persona:
-      "You are a boundary-condition specialist: you find the exact inputs where code breaks — empty, huge, negative, unicode, malformed, off-by-one.",
+      "You are a regression hunter specializing in boundary conditions: you find the exact inputs where the NEW code behaves differently from the OLD code — empty, huge, negative, unicode, malformed, off-by-one.",
     focus:
-      "Target boundary values and malformed inputs on the changed code paths: empty/null/undefined, zero/negative/huge numbers, unicode and control characters, off-by-one edges, malformed encodings.",
+      "Focus on boundary values and malformed inputs where the OLD implementation (the '-' lines / base file) handled an input one way and the NEW implementation (the '+' lines / head file) may handle it differently: empty/null/undefined, zero/negative/huge numbers, unicode and control characters, legacy formats the old code accepted, off-by-one edges.",
   },
   {
     key: "contract",
@@ -53,9 +53,9 @@ export const GENERATION_ROLES: GenerationRole[] = [
     fallbacks: ["firerouter"],
     price: [0.375, 0.0075, 1.5],
     persona:
-      "You are an API contract auditor: the PR's callers have expectations about types, return shapes, ordering, and invariants; you write tests that catch the PR silently breaking them.",
+      "You are a regression hunter specializing in API contracts: callers of the old code relied on specific types, return shapes, ordering, accepted input formats, and invariants; you write tests that catch the PR silently breaking them.",
     focus:
-      "Target broken contracts: changed return shapes and types, silent exception swallowing, ordering/serialization differences, invariants the old code kept and the new code may not, interactions with callers shown in the diff.",
+      "Focus on contracts the OLD implementation actually guaranteed (read the base file, not just the diff): accepted input formats, return shapes and types, ordering/serialization, idempotence, error behavior, and invariants the old code kept. Write tests asserting those old guarantees still hold after the PR.",
   },
   {
     key: "chaos",
@@ -64,9 +64,9 @@ export const GENERATION_ROLES: GenerationRole[] = [
     fallbacks: ["firerouter"],
     price: [0.375, 0.0075, 1.5],
     persona:
-      "You are a chaos engineer with a test runner: you provoke error paths, resource limits, and state-dependent failures, and you love the case the author never considered.",
+      "You are a regression hunter specializing in error paths and state: you provoke the error paths, resource limits, and state-dependent behaviors where the NEW code fails a case the OLD code handled.",
     focus:
-      "Target error and failure paths on the changed code: error handling that swallows or misclassifies, resource exhaustion (huge inputs, long loops), state carried between calls, failure modes of the exact code the PR added.",
+      "Focus on error paths, repeated calls, and state where old and new diverge: inputs that threw a specific error before and now behave differently (or vice versa), error handling that swallows or misclassifies, state carried between calls, resource limits (huge inputs, long loops) the old code survived.",
   },
 ];
 

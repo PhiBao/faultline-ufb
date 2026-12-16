@@ -72,7 +72,8 @@ Do not: use closed models; generate attacks against unchanged files; skip valida
 Done when: on a real PR, ≥ 12 validated attacks generate in ≤ 40s wall time with tok/s recorded; unit tests pass with recorded fixture responses.
 Verify: `pnpm test src/lib/__tests__/attacks.test.ts` + one real generation run logged in task notes
 
-### T08 — Execution engine wiring
+### T08 — Execution engine wiring ✅
+Note: dual sandboxes parallel, baseline on base only, 3-way concurrency per sandbox, one-shot repair loop (auto), classifyExec hardened (coverage off, 'No test files found' + ENOENT = exec error), attack files placed beside target module + vitest config fallback. Prompts iterated to regression semantics (valid-before-PR inputs, intended changes excluded) + root-cause clustering (12 attacks → 5 findings, dup counts).
 Depends on: T04, T07
 Files: `src/lib/sandbox.ts` (extend), `src/lib/orchestrator.ts` (phases)
 Uses: DECISIONS D5/D6/D7, T04 module
@@ -91,7 +92,8 @@ Do not: bend verdict semantics for nicer demos; special-case repos.
 Done when: exhaustive unit tests of the verdict matrix (including error/pre-existing/unresolved-baseline combos) pass.
 Verify: `pnpm test src/lib/__tests__/differential.test.ts`
 
-### T10 — End-to-end orchestrator integration
+### T10 — End-to-end orchestrator integration ✅
+Note: no stubs left; real run on hono#4293 completes in ~145s (18 attacks, 5 clustered findings, baseline pass, est $0.04/run, ~1,200 tok/s peak). e2e-one-run.ts verified twice.
 Depends on: T07, T08, T09
 Files: `src/lib/orchestrator.ts` (final wiring), remove all `// STUB` markers
 Uses: all prior modules

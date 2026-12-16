@@ -51,9 +51,8 @@ export function emit(runId: string, event: SSEEvent): void {
 export interface RunContext {
   run: Run;
   stats: RunStats;
-  // phase implementations attach their outputs here (T06+):
-  // prContext?: PrContext  (github.ts)
-  // sandboxes?: ...        (sandbox.ts)
+  prContext?: import("./github").PrContext;
+  sandboxes?: { head?: import("./sandbox").ExecSandbox; base?: import("./sandbox").ExecSandbox };
   [key: string]: unknown;
 }
 
@@ -110,10 +109,17 @@ export function startRun(run: Run): void {
     .catch((e: unknown) => {
       failRun(ctx, e instanceof Error ? e.message : String(e));
     })
-    .finally(() => {
+    .finally(async () => {
       clearTimeout(deadline);
       active.delete(run.id);
+      await killSandboxes(ctx);
     });
+}
+
+async function killSandboxes(ctx: RunContext): Promise<void> {
+  const s = ctx.sandboxes;
+  ctx.sandboxes = undefined;
+  await Promise.allSettled([s?.head?.kill(), s?.base?.kill()]);
 }
 
 function failRun(ctx: RunContext, message: string): void {
@@ -238,7 +244,7 @@ async function phaseGenerate(ctx: RunContext): Promise<void> {
     if (res.status === "fulfilled") {
       const { drafts, usage, ms } = res.value;
       addUsage(ctx, usage);
-      const attacks = draftsToAttacks(ctx.run.id, role.key, drafts, usage);
+      const attacks = draftsToAttacks(ctx.run.id, role.key, drafts, usage, pr.files.map((f) => f.filename));
       for (const a of attacks) {
         store.insertAttack(a, Date.now());
         emitAttack(a, true);
@@ -269,26 +275,197 @@ function GENERATION_ROLES_COUNT(): number {
   return GENERATION_ROLES.length;
 }
 
+import {
+  ExecSandbox,
+  prepareRepo,
+  runBaseline,
+  runAttack,
+} from "./sandbox";
+import { classifyAttack, clusterRegressions, makeFinding, rollupStats } from "./differential";
+import { REASONING_MODEL, callJson } from "./fireworks";
+import { buildRepairPrompt } from "./attacks";
+
+async function mapLimit<T, R>(items: T[], limit: number, fn: (t: T, i: number) => Promise<R>): Promise<R[]> {
+  const out: R[] = new Array(items.length);
+  let next = 0;
+  async function worker() {
+    while (next < items.length) {
+      const i = next++;
+      out[i] = await fn(items[i], i);
+    }
+  }
+  await Promise.all(Array.from({ length: Math.min(limit, items.length) }, worker));
+  return out;
+}
+
+async function createSandboxWithRetry(label: string, ctx: RunContext): Promise<ExecSandbox> {
+  let lastErr: unknown = null;
+  for (let attempt = 1; attempt <= 2; attempt++) {
+    try {
+      const sbx = await ExecSandbox.create(300_000);
+      log(ctx, "info", `${label} sandbox ${sbx.id} booted`);
+      return sbx;
+    } catch (e) {
+      lastErr = e;
+      log(ctx, "warn", `${label} sandbox boot failed (attempt ${attempt}/2): ${String(e).slice(0, 120)}`);
+    }
+  }
+  throw new Error(`${label} sandbox could not boot after retry: ${String(lastErr).slice(0, 200)}`);
+}
+
 async function phaseSandboxPrep(ctx: RunContext): Promise<void> {
   setStatus(ctx, "sandbox_prep");
-  // STUB(T08): E2B dual sandboxes in src/lib/sandbox.ts
-  throw new Error("engine not wired yet: sandbox prep lands in T08");
+  const pr = ctx.prContext!;
+  log(ctx, "info", `booting dual sandboxes (head + base) for ${pr.repo}…`);
+
+  const [headSbx, baseSbx] = await Promise.all([
+    createSandboxWithRetry("head", ctx),
+    createSandboxWithRetry("base", ctx),
+  ]);
+  ctx.sandboxes = { head: headSbx, base: baseSbx };
+
+  const t0 = Date.now();
+  const [headPrep, basePrep] = await Promise.all([
+    prepareRepo(headSbx, pr.repo, pr.headSha),
+    prepareRepo(baseSbx, pr.repo, pr.baseSha),
+  ]);
+  if (!headPrep.ok) {
+    throw new Error(`unsupported: head checkout/install failed — ${headPrep.reason}`);
+  }
+  if (!basePrep.ok) {
+    throw new Error(`unsupported: base checkout/install failed — ${basePrep.reason}`);
+  }
+  log(
+    ctx,
+    "info",
+    `repo prepared in ${((Date.now() - t0) / 1000).toFixed(1)}s (head install ${(headPrep.installMs / 1000).toFixed(1)}s · base install ${(basePrep.installMs / 1000).toFixed(1)}s)`,
+  );
 }
 
 async function phaseBaseline(ctx: RunContext): Promise<void> {
   setStatus(ctx, "baseline");
-  // STUB(T08): baseline test gate
-  throw new Error("engine not wired yet: baseline gate lands in T08");
+  const pr = ctx.prContext!;
+  const baseSbx = ctx.sandboxes!.base!;
+  log(ctx, "info", `running baseline suite on base ref: ${pr.runner ?? "vitest"}…`);
+  const { result, cmd } = await runBaseline(baseSbx, pr.runner);
+  ctx.run.baselinePassed = result.status === "pass";
+  store.updateRun(ctx.run.id, { baselinePassed: ctx.run.baselinePassed });
+  emit(ctx.run.id, { type: "run:status", status: "baseline", baselinePassed: ctx.run.baselinePassed });
+  if (result.status === "pass") {
+    log(ctx, "info", `baseline passed in ${(result.ms / 1000).toFixed(1)}s (${cmd})`);
+  } else {
+    log(
+      ctx,
+      "warn",
+      `baseline suite did not pass (${result.status}, ${(result.ms / 1000).toFixed(1)}s) — findings will be labeled unresolved-baseline`,
+    );
+  }
 }
+
+const EXEC_CONCURRENCY = 3;
 
 async function phaseExecute(ctx: RunContext): Promise<void> {
   setStatus(ctx, "executing");
-  // STUB(T08): per-attack isolated execution + repair loop
-  throw new Error("engine not wired yet: execution lands in T08");
+  const pr = ctx.prContext!;
+  const headSbx = ctx.sandboxes!.head!;
+  const baseSbx = ctx.sandboxes!.base!;
+  const attacks = store.getAttacks(ctx.run.id);
+  log(ctx, "info", `executing ${attacks.length} attacks against PR head and base (concurrency ${EXEC_CONCURRENCY})…`);
+
+  const results = await mapLimit(attacks, EXEC_CONCURRENCY, async (attack) => {
+    let head = await runAttack(headSbx, attack.testFile, attack.testCode, pr.runner);
+    let base = await runAttack(baseSbx, attack.testFile, attack.testCode, pr.runner);
+
+    // Repair loop: attacks that error to run get ONE repair call with the
+    // error text, then re-run once (DECISIONS D11).
+    if (head.status === "error" || base.status === "error") {
+      const errText = head.status === "error" ? head.output : base.output;
+      const repaired = await repairAttack(ctx, attack, errText, pr.runner);
+      if (repaired) {
+        attack.testCode = repaired.testCode;
+        attack.phase = "repairing";
+        store.updateAttack(attack);
+        emitAttack(attack, false);
+        log(ctx, "info", `repaired: ${attack.name.slice(0, 60)} — re-running`);
+        head = await runAttack(headSbx, attack.testFile, attack.testCode, pr.runner);
+        base = await runAttack(baseSbx, attack.testFile, attack.testCode, pr.runner);
+      }
+    }
+
+    attack.head = head;
+    attack.base = base;
+    attack.verdict = classifyAttack(head, base);
+    attack.phase = "ready";
+    store.updateAttack(attack);
+    emitAttack(attack, false);
+    return attack;
+  });
+
+  for (const a of results) {
+    const tag =
+      a.verdict === "regression"
+        ? "BROKEN"
+        : a.verdict === "survived"
+          ? "survived"
+          : a.verdict === "preexisting"
+            ? "preexisting"
+            : "errored";
+    log(ctx, "info", `[${tag}] ${a.name.slice(0, 70)} (head ${a.head?.status} · base ${a.base?.status} · ${a.head?.ms ?? "?"}ms)`);
+  }
+}
+
+async function repairAttack(
+  ctx: RunContext,
+  attack: Attack,
+  errorOutput: string,
+  runner: string | null,
+): Promise<{ testCode: string } | null> {
+  try {
+    const { data, usage } = await callJson(
+      REASONING_MODEL.id,
+      {
+        messages: buildRepairPrompt(attack, errorOutput, runner),
+        maxTokens: 8000,
+        temperature: 0.2,
+        reasoningEffort: "low",
+      },
+      (parsed) => {
+        const o = parsed as { testCode?: unknown };
+        if (typeof o.testCode !== "string" || !/test\s*\(|it\s*\(/.test(o.testCode)) {
+          throw new Error("repaired testCode missing or has no test()");
+        }
+        return { testCode: o.testCode };
+      },
+    );
+    addUsage(ctx, usage);
+    return data;
+  } catch {
+    return null;
+  }
 }
 
 async function phaseVerdict(ctx: RunContext): Promise<void> {
   setStatus(ctx, "verdicting");
-  // STUB(T09): differential verdicts in src/lib/differential.ts
-  throw new Error("engine not wired yet: verdicts land in T09");
+  const pr = ctx.prContext!;
+  const attacks = store.getAttacks(ctx.run.id);
+  ctx.stats = rollupStats(attacks, ctx.stats);
+
+  const unresolvedBaseline = ctx.run.baselinePassed === false;
+  // Collapse duplicate regressions by root-cause signature: one finding per bug.
+  const clusters = clusterRegressions(attacks);
+  for (const { representative, duplicates } of clusters) {
+    const f = makeFinding(ctx.run.id, pr.headSha, representative, pr.runner, unresolvedBaseline);
+    if (duplicates > 1) f.duplicateCount = duplicates;
+    store.insertFinding(f, Date.now());
+    emitFinding(f);
+  }
+  if (clusters.length > 0 && clusters.some((c) => c.duplicates > 1)) {
+    log(ctx, "info", `clustered ${ctx.stats.findings} regression attacks into ${clusters.length} distinct root causes`);
+  }
+  persistStats(ctx);
+  log(
+    ctx,
+    "info",
+    `verdicts: ${ctx.stats.findings} broken · ${ctx.stats.survivors} survived · ${ctx.stats.preexisting} preexisting · ${ctx.stats.errored} errored`,
+  );
 }

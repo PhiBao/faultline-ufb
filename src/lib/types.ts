@@ -131,6 +131,7 @@ export interface Finding {
   targetFile?: string;
   verdict: "regression";
   unresolvedBaseline?: boolean;
+  duplicateCount?: number; // attacks collapsed into this finding's root cause
   challenge?: {
     messages: ChallengeMessage[];
     reAttackId?: string;

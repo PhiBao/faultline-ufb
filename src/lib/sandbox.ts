@@ -122,7 +122,7 @@ export function baselineCommand(runner: string | null): string {
     case "node:test":
       return "node --test";
     default:
-      return "npx vitest run --reporter=dot";
+      return "npx vitest run --reporter=dot --coverage.enabled=false";
   }
 }
 
@@ -134,7 +134,7 @@ export function attackCommand(testFile: string, runner: string | null): string {
     case "node:test":
       return `node --test ${testFile}`;
     default:
-      return `npx vitest run ${testFile} --reporter=basic`;
+      return `npx vitest run ${testFile} --reporter=basic --coverage.enabled=false`;
   }
 }
 
@@ -158,7 +158,7 @@ export async function runBaseline(
 // Errors that mean "the attack test itself could not run" (repairable), as
 // opposed to "the attack ran and the code failed" (a real verdict).
 const EXEC_ERROR_RE =
-  /(Failed to load|SyntaxError|Cannot find module|ERR_MODULE_NOT_FOUND|ERR_UNKNOWN_FILE_EXTENSION|No test suite found|Failed to resolve import|Transform failed|Unexpected token|Test Files\s+.*no tests|does not provide an export named)/i;
+  /(Failed to load|SyntaxError|Cannot find module|ERR_MODULE_NOT_FOUND|ERR_UNKNOWN_FILE_EXTENSION|No test suite found|No test files found|Failed to resolve import|Transform failed|Unexpected token|Test Files\s+.*no tests|does not provide an export named|ENOENT|Unhandled Error)/i;
 
 export function classifyExec(exitCode: number | null, output: string): ExecResult["status"] {
   if (exitCode === 0) return "pass";
@@ -166,6 +166,12 @@ export function classifyExec(exitCode: number | null, output: string): ExecResul
   if (EXEC_ERROR_RE.test(output)) return "error";
   return "fail";
 }
+
+// Minimal vitest config used when the repo's own include patterns don't match
+// the attack file's location (fallback path only).
+const FALLBACK_VITEST_CONFIG = `import { defineConfig } from 'vitest/config';
+export default defineConfig({ test: { include: ['**/*.faultline.test.ts'], passWithNoTests: false } });
+`;
 
 /** Write one attack file into the sandbox and execute it in isolation. */
 export async function runAttack(
@@ -175,12 +181,31 @@ export async function runAttack(
   runner: string | null,
 ): Promise<ExecResult> {
   const path = `${REPO_DIR}/${testFile}`;
-  // ensure the faultline-attacks directory exists
-  await sbx.run(`mkdir -p ${REPO_DIR}/faultline-attacks`, { timeoutMs: 10_000, cwd: "/home/user" });
+  const dir = testFile.includes("/") ? testFile.slice(0, testFile.lastIndexOf("/")) : "";
+  if (dir) {
+    await sbx.run(`mkdir -p ${REPO_DIR}/${dir}`, { timeoutMs: 10_000, cwd: "/home/user" });
+  }
   await sbx.writeFile(path, testCode);
   const cmd = attackCommand(testFile, runner);
-  const r = await sbx.run(cmd, { timeoutMs: 65_000 });
-  const output = (r.stdout + "\n" + r.stderr).trim();
+  let r = await sbx.run(cmd, { timeoutMs: 65_000 });
+  let output = (r.stdout + "\n" + r.stderr).trim();
+
+  // Fallback: the repo's include patterns didn't pick up the attack file.
+  if (r.exitCode !== 0 && /No test files found/i.test(output)) {
+    if (runner === "jest") {
+      r = await sbx.run(`npx jest ${testFile} --testMatch "**/*.faultline.test.ts"`, { timeoutMs: 65_000 });
+    } else if (runner === "node:test") {
+      r = await sbx.run(`node --test ${testFile}`, { timeoutMs: 65_000 });
+    } else {
+      await sbx.writeFile(`${REPO_DIR}/faultline.vitest.config.mjs`, FALLBACK_VITEST_CONFIG);
+      r = await sbx.run(
+        `npx vitest run ${testFile} --config faultline.vitest.config.mjs --reporter=dot --coverage.enabled=false`,
+        { timeoutMs: 65_000 },
+      );
+    }
+    output = (r.stdout + "\n" + r.stderr).trim();
+  }
+
   return {
     status: classifyExec(r.exitCode, output),
     exitCode: r.exitCode,

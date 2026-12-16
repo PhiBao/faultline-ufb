@@ -21,6 +21,7 @@ export interface PrFile {
   deletions: number;
   patch?: string; // per-file diff hunks (from the files endpoint)
   content?: string; // full file content at head, size-capped
+  baseContent?: string; // full file content at base, size-capped
 }
 
 export interface PrContext {
@@ -163,21 +164,25 @@ export async function fetchPrContext(
 
   const selected = selectChangedFiles(textual, MAX_FILES, MAX_DIFF_LINES);
 
-  // Fetch full content for each selected file at the head SHA, size-capped.
+  // Fetch full content for each selected file at head AND base (the model
+  // needs the old behavior to write regression attacks), size-capped.
   const files: PrFile[] = [];
   let totalContent = 0;
   for (const f of selected) {
+    const path = `/repos/${owner}/${repoName}/contents/${encodeURIComponent(f.filename)}`;
+    const [headRaw, baseRaw] = await Promise.all([
+      ghRaw(`${path}?ref=${pr.head.sha}`),
+      f.status === "added" ? Promise.resolve(null) : ghRaw(`${path}?ref=${pr.base.sha}`),
+    ]);
     let content: string | undefined;
-    const raw = await ghRaw(
-      `/repos/${owner}/${repoName}/contents/${encodeURIComponent(f.filename)}?ref=${pr.head.sha}`,
-    );
-    if (
-      raw &&
-      raw.length <= MAX_FILE_CONTENT_CHARS &&
-      totalContent + raw.length <= MAX_TOTAL_CONTENT_CHARS
-    ) {
-      content = raw;
-      totalContent += raw.length;
+    let baseContent: string | undefined;
+    if (headRaw && headRaw.length <= MAX_FILE_CONTENT_CHARS && totalContent + headRaw.length <= MAX_TOTAL_CONTENT_CHARS) {
+      content = headRaw;
+      totalContent += headRaw.length;
+    }
+    if (baseRaw && baseRaw.length <= MAX_FILE_CONTENT_CHARS && totalContent + baseRaw.length <= MAX_TOTAL_CONTENT_CHARS) {
+      baseContent = baseRaw;
+      totalContent += baseRaw.length;
     }
     files.push({
       filename: f.filename,
@@ -186,6 +191,7 @@ export async function fetchPrContext(
       deletions: f.deletions,
       patch: f.patch,
       content,
+      baseContent,
     });
   }
 

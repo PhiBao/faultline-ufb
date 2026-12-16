@@ -48,6 +48,43 @@ export function trimCrashOutput(output: string, maxChars = 4000): string {
   return `…(${cleaned.length - maxChars} chars trimmed)…\n` + cleaned.slice(-maxChars);
 }
 
+/**
+ * Root-cause signature of a crash output: the first meaningful error line,
+ * stripped of file paths, line numbers, and concrete values so that attacks
+ * hitting the same bug collapse into one finding.
+ */
+export function crashSignature(output: string): string {
+  const clean = output.replace(/\x1b\[[0-9;]*m/g, "");
+  const lines = clean.split("\n").map((l) => l.trim());
+  const errLine =
+    lines.find((l) => /(AssertionError|TypeError|ReferenceError|RangeError|SyntaxError|Error:|→)/.test(l)) ??
+    lines.find((l) => l.length > 0) ??
+    "unknown";
+  return errLine
+    .replace(/^[×✗→❯]+\s*/u, "")
+    .replace(/\/[A-Za-z0-9._/-]+\.(?:[cm]?[jt]sx?):\d+(?::\d+)?/g, "<file>")
+    .replace(/'[^']*'/g, "'…'")
+    .replace(/"[^"]*"/g, '"…"')
+    .replace(/\b\d+(?:\.\d+)?\b/g, "N")
+    .slice(0, 160)
+    .toLowerCase();
+}
+
+/** Group regression attacks by root cause; keep the first as representative. */
+export function clusterRegressions(
+  attacks: Attack[],
+): { representative: Attack; duplicates: number }[] {
+  const groups = new Map<string, { representative: Attack; duplicates: number }>();
+  for (const a of attacks) {
+    if (a.verdict !== "regression" || !a.head) continue;
+    const sig = `${a.targetFile ?? ""}|${crashSignature(a.head.output)}`;
+    const g = groups.get(sig);
+    if (g) g.duplicates += 1;
+    else groups.set(sig, { representative: a, duplicates: 1 });
+  }
+  return [...groups.values()];
+}
+
 export function makeFinding(
   runId: string,
   headSha: string,
