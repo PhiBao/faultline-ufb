@@ -14,7 +14,7 @@ import {
   type SSEEvent,
 } from "./types";
 import * as store from "./store";
-import { registerActiveCounter } from "./ratelimit";
+import { registerActiveCounter, releaseRunSlot } from "./ratelimit";
 
 // ---- SSE bus (in-process) ----
 
@@ -69,7 +69,7 @@ export function log(ctx: RunContext, level: LogLine["level"], text: string): voi
 
 export function setStatus(ctx: RunContext, status: Run["status"]): void {
   ctx.run.status = status;
-  store.updateRun(ctx.run.id, { status });
+  store.updateRun(ctx.run.id, { status, error: ctx.run.error });
   emit(ctx.run.id, {
     type: "run:status",
     status,
@@ -100,7 +100,7 @@ const timeoutMs = Number(process.env.RUN_TIMEOUT_MS ?? 300_000);
 
 const active = new Set<string>();
 
-export function startRun(run: Run): void {
+export function startRun(run: Run, ip?: string): void {
   if (active.has(run.id)) return;
   active.add(run.id);
   const ctx: RunContext = { run, stats: { ...EMPTY_STATS, models: [] } };
@@ -119,6 +119,7 @@ export function startRun(run: Run): void {
     .finally(async () => {
       clearTimeout(deadline);
       active.delete(run.id);
+      if (ip) releaseRunSlot(ip);
       await killSandboxes(ctx);
     });
 }
@@ -251,9 +252,8 @@ async function phaseGenerate(ctx: RunContext): Promise<void> {
 
   let okRoles = 0;
   const failedRoles: string[] = [];
-  for (let i = 0; i < settled.length; i++) {
+  const handleResult = (i: number, res: PromiseSettledResult<{ role: (typeof GENERATION_ROLES)[number]; drafts: import("./attacks").AttackDraft[]; usage: CallUsage; ms: number }>) => {
     const role = GENERATION_ROLES[i];
-    const res = settled[i];
     if (res.status === "fulfilled") {
       const { drafts, usage, ms } = res.value;
       addUsage(ctx, usage);
@@ -273,6 +273,21 @@ async function phaseGenerate(ctx: RunContext): Promise<void> {
       failedRoles.push(role.key);
       log(ctx, "warn", `${role.key}: generation failed — ${String(res.reason).slice(0, 200)}`);
     }
+  };
+  for (let i = 0; i < settled.length; i++) handleResult(i, settled[i]);
+
+  // Second chance: if every persona failed (transient empty output), retry once.
+  if (okRoles === 0) {
+    log(ctx, "warn", "all personas failed — retrying generation once");
+    failedRoles.length = 0;
+    const retry = await Promise.allSettled(
+      GENERATION_ROLES.map(async (role) => {
+        const t0 = Date.now();
+        const { drafts, usage } = await generateAttacksForRole(role, pr);
+        return { role, drafts, usage, ms: Date.now() - t0 };
+      }),
+    );
+    for (let i = 0; i < retry.length; i++) handleResult(i, retry[i]);
   }
 
   persistStats(ctx);

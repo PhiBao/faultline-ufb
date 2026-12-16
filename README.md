@@ -4,7 +4,7 @@
 
 Faultline is the adversarial verifier for AI-written code. Paste any public GitHub pull request; it generates ~18 adversarial tests across three personas (routed through Fireworks Nexus Auto), executes them against the PR and its base branch in isolated E2B sandboxes, and reports only **differential failures** — a test that fails on the PR and passes on main, shipped with the crash output and a copyable repro command. When nothing breaks you get a clean verdict you can act on: *18 attacks · 0 survivors*.
 
-- **Live app**: `<!-- LIVE_URL -->` (paste a public Node/TS PR URL — e.g. `github.com/honojs/hono/pull/4293`)
+- **Live app**: `https://faultline-ufb.fly.dev` (paste a public Node/TS PR URL — e.g. `github.com/honojs/hono/pull/4293`)
 - **Proof**: [architecture diagram](docs/architecture.svg) · [gold-set eval results](#gold-set-eval) · [evidence runs](EVIDENCE.md) · [security review](SECURITY.md)
 - **Built for**: Fireworks Ultra-fast Buildathon — **Indie track**, **open-weight-only** model option.
 
@@ -132,7 +132,7 @@ pnpm exec tsx scripts/spike-models.ts     # model/router probe (writes eval/resu
 
 ## Demo
 
-- **Deployed application**: `<!-- LIVE_URL -->`
+- **Deployed application**: `https://faultline-ufb.fly.dev`
 - **Demo flow**: paste a public PR URL → watch generation + execution live → open a finding → copy the repro command → (optionally) challenge a finding → share page.
 - **Required setup**: none for judges (the app holds server-side keys; `GITHUB_TOKEN` recommended for quota).
 - **What to try first**: `github.com/honojs/hono/pull/4293` (the real PR used during development) or any public Node/TS PR with a test script.

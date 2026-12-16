@@ -269,7 +269,9 @@ export async function callJson<T>(
     const r = await streamChat(modelId, {
       ...opts,
       messages,
-      jsonMode: true,
+      // First attempt uses JSON mode; retry falls back to prompt-only JSON
+      // (some reasoning-model routes return empty content with json_object).
+      jsonMode: attempt === 0,
       temperature: attempt === 0 ? opts.temperature : 0.2,
       // Empty output usually means reasoning consumed the token budget:
       // retry with low effort and a larger budget.

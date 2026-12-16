@@ -37,6 +37,6 @@ export async function POST(req: Request) {
   if (!run) {
     return NextResponse.json({ error: "failed to create run" }, { status: 500 });
   }
-  startRun(run);
+  startRun(run, ip);
   return NextResponse.json({ runId: id }, { status: 201 });
 }
