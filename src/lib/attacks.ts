@@ -125,6 +125,16 @@ export async function generateAttacksForRole(
   return { drafts: data, usage };
 }
 
+/** Sanitize a repo directory path for safe sandbox use (no traversal, no shell chars). */
+export function sanitizeDir(dir: string): string {
+  return dir
+    .replace(/\\/g, "/")
+    .split("/")
+    .filter((seg) => seg && seg !== "." && seg !== "..")
+    .map((seg) => seg.replace(/[^A-Za-z0-9._-]/g, "_"))
+    .join("/");
+}
+
 /** Directory of a changed file (for placing the attack next to its target). */
 export function dirnameOf(file: string): string {
   const clean = file.replace(/^\/+/, "");
@@ -148,7 +158,7 @@ export function draftsToAttacks(
     const target = d.targetFile
       ? changedFiles.find((f) => f === d.targetFile || f.endsWith("/" + d.targetFile) || f.endsWith(String(d.targetFile)))
       : undefined;
-    const dir = target ? dirnameOf(target) : defaultDir;
+    const dir = sanitizeDir(target ? dirnameOf(target) : defaultDir);
     const slug = safeTestFile(d.name).replace(/^faultline-attacks\//, "");
     const testFile = (dir ? dir + "/" : "") + slug;
     // dedupe filenames

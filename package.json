@@ -3,12 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "pnpm": {
-    "onlyBuiltDependencies": [
-      "esbuild",
-      "better-sqlite3"
-    ]
-  },
   "scripts": {
     "dev": "next dev",
     "build": "next build",
@@ -20,7 +14,7 @@
   "dependencies": {
     "better-sqlite3": "^13.2.0",
     "e2b": "^2.68.0",
-    "next": "15.5.29",
+    "next": "15.5.31",
     "openai": "^7.74.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"

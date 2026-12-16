@@ -132,3 +132,12 @@ test("failStaleRuns marks unfinished runs failed and leaves terminal ones", () =
   assert.equal(store.getRun(b)?.status, "done");
   assert.equal(store.getRun(c)?.error, "earlier failure");
 });
+
+test("parsePrUrl hardening: rejects traversal, leading dots, huge numbers", () => {
+  assert.equal(parsePrUrl("github.com/../etc/pull/1"), null);
+  assert.equal(parsePrUrl("github.com/owner/repo..x/pull/1"), null);
+  assert.equal(parsePrUrl("github.com/.hidden/repo/pull/1"), null);
+  assert.equal(parsePrUrl("github.com/owner/repo/pull/99999999999999999999"), null);
+  assert.equal(parsePrUrl("github.com/owner/repo/pull/0"), null);
+  assert.notEqual(parsePrUrl("github.com/a-b_c.d/repo.js/pull/42"), null);
+});

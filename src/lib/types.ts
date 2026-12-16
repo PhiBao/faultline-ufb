@@ -157,12 +157,16 @@ export type SSEEvent =
   | { type: "run:error"; error: string };
 
 export const PR_URL_RE =
-  /^(?:https:\/\/)?github\.com\/([A-Za-z0-9_.-]+)\/([A-Za-z0-9_.-]+)\/pull\/(\d+)\/?$/;
+  /^(?:https:\/\/)?github\.com\/([A-Za-z0-9][A-Za-z0-9_.-]*)\/([A-Za-z0-9][A-Za-z0-9_.-]*)\/pull\/(\d+)\/?$/;
 
 export function parsePrUrl(url: string): { repo: string; prNumber: number } | null {
   const m = url.trim().match(PR_URL_RE);
   if (!m) return null;
-  return { repo: `${m[1]}/${m[2]}`, prNumber: Number(m[3]) };
+  if (m[1].includes("..") || m[2].includes("..")) return null;
+  if (m[1].length > 100 || m[2].length > 100) return null;
+  const prNumber = Number(m[3]);
+  if (!Number.isSafeInteger(prNumber) || prNumber <= 0) return null;
+  return { repo: `${m[1]}/${m[2]}`, prNumber };
 }
 
 export function newId(prefix: string): string {

@@ -151,7 +151,8 @@ Do not: queue unbounded runs; let a failed run leave sandboxes alive.
 Done when: fault-injection tests (kill a model call, boot a bad repo, exceed caps) produce the designed states, not crashes; tests committed.
 Verify: `pnpm test` (new fault-injection tests)
 
-### T16 — Security review pass
+### T16 — Security review pass ✅
+Note: URL regex hardened (no traversal/leading dots/huge ints), dir sanitization + quoted sandbox mkdir, challenge concurrency+count caps, SECURITY.md written. Bundle grep: no key material. pnpm audit: 0 vulns (next 15.5.31, postcss override, pnpm-workspace.yaml). 31/31 tests.
 Depends on: T10, T15
 Files: `SECURITY.md` (or README section), fixes across `src/lib/*`
 Uses: AGENTS.md §16, ARCHITECTURE security boundaries

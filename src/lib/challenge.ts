@@ -84,7 +84,28 @@ function buildChallengeMessages(finding: Finding, pr: PrContext, userMessage: st
   ];
 }
 
+const inFlight = new Set<string>();
+const challengeCounts = new Map<string, number>();
+const MAX_CHALLENGES_PER_RUN = 10;
+
 export async function challengeFinding(
+  runId: string,
+  findingId: string,
+  userMessage: string,
+): Promise<Finding> {
+  if (inFlight.has(findingId)) throw new Error("a challenge for this finding is already running");
+  const count = challengeCounts.get(runId) ?? 0;
+  if (count >= MAX_CHALLENGES_PER_RUN) throw new Error("challenge limit reached for this run");
+  challengeCounts.set(runId, count + 1);
+  inFlight.add(findingId);
+  try {
+    return await challengeFindingInner(runId, findingId, userMessage);
+  } finally {
+    inFlight.delete(findingId);
+  }
+}
+
+async function challengeFindingInner(
   runId: string,
   findingId: string,
   userMessage: string,

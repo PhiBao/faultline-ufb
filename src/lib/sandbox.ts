@@ -184,7 +184,8 @@ export async function runAttack(
   const path = `${REPO_DIR}/${testFile}`;
   const dir = testFile.includes("/") ? testFile.slice(0, testFile.lastIndexOf("/")) : "";
   if (dir) {
-    await sbx.run(`mkdir -p ${REPO_DIR}/${dir}`, { timeoutMs: 10_000, cwd: "/home/user" });
+    const safeDir = dir.replace(/[^A-Za-z0-9._/-]/g, "_");
+    await sbx.run(`mkdir -p '${REPO_DIR}/${safeDir}'`, { timeoutMs: 10_000, cwd: "/home/user" });
   }
   await sbx.writeFile(path, testCode);
   const cmd = attackCommand(testFile, runner);
