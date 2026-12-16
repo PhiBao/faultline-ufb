@@ -220,7 +220,8 @@ Do not: record any video (founder-only decision at Gate 3).
 Done when: 3/3 rehearsal runs succeed within budget; DEMO.md has the run book with measured timings.
 Verify: run the flow 3× and log wall times
 
-### T23 — Submission draft package (ends at Gate 3)
+### T23 — Submission draft package (ends at Gate 3) ✅
+Note: SUBMISSION.md / QA.md / CHECKLIST.md written to discovery/build/submission/. Public repo pushed (github.com/PhiBao/faultline-ufb). Founder-only blockers surfaced: demo video (human speaker mandatory, AI voiceover ineligible), Nexus usage screenshots, timestamped copy, $10K prize recheck. Nothing submitted.
 Depends on: T22
 Files: `~/common/discovery/ultra-fast-buildathon/build/submission/SUBMISSION.md`, `QA.md`, `CHECKLIST.md`
 Uses: AGENTS.md §23, event rules (01 notes), live HackerSquad form (read it once submissions open Fri Dec 18)
