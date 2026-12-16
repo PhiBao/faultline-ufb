@@ -119,7 +119,14 @@ async function ping(spec: ModelSpec) {
 
 async function main() {
   const sink = new UsageSink();
-  const out: Record<string, unknown> = {
+  const out: {
+    date: string;
+    purpose: string;
+    routerProbe: Record<string, unknown>;
+    roles: Record<string, unknown>;
+    usage?: unknown;
+    gate?: { rolesOk: number; required: number; pass: boolean };
+  } = {
     date: new Date().toISOString(),
     purpose: "T03 spike — verify runtime router IDs, JSON attack output, measured tok/s",
     routerProbe: {
@@ -132,10 +139,10 @@ async function main() {
   // 1) ping
   try {
     const p = await ping({ id: "auto", label: "auto", fallbacks: ["firerouter"], price: [0.375, 0.0075, 1.5] });
-    (out.roles as Record<string, unknown>).ping_auto = p;
+    out.roles.ping_auto = p;
     console.log(`PING ok  auto → served=${p.servedModel} ttft=${p.ttft}ms tok/s=${p.tokPerSec} text=${JSON.stringify(p.text)}`);
   } catch (e) {
-    (out.roles as Record<string, unknown>).ping_auto = { error: String(e).slice(0, 200) };
+    out.roles.ping_auto = { error: String(e).slice(0, 200) };
     console.error("PING FAIL auto:", String(e).slice(0, 200));
   }
 

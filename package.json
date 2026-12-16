@@ -3,7 +3,10 @@
   "version": "0.1.0",
   "private": true,
   "pnpm": {
-    "onlyBuiltDependencies": ["esbuild"]
+    "onlyBuiltDependencies": [
+      "esbuild",
+      "better-sqlite3"
+    ]
   },
   "scripts": {
     "dev": "next dev",
@@ -14,7 +17,10 @@
     "test": "node --experimental-strip-types --test \"src/lib/__tests__/**/*.test.ts\""
   },
   "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "e2b": "^2.68.0",
     "next": "15.5.29",
+    "octokit": "^5.0.7",
     "openai": "^7.74.1",
     "react": "19.1.0",
     "react-dom": "19.1.0"
@@ -22,6 +28,7 @@
   "devDependencies": {
     "@eslint/eslintrc": "^3",
     "@tailwindcss/postcss": "^4",
+    "@types/better-sqlite3": "^9.6.0",
     "@types/node": "^20",
     "@types/react": "^19",
     "@types/react-dom": "^19",

@@ -41,7 +41,8 @@ Do not: run generated code anywhere but inside E2B; exceed 5-min deadline; conti
 Done when: (pass gate D10) clone+install+single-file test run completes ≤ 3 min at both refs with captured output.
 Verify: `pnpm tsx scripts/spike-sandbox.ts` (exit 0, timings printed)
 
-### T05 — Shared types, store, orchestrator skeleton, SSE bus
+### T05 — Shared types, store, orchestrator skeleton, SSE bus ✅
+Note: 8/8 tests green; POST /api/runs → SSE snapshot + honest failed state (stubs only, no fake findings); SSE cap bug fixed; allowImportingTsExtensions added.
 Depends on: T01
 Files: `src/lib/types.ts`, `src/lib/store.ts`, `src/lib/orchestrator.ts`, `src/lib/ratelimit.ts`, `src/app/api/runs/route.ts`, `src/app/api/runs/[id]/route.ts`, `src/app/api/runs/[id]/events/route.ts`
 Uses: ARCHITECTURE.md contracts
