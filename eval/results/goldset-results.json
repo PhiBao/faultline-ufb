@@ -1,46 +1,5 @@
 {
   "items": {
-    "slugify-emoji": {
-      "id": "slugify-emoji",
-      "repo": "sindresorhus/slugify",
-      "fixSha": "8b71983f3eb8cb111ee86828439293bc5cadd373",
-      "blind": false,
-      "note": "discarded emoji leaving invisible combining marks",
-      "reproduced": true,
-      "regressionAttacks": 5,
-      "clusters": [
-        {
-          "title": "emoji-variation-selector-discarded",
-          "duplicates": 5,
-          "signature": "name: '…'",
-          "crashHead": "/emoji-variation-selector-discarded.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.414344",
-          "testFile": "emoji-variation-selector-discarded.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 23,
-        "survived": 17,
-        "preexisting": 1,
-        "errored": 1
-      },
-      "baselinePassed": true,
-      "errorSamples": [
-        {
-          "name": "combining-mark-after-removed-char-at-end",
-          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/combining-mark-after-removed-char-at-end.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: combining-mark-after-removed-char-at-end.faultline.test.ts\nnot ok 1 - combining-mark-after-removed-char-at-end.faultline.test.ts\n  ---\n  duration_ms: 57.773694\n  location: '/home/user/repo/combining-mark-after-removed-char-at-end.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.55858",
-          "base": ": '/home/user/repo/combining-mark-after-removed-char-at-end.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 57.010039"
-        }
-      ],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1836.3,
-      "costUsd": 0.01943,
-      "tokensIn": 24873,
-      "tokensOut": 6738,
-      "wallMs": 54721
-    },
     "slugify-options-undefined": {
       "id": "slugify-options-undefined",
       "repo": "sindresorhus/slugify",
@@ -48,68 +7,81 @@
       "blind": false,
       "note": "options set to undefined overriding the defaults",
       "reproduced": true,
-      "regressionAttacks": 14,
+      "regressionAttacks": 21,
       "clusters": [
         {
-          "title": "preserve-characters-undefined-falls-back-to-empty",
-          "duplicates": 14,
+          "title": "preserveCharacters undefined throws instead of defaulting",
+          "duplicates": 21,
           "signature": "name: '…'",
-          "crashHead": "ters-undefined-falls-back-to-empty.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 119.22853",
-          "testFile": "preserve-characters-undefined-falls-back-to-empty.faultline.test.ts"
+          "crashHead": "fined-throws-instead-of-defaulting.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 84.568522",
+          "testFile": "preservecharacters-undefined-throws-instead-of-defaulting.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 22,
+        "survived": 0,
+        "preexisting": 1,
+        "errored": 2
+      },
+      "baselinePassed": true,
+      "errorSamples": [
+        {
+          "name": "explicit-undefined-separator-keeps-default-dash",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/explicit-undefined-separator-keeps-default-dash.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: explicit-undefined-separator-keeps-default-dash.faultline.test.ts\nnot ok 1 - explicit-undefined-separator-keeps-default-dash.faultline.test.ts\n  ---\n  duration_ms: 56.447967\n  location: '/home/user/repo/explicit-undefined-separator-keeps-default-dash.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.221547",
+          "base": "e/user/repo/explicit-undefined-separator-keeps-default-dash.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.355515"
+        },
+        {
+          "name": "customReplacements undefined crashes in transliterating branch",
+          "head": "nternal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/customreplacements-undefined-crashes-in-transliterating-bran.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: customreplacements-undefined-crashes-in-transliterating-bran.faultline.test.ts\nnot ok 1 - customreplacements-undefined-crashes-in-transliterating-bran.faultline.test.ts\n  ---\n  duration_ms: 56.298313\n  location: '/home/user/repo/customreplacements-undefined-crashes-in-transliterating-bran.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.234354",
+          "base": "ustomreplacements-undefined-crashes-in-transliterating-bran.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 65.478025"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 1468.5,
+      "costUsd": 0.05688,
+      "tokensIn": 33111,
+      "tokensOut": 29807,
+      "wallMs": 65532
+    },
+    "slugify-emoji": {
+      "id": "slugify-emoji",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "8b71983f3eb8cb111ee86828439293bc5cadd373",
+      "blind": false,
+      "note": "discarded emoji leaving invisible combining marks",
+      "reproduced": true,
+      "regressionAttacks": 15,
+      "clusters": [
+        {
+          "title": "variation-selector-after-emoji",
+          "duplicates": 15,
+          "signature": "name: '…'",
+          "crashHead": "repo/variation-selector-after-emoji.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 90.777275",
+          "testFile": "variation-selector-after-emoji.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
         "runnable": 24,
         "survived": 8,
-        "preexisting": 2,
+        "preexisting": 1,
         "errored": 0
       },
       "baselinePassed": true,
       "errorSamples": [],
       "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3"
       ],
-      "peakTokPerSec": 1440.7,
-      "costUsd": 0.04621,
-      "tokensIn": 27965,
-      "tokensOut": 23813,
-      "wallMs": 60261
-    },
-    "slugify-preserve-translit": {
-      "id": "slugify-preserve-translit",
-      "repo": "sindresorhus/slugify",
-      "fixSha": "13baa5465f494291ef50a6a5e436ef2e5c2f52da",
-      "blind": false,
-      "note": "preserveCharacters throwing for some characters when transliterate",
-      "reproduced": true,
-      "regressionAttacks": 5,
-      "clusters": [
-        {
-          "title": "preserveCharacters-slash-without-transliterate",
-          "duplicates": 5,
-          "signature": "name: '…'",
-          "crashHead": "acters-slash-without-transliterate.faultline.test.ts:6:15)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 94.234467",
-          "testFile": "preservecharacters-slash-without-transliterate.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 13,
-        "preexisting": 6,
-        "errored": 0
-      },
-      "baselinePassed": true,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1621.2,
-      "costUsd": 0.01504,
-      "tokensIn": 19170,
-      "tokensOut": 5231,
-      "wallMs": 48331
+      "peakTokPerSec": 1411.1,
+      "costUsd": 0.06527,
+      "tokensIn": 33039,
+      "tokensOut": 27297,
+      "wallMs": 73672
     },
     "slugify-backslash": {
       "id": "slugify-backslash",
@@ -118,33 +90,90 @@
       "blind": false,
       "note": "backslash removed when it is the separator or preserved",
       "reproduced": true,
-      "regressionAttacks": 17,
+      "regressionAttacks": 15,
       "clusters": [
         {
-          "title": "separator-backslash-basic",
-          "duplicates": 17,
+          "title": "preserve-backslash-character",
+          "duplicates": 15,
           "signature": "name: '…'",
-          "crashHead": "user/repo/separator-backslash-basic.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 82.643952",
-          "testFile": "separator-backslash-basic.faultline.test.ts"
+          "crashHead": "/repo/preserve-backslash-character.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 169.014912",
+          "testFile": "preserve-backslash-character.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
-        "runnable": 24,
-        "survived": 2,
-        "preexisting": 5,
-        "errored": 0
+        "runnable": 21,
+        "survived": 3,
+        "preexisting": 3,
+        "errored": 3
       },
       "baselinePassed": true,
-      "errorSamples": [],
+      "errorSamples": [
+        {
+          "name": "preserveCharacters backslash",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/preservecharacters-backslash.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: preservecharacters-backslash.faultline.test.ts\nnot ok 1 - preservecharacters-backslash.faultline.test.ts\n  ---\n  duration_ms: 52.317986\n  location: '/home/user/repo/preservecharacters-backslash.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.912558",
+          "base": "6\n  location: '/home/user/repo/preservecharacters-backslash.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.632714"
+        },
+        {
+          "name": "lowercase false preserve",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/lowercase-false-preserve.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: lowercase-false-preserve.faultline.test.ts\nnot ok 1 - lowercase-false-preserve.faultline.test.ts\n  ---\n  duration_ms: 55.849162\n  location: '/home/user/repo/lowercase-false-preserve.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.625617",
+          "base": "92861\n  location: '/home/user/repo/lowercase-false-preserve.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.844545"
+        },
+        {
+          "name": "preserveTrailingDash interaction",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/preservetrailingdash-interaction.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: preservetrailingdash-interaction.faultline.test.ts\nnot ok 1 - preservetrailingdash-interaction.faultline.test.ts\n  ---\n  duration_ms: 52.777206\n  location: '/home/user/repo/preservetrailingdash-interaction.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 57.325634",
+          "base": "location: '/home/user/repo/preservetrailingdash-interaction.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.229469"
+        }
+      ],
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1727.1,
-      "costUsd": 0.03193,
-      "tokensIn": 28584,
-      "tokensOut": 14144,
-      "wallMs": 62814
+      "peakTokPerSec": 1579.2,
+      "costUsd": 0.04709,
+      "tokensIn": 24180,
+      "tokensOut": 25351,
+      "wallMs": 51745
+    },
+    "slugify-preserve-translit": {
+      "id": "slugify-preserve-translit",
+      "repo": "sindresorhus/slugify",
+      "fixSha": "13baa5465f494291ef50a6a5e436ef2e5c2f52da",
+      "blind": false,
+      "note": "preserveCharacters throwing for some characters when transliterate",
+      "reproduced": true,
+      "regressionAttacks": 10,
+      "clusters": [
+        {
+          "title": "preserveCharacters slash under transliterate:false",
+          "duplicates": 10,
+          "signature": "name: '…'",
+          "crashHead": "rs-slash-under-transliterate-false.faultline.test.ts:6:17)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 81.494903",
+          "testFile": "preservecharacters-slash-under-transliterate-false.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 23,
+        "survived": 12,
+        "preexisting": 1,
+        "errored": 1
+      },
+      "baselinePassed": true,
+      "errorSamples": [
+        {
+          "name": "preserveCharacters slash with transliterate disabled",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/preservecharacters-slash-with-transliterate-disabled.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: preservecharacters-slash-with-transliterate-disabled.faultline.test.ts\nnot ok 1 - preservecharacters-slash-with-transliterate-disabled.faultline.test.ts\n  ---\n  duration_ms: 56.602681\n  location: '/home/user/repo/preservecharacters-slash-with-transliterate-disabled.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 61.523543",
+          "base": "r/repo/preservecharacters-slash-with-transliterate-disabled.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.243342"
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 2103.7,
+      "costUsd": 0.02347,
+      "tokensIn": 29956,
+      "tokensOut": 8160,
+      "wallMs": 65285
     },
     "slugify-locale": {
       "id": "slugify-locale",
@@ -153,86 +182,39 @@
       "blind": true,
       "note": "locale option dropping letters for Turkish and Azerbaijani",
       "reproduced": true,
-      "regressionAttacks": 7,
+      "regressionAttacks": 14,
       "clusters": [
         {
-          "title": "locale-ignored-when-transliterate-true",
-          "duplicates": 7,
+          "title": "turkish-locale-with-transliteration-keeps-ascii-i",
+          "duplicates": 14,
           "signature": "name: '…'",
-          "crashHead": "le-ignored-when-transliterate-true.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 155.233046",
-          "testFile": "locale-ignored-when-transliterate-true.faultline.test.ts"
+          "crashHead": "with-transliteration-keeps-ascii-i.faultline.test.ts:6:9)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 149.237716",
+          "testFile": "turkish-locale-with-transliteration-keeps-ascii-i.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
-        "runnable": 24,
-        "survived": 16,
+        "runnable": 23,
+        "survived": 8,
         "preexisting": 1,
-        "errored": 0
+        "errored": 1
       },
       "baselinePassed": true,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1372.5,
-      "costUsd": 0.01522,
-      "tokensIn": 18766,
-      "tokensOut": 5455,
-      "wallMs": 53764
-    },
-    "nanoid-non-integer-size": {
-      "id": "nanoid-non-integer-size",
-      "repo": "ai/nanoid",
-      "fixSha": "0b2cec58ffd5ddc45978bf75a3bab46f53c76128",
-      "blind": false,
-      "note": "non-integer size in customRandom",
-      "reproduced": true,
-      "regressionAttacks": 6,
-      "clusters": [
-        {
-          "title": "fractional-size-power-of-two-alphabet",
-          "duplicates": 5,
-          "signature": "name: '…'",
-          "crashHead": "ctional-size-power-of-two-alphabet.faultline.test.ts:9:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 73.941637",
-          "testFile": "fractional-size-power-of-two-alphabet.faultline.test.ts"
-        },
-        {
-          "title": "browser-fractional-size-power-of-two-alphabet",
-          "duplicates": 1,
-          "signature": "name: '…'",
-          "crashHead": "ctional-size-power-of-two-alphabet.faultline.test.ts:9:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.015252",
-          "testFile": "browser-fractional-size-power-of-two-alphabet.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 22,
-        "survived": 8,
-        "preexisting": 8,
-        "errored": 2
-      },
-      "baselinePassed": false,
       "errorSamples": [
         {
-          "name": "power-of-two-custom-random-fractional-size-length",
-          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/power-of-two-custom-random-fractional-size-length.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: power-of-two-custom-random-fractional-size-length.faultline.test.ts\nnot ok 1 - power-of-two-custom-random-fractional-size-length.faultline.test.ts\n  ---\n  duration_ms: 57.439869\n  location: '/home/user/repo/power-of-two-custom-random-fractional-size-length.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.239376",
-          "base": "user/repo/power-of-two-custom-random-fractional-size-length.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 62.454338"
-        },
-        {
-          "name": "power-of-two-custom-random-default-size-unchanged",
-          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/power-of-two-custom-random-default-size-unchanged.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: power-of-two-custom-random-default-size-unchanged.faultline.test.ts\nnot ok 1 - power-of-two-custom-random-default-size-unchanged.faultline.test.ts\n  ---\n  duration_ms: 56.05354\n  location: '/home/user/repo/power-of-two-custom-random-default-size-unchanged.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 60.808902",
-          "base": "user/repo/power-of-two-custom-random-default-size-unchanged.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 56.405424"
+          "name": "turkish-locale-empty-slug",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/turkish-locale-empty-slug.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: turkish-locale-empty-slug.faultline.test.ts\nnot ok 1 - turkish-locale-empty-slug.faultline.test.ts\n  ---\n  duration_ms: 59.682723\n  location: '/home/user/repo/turkish-locale-empty-slug.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 64.551477",
+          "base": "4854\n  location: '/home/user/repo/turkish-locale-empty-slug.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 63.414465"
         }
       ],
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1598.9,
-      "costUsd": 0.03608,
-      "tokensIn": 36338,
-      "tokensOut": 14971,
-      "wallMs": 110851
+      "peakTokPerSec": 1674,
+      "costUsd": 0.01977,
+      "tokensIn": 24602,
+      "tokensOut": 7028,
+      "wallMs": 57384
     },
     "nanoid-byte-request": {
       "id": "nanoid-byte-request",
@@ -241,58 +223,107 @@
       "blind": false,
       "note": "size customRandom's byte request from the ID length",
       "reproduced": true,
-      "regressionAttacks": 6,
+      "regressionAttacks": 10,
       "clusters": [
         {
-          "title": "custom-random-non-power-of-two-default-size-zero-explicit-size",
-          "duplicates": 4,
-          "signature": "tap version n",
-          "crashHead": "two-default-size-zero-explicit-si.faultline.test.ts:16:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 73.177746",
-          "testFile": "custom-random-non-power-of-two-default-size-zero-explicit-si.faultline.test.ts"
-        },
-        {
-          "title": "custom-random-non-power-of-two-default-size-negative-explicit-size",
-          "duplicates": 1,
+          "title": "custom-random-non-pow2-explicit-size-larger-than-default",
+          "duplicates": 8,
           "signature": "name: '…'",
-          "crashHead": "two-default-size-negative-explici.faultline.test.ts:16:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.603971",
-          "testFile": "custom-random-non-power-of-two-default-size-negative-explici.faultline.test.ts"
+          "crashHead": "xplicit-size-larger-than-default.faultline.test.ts:17:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 127.663281",
+          "testFile": "custom-random-non-pow2-explicit-size-larger-than-default.faultline.test.ts"
         },
         {
-          "title": "browser-customRandom-default-size-zero-explicit-size",
+          "title": "custom-random-non-pow2-default-size-zero-explicit-size",
           "duplicates": 1,
           "signature": "tap version n",
-          "crashHead": "m-default-size-zero-explicit-size.faultline.test.ts:16:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 93.206264",
-          "testFile": "browser-customrandom-default-size-zero-explicit-size.faultline.test.ts"
+          "crashHead": "2-default-size-zero-explicit-size.faultline.test.ts:18:14)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 86.532979",
+          "testFile": "custom-random-non-pow2-default-size-zero-explicit-size.faultline.test.ts"
+        },
+        {
+          "title": "customRandom-non-pow2-negative-size-throws-range-error",
+          "duplicates": 1,
+          "signature": "# subtest: customrandom non-pow2 negative size throws rangeerror",
+          "crashHead": "-negative-size-throws-range-error.faultline.test.ts:13:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 84.646795",
+          "testFile": "customrandom-non-pow2-negative-size-throws-range-error.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
-        "runnable": 22,
-        "survived": 16,
+        "runnable": 23,
+        "survived": 13,
         "preexisting": 0,
-        "errored": 2
+        "errored": 1
       },
       "baselinePassed": false,
       "errorSamples": [
         {
-          "name": "custom-random-rejects-out-of-range-bytes",
-          "head": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout.",
-          "base": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout."
-        },
-        {
-          "name": "custom-random-power-of-two-mask-path",
-          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.ts' imported from /home/user/repo/custom-random-power-of-two-mask-path.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.ts'\n# }\n# Node.js v22.14.0\n# Subtest: custom-random-power-of-two-mask-path.faultline.test.ts\nnot ok 1 - custom-random-power-of-two-mask-path.faultline.test.ts\n  ---\n  duration_ms: 68.647936\n  location: '/home/user/repo/custom-random-power-of-two-mask-path.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 73.562194",
-          "base": "tion: '/home/user/repo/custom-random-power-of-two-mask-path.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 57.956659"
+          "name": "custom-random-browser-step-size",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/custom-random-browser-step-size.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: custom-random-browser-step-size.faultline.test.ts\nnot ok 1 - custom-random-browser-step-size.faultline.test.ts\n  ---\n  duration_ms: 65.626015\n  location: '/home/user/repo/custom-random-browser-step-size.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 70.250838",
+          "base": " location: '/home/user/repo/custom-random-browser-step-size.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 59.074019"
         }
       ],
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1793.7,
-      "costUsd": 0.03395,
-      "tokensIn": 38182,
-      "tokensOut": 13091,
-      "wallMs": 223714
+      "peakTokPerSec": 1546.4,
+      "costUsd": 0.03698,
+      "tokensIn": 29348,
+      "tokensOut": 17315,
+      "wallMs": 158700
+    },
+    "nanoid-non-integer-size": {
+      "id": "nanoid-non-integer-size",
+      "repo": "ai/nanoid",
+      "fixSha": "0b2cec58ffd5ddc45978bf75a3bab46f53c76128",
+      "blind": false,
+      "note": "non-integer size in customRandom",
+      "reproduced": true,
+      "regressionAttacks": 8,
+      "clusters": [
+        {
+          "title": "customRandom-power-of-two-fractional-size-length",
+          "duplicates": 6,
+          "signature": "name: '…'",
+          "crashHead": "wer-of-two-fractional-size-length.faultline.test.ts:12:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.674202",
+          "testFile": "customrandom-power-of-two-fractional-size-length.faultline.test.ts"
+        },
+        {
+          "title": "power-of-two customRandom coerces float size in browser build",
+          "duplicates": 2,
+          "signature": "name: '…'",
+          "crashHead": "coerces-float-size-in-browser-buil.faultline.test.ts:10:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 69.55507",
+          "testFile": "power-of-two-customrandom-coerces-float-size-in-browser-buil.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 22,
+        "survived": 8,
+        "preexisting": 6,
+        "errored": 2
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "customRandom power-of-two coerces negative fractional size to zero",
+          "head": "TAP version 13\n# (node:2505) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: power-of-two customRandom coerces negative fractional size to empty string\nnot ok 1 - power-of-two customRandom coerces negative fractional size to empty string\n  ---\n  duration_ms: 1.049027\n  location: '/home/user/repo/customrandom-power-of-two-coerces-negative-fractional-size-t.faultline.test.ts:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    'a' !== ''\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: ''\n  actual: 'a'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///home/user/repo/customrandom-power-of-two-coerces-negative-fractional-size-t.faultline.test.ts:11:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 72.121022",
+          "base": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout."
+        },
+        {
+          "name": "negative-fraction-size-returns-empty",
+          "head": "TAP version 13\n# (node:2524) ExperimentalWarning: Type Stripping is an experimental feature and might change at any time\n# (Use `node --trace-warnings ...` to show where the warning was created)\n# Subtest: negative fractional size truncates to 0 and returns empty string\nnot ok 1 - negative fractional size truncates to 0 and returns empty string\n  ---\n  duration_ms: 1.140912\n  location: '/home/user/repo/negative-fraction-size-returns-empty.faultline.test.ts:5:1'\n  failureType: 'testCodeFailure'\n  error: |-\n    Expected values to be strictly equal:\n    \n    'a' !== ''\n    \n  code: 'ERR_ASSERTION'\n  name: 'AssertionError'\n  expected: ''\n  actual: 'a'\n  operator: 'strictEqual'\n  stack: |-\n    TestContext.<anonymous> (file:///home/user/repo/negative-fraction-size-returns-empty.faultline.test.ts:8:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 68.393293",
+          "base": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout."
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3"
+      ],
+      "peakTokPerSec": 1640.9,
+      "costUsd": 0.0635,
+      "tokensIn": 34173,
+      "tokensOut": 18199,
+      "wallMs": 283521
     },
     "nanoid-cli-fractional": {
       "id": "nanoid-cli-fractional",
@@ -304,176 +335,22 @@
       "regressionAttacks": 0,
       "clusters": [],
       "counts": {
-        "generated": 6,
-        "runnable": 6,
+        "generated": 12,
+        "runnable": 12,
         "survived": 0,
-        "preexisting": 6,
+        "preexisting": 12,
         "errored": 0
       },
       "baselinePassed": false,
       "errorSamples": [],
       "servedModels": [
-        "glm-5p3-flash"
+        "glm-5p3"
       ],
-      "peakTokPerSec": 155.3,
-      "costUsd": 0.00392,
-      "tokensIn": 1777,
-      "tokensOut": 7314,
-      "wallMs": 182865
-    },
-    "cookie-boolean-attrs": {
-      "id": "cookie-boolean-attrs",
-      "repo": "jshttp/cookie",
-      "fixSha": "71798d72650df42288f74e5ab49b65ec44df74fe",
-      "blind": false,
-      "note": "skip over of boolean attributes",
-      "reproduced": true,
-      "regressionAttacks": 20,
-      "clusters": [
-        {
-          "title": "stringify empty value bypasses custom encoder",
-          "duplicates": 2,
-          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
-          "crashHead": "lue\nAssertionError: expected 'a=X' to be 'a=' // Object.is equality\n\nExpected: \u001b[32m\"a=\"\u001b[39m\nReceived: \u001b[31m\"a=\u001b[7mX\u001b[27m\"\u001b[39m\n\n ❯ src/stringify-empty-value-bypasses-custom-encoder.faultline.test.ts:9:18\n      7|     { encode: (str) => (str === \"\" ? \"X\" : str) },\n      8|   );\n      9|   expect(result).toBe(\"a=\");\n       |                  ^\n     10| });\n     11| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/stringify-empty-value-bypasses-custom-encoder.faultline.test.ts"
-        },
-        {
-          "title": "stringify undefined value bypasses custom encoder",
-          "duplicates": 2,
-          "signature": "assertionerror: expected [function] to not throw an error but '…' was thrown",
-          "crashHead": "\n\"Error: encode called with empty string\"\n\n ❯ src/stringify-undefined-value-bypasses-custom-encoder.faultline.test.ts:11:9\n      9|   expect(() =>\n     10|     stringifySetCookie({ name: \"a\", value: undefined }, { encode }),\n     11|   ).not.toThrow();\n       |         ^\n     12|   expect(\n     13|     stringifySetCookie({ name: \"a\", value: undefined }, { encode }),\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/stringify-undefined-value-bypasses-custom-encoder.faultline.test.ts"
-        },
-        {
-          "title": "parse bare Domain creates undefined property",
-          "duplicates": 5,
-          "signature": "assertionerror: expected false to be true // object.is equality",
-          "crashHead": "st.ts:6:66\n      4| test(\"bare Domain attribute creates domain property with undefined\", (…\n      5|   const result = parseSetCookie(\"a=b; Domain\");\n      6|   expect(Object.prototype.hasOwnProperty.call(result, \"domain\")).toBe(…\n       |                                                                  ^\n      7|   expect(result.domain).toBeUndefined();\n      8| });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/parse-bare-domain-creates-undefined-property.faultline.test.ts"
-        },
-        {
-          "title": "parse later bare Domain overwrites prior Domain",
-          "duplicates": 3,
-          "signature": "assertionerror: expected '…' to be undefined",
-          "crashHead": "Received:\u001b[39m \n\"example.com\"\n\n ❯ src/parse-later-bare-domain-overwrites-prior-domain.faultline.test.ts:6:25\n      4| test(\"later bare Domain overwrites earlier Domain value\", () => {\n      5|   const result = parseSetCookie(\"a=b; Domain=example.com; Domain\");\n      6|   expect(result.domain).toBeUndefined();\n       |                         ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/parse-later-bare-domain-overwrites-prior-domain.faultline.test.ts"
-        },
-        {
-          "title": "parseSetCookie HttpOnly with an equals value",
-          "duplicates": 6,
-          "signature": "assertionerror: expected undefined to be true // object.is equality",
-          "crashHead": "\ntrue\n\n\u001b[31m+ Received:\u001b[39m \nundefined\n\n ❯ src/parsesetcookie-httponly-with-an-equals-value.faultline.test.ts:6:27\n      4| test(\"parseSetCookie keeps treating HttpOnly with an equals value as a…\n      5|   const result = parseSetCookie(\"foo=bar; HttpOnly=1\");\n      6|   expect(result.httpOnly).toBe(true);\n       |                           ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/parsesetcookie-httponly-with-an-equals-value.faultline.test.ts"
-        },
-        {
-          "title": "stringify-set-cookie-empty-value-encode-called",
-          "duplicates": 2,
-          "signature": "assertionerror: expected n to be +n // object.is equality",
-          "crashHead": "voke the custom encoder\nAssertionError: expected 1 to be +0 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 0\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n ❯ src/stringify-set-cookie-empty-value-encode-called.faultline.test.ts:13:17\n     11|   });\n     12|   expect(out).toBe('foo=');\n     13|   expect(calls).toBe(0);\n       |                 ^\n     14| });\n     15| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
-          "testFile": "src/stringify-set-cookie-empty-value-encode-called.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 4,
-        "preexisting": 0,
-        "errored": 0
-      },
-      "baselinePassed": true,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1531.9,
-      "costUsd": 0.04014,
-      "tokensIn": 43561,
-      "tokensOut": 15872,
-      "wallMs": 56408
-    },
-    "hono-jwt-b64sig": {
-      "id": "hono-jwt-b64sig",
-      "repo": "honojs/hono",
-      "fixSha": "52febbcc30bc509d5e4987577e63906fe08fc471",
-      "blind": false,
-      "note": "throw JwtTokenInvalid when the signature is not valid base64",
-      "reproduced": true,
-      "regressionAttacks": 3,
-      "clusters": [
-        {
-          "title": "malformed-signature-segment-still-throws-jwt-token-invalid",
-          "duplicates": 3,
-          "signature": "assertionerror: expected domexception{ stack: '…' } to be an instance of jwttokeninvalid",
-          "crashHead": "[39mparts[\u001b[34m0\u001b[39m]\u001b[36m}\u001b[39m\u001b[32m.\u001b[39m\u001b[36m${\u001b[39mparts[\u001b[34m1\u001b[39m]\u001b[36m}\u001b[39m\u001b[32m.!!!not-base64!!!`\u001b[39m\n    \u001b[90m 11|\u001b[39m\n    \u001b[90m 12|\u001b[39m     await expect(verify(malformed, key, 'HS256')).rejects.toBeInstance…\n    \u001b[90m   |\u001b[39m                                                  \u001b[31m^\u001b[39m\n    \u001b[90m 13|\u001b[39m   })\n    \u001b[90m 14|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/jwt/malformed-signature-segment-still-throws-jwt-token-invalid.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 11,
-        "preexisting": 10,
-        "errored": 0
-      },
-      "baselinePassed": false,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1587.9,
-      "costUsd": 0.0243,
-      "tokensIn": 22804,
-      "tokensOut": 10499,
-      "wallMs": 169256
-    },
-    "hono-accept-neg-q": {
-      "id": "hono-accept-neg-q",
-      "repo": "honojs/hono",
-      "fixSha": "9b4e9c2864c30ea9275cf426e2d2716bd9f05195",
-      "blind": false,
-      "note": "clamp a negative q to 0, not 1",
-      "reproduced": true,
-      "regressionAttacks": 8,
-      "clusters": [
-        {
-          "title": "negative-q-clamped-to-zero",
-          "duplicates": 6,
-          "signature": "assertionerror: expected n to be +n // object.is equality",
-          "crashHead": "[39m(html)\u001b[33m.\u001b[39m\u001b[34mtoBeDefined\u001b[39m()\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(html\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                   \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'application/json'\u001b[39m)\n    \u001b[90m 10|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/negative-q-clamped-to-zero.faultline.test.ts"
-        },
-        {
-          "title": "negative-q-sorts-last",
-          "duplicates": 1,
-          "signature": "assertionerror: expected [ '…', …(n) ] to deeply equal [ '…', '…', …(n) ]",
-          "crashHead": "after positive q entries'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   const result = parseAccept('text/html;q=-1, application/json;q=0.5, …\n    \u001b[90m  6|\u001b[39m   expect(result.map((a) => a.type)).toEqual(['application/json', '*/*'…\n    \u001b[90m   |\u001b[39m                                     \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/negative-q-sorts-last.faultline.test.ts"
-        },
-        {
-          "title": "negative-q-sorts-last",
-          "duplicates": 1,
-          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
-          "crashHead": "e q sorts after positive q'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   const result = parseAccept('text/html;q=-0.5, application/json;q=0.5…\n    \u001b[90m  6|\u001b[39m   expect(result.map(v => v.type)).toEqual(['application/json', 'text/h…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/negative-q-sorts-last.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 16,
-        "preexisting": 0,
-        "errored": 0
-      },
-      "baselinePassed": false,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1561.8,
-      "costUsd": 0.04205,
-      "tokensIn": 20524,
-      "tokensOut": 22903,
-      "wallMs": 157487
+      "peakTokPerSec": 131.1,
+      "costUsd": 0.04435,
+      "tokensIn": 3920,
+      "tokensOut": 8833,
+      "wallMs": 182421
     },
     "nanoid-cli-alphabet": {
       "id": "nanoid-cli-alphabet",
@@ -485,149 +362,170 @@
       "regressionAttacks": 0,
       "clusters": [],
       "counts": {
-        "generated": 24,
-        "runnable": 23,
-        "survived": 2,
-        "preexisting": 21,
-        "errored": 1
+        "generated": 12,
+        "runnable": 12,
+        "survived": 0,
+        "preexisting": 12,
+        "errored": 0
       },
       "baselinePassed": false,
-      "errorSamples": [
-        {
-          "name": "library-long-alphabet-still-correct",
-          "head": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout.",
-          "base": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout."
-        }
-      ],
+      "errorSamples": [],
       "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast",
         "glm-5p3-flash"
       ],
-      "peakTokPerSec": 2199.6,
-      "costUsd": 0.05791,
-      "tokensIn": 29116,
-      "tokensOut": 37680,
-      "wallMs": 415682
+      "peakTokPerSec": 109.8,
+      "costUsd": 0.00562,
+      "tokensIn": 3901,
+      "tokensOut": 10074,
+      "wallMs": 159887
     },
-    "hono-accept-q-case": {
-      "id": "hono-accept-q-case",
+    "hono-jwt-b64sig": {
+      "id": "hono-jwt-b64sig",
       "repo": "honojs/hono",
-      "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
+      "fixSha": "52febbcc30bc509d5e4987577e63906fe08fc471",
       "blind": false,
-      "note": "treat the q parameter name as case-insensitive",
+      "note": "throw JwtTokenInvalid when the signature is not valid base64",
       "reproduced": true,
-      "regressionAttacks": 12,
+      "regressionAttacks": 18,
       "clusters": [
         {
-          "title": "uppercase-q-basic-value",
-          "duplicates": 7,
-          "signature": "assertionerror: expected n to be n // object.is equality",
-          "crashHead": "m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0.5\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/uppercase-q-basic-value.faultline.test.ts"
-        },
+          "title": "invalid-char-in-signature",
+          "duplicates": 18,
+          "signature": "assertionerror: expected domexception{ stack: '…' } to be an instance of jwttokeninvalid",
+          "crashHead": "id-character signature decode failure as JwtTo…\n    \u001b[90m  8|\u001b[39m   const token = `${b64url('{\"alg\":\"HS256\",\"typ\":\"JWT\"}')}.${b64url('{}…\n    \u001b[90m  9|\u001b[39m   await expect(verify(token, 'secret', 'HS256')).rejects.toBeInstanceO…\n    \u001b[90m   |\u001b[39m                                                 \u001b[31m^\u001b[39m\n    \u001b[90m 10|\u001b[39m })\n    \u001b[90m 11|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/jwt/invalid-char-in-signature.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 4,
+        "preexisting": 2,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1376.4,
+      "costUsd": 0.04277,
+      "tokensIn": 23394,
+      "tokensOut": 22663,
+      "wallMs": 160966
+    },
+    "cookie-boolean-attrs": {
+      "id": "cookie-boolean-attrs",
+      "repo": "jshttp/cookie",
+      "fixSha": "71798d72650df42288f74e5ab49b65ec44df74fe",
+      "blind": false,
+      "note": "skip over of boolean attributes",
+      "reproduced": true,
+      "regressionAttacks": 24,
+      "clusters": [
         {
-          "title": "uppercase-q-sorting-mixed-case",
+          "title": "stringify-empty-value-custom-encode",
           "duplicates": 3,
-          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
-          "crashHead": "39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[35mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5, application/json;q=0.9'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   expect(result.map(a => a.type)).toEqual(['application/json', 'text/h…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/uppercase-q-sorting-mixed-case.faultline.test.ts"
+          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
+          "crashHead": "\n\nExpected: \u001b[32m\"foo=\"\u001b[39m\nReceived: \u001b[31m\"foo=\u001b[7mX\u001b[27m\"\u001b[39m\n\n ❯ src/stringify-empty-value-custom-encode.faultline.test.ts:6:18\n      4| test('empty cookie value skips custom encode', () => {\n      5|   const result = stringifySetCookie('foo', '', { encode: (s) => s + 'X…\n      6|   expect(result).toBe('foo=');\n       |                  ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-empty-value-custom-encode.faultline.test.ts"
         },
         {
-          "title": "accept-q-zero",
+          "title": "stringify-undefined-value-encode-not-called",
           "duplicates": 2,
-          "signature": "assertionerror: expected n to be +n // object.is equality",
-          "crashHead": "\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/utils/accept-q-zero.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 6,
-        "preexisting": 6,
-        "errored": 0
-      },
-      "baselinePassed": false,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1532,
-      "costUsd": 0.04757,
-      "tokensIn": 20136,
-      "tokensOut": 26679,
-      "wallMs": 154921
-    },
-    "hono-linear-empty-seg": {
-      "id": "hono-linear-empty-seg",
-      "repo": "honojs/hono",
-      "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
-      "blind": true,
-      "note": "don't match an empty path segment as a param",
-      "reproduced": true,
-      "regressionAttacks": 2,
-      "clusters": [
-        {
-          "title": "empty-segment-middle-still-rejected",
-          "duplicates": 1,
-          "signature": "assertionerror: expected n to be +n // object.is equality",
-          "crashHead": "[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//posts'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/router/linear-router/empty-segment-middle-still-rejected.faultline.test.ts"
+          "signature": "error: encode should not be called",
+          "crashHead": "e does not invoke custom encode', () => {\n      5|   const encode = () => {\n      6|     throw new Error('encode should not be called');\n       |           ^\n      7|   };\n      8|   const result = stringifySetCookie({ name: 'foo', value: undefined },…\n ❯ stringifySetCookie src/index.ts:304:17\n ❯ src/stringify-undefined-value-encode-not-called.faultline.test.ts:8:18\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-undefined-value-encode-not-called.faultline.test.ts"
         },
         {
-          "title": "empty-middle-segment-rejected-with-literal-prefix",
-          "duplicates": 1,
-          "signature": "assertionerror: expected [ [ '…', { id: '…' } ] ] to deeply equal []",
-          "crashHead": "\u001b[32m'handler'\u001b[39m)\n    \u001b[90m  8|\u001b[39m     \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/users//posts'\u001b[39m)\n    \u001b[90m  9|\u001b[39m     \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoEqual\u001b[39m([])\n    \u001b[90m   |\u001b[39m                      \u001b[31m^\u001b[39m\n    \u001b[90m 10|\u001b[39m   })\n    \u001b[90m 11|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/router/linear-router/empty-middle-segment-rejected-with-literal-prefix.faultline.test.ts"
-        }
-      ],
-      "counts": {
-        "generated": 24,
-        "runnable": 24,
-        "survived": 15,
-        "preexisting": 7,
-        "errored": 0
-      },
-      "baselinePassed": false,
-      "errorSamples": [],
-      "servedModels": [
-        "deepseek-v4p1-flash-1214-ultrafast"
-      ],
-      "peakTokPerSec": 1583.6,
-      "costUsd": 0.01531,
-      "tokensIn": 15026,
-      "tokensOut": 6450,
-      "wallMs": 150194
-    },
-    "hono-aws-binary-xml": {
-      "id": "hono-aws-binary-xml",
-      "repo": "honojs/hono",
-      "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
-      "blind": false,
-      "note": "treat binary +xml archive media types as binary",
-      "reproduced": true,
-      "regressionAttacks": 17,
-      "clusters": [
-        {
-          "title": "uppercase-text-html-case-sensitivity",
-          "duplicates": 16,
-          "signature": "assertionerror: expected true to be false // object.is equality",
-          "crashHead": "32m'TEXT/HTML is treated as non-binary text content'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[34mexpect\u001b[39m(\u001b[34mdefaultIsContentTypeBinary\u001b[39m(\u001b[32m'TEXT/HTML'\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mfalse\u001b[39m)\n    \u001b[90m   |\u001b[39m                                                   \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/adapter/aws-lambda/uppercase-text-html-case-sensitivity.faultline.test.ts"
+          "title": "stringify-empty-value-encode-invalid-result",
+          "duplicates": 2,
+          "signature": "typeerror: argument val is invalid:",
+          "crashHead": "rning invalid chars does not throw\nTypeError: argument val is invalid: \n ❯ stringifySetCookie src/index.ts:307:11\n    305| \n    306|   if (!cookieValueRegExp.test(value)) {\n    307|     throw new TypeError(`argument val is invalid: ${cookie.value}`);\n       |           ^\n    308|   }\n    309| \n ❯ src/stringify-empty-value-encode-invalid-result.faultline.test.ts:5:18\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-empty-value-encode-invalid-result.faultline.test.ts"
         },
         {
-          "title": "vnd-xml-with-params-binary",
-          "duplicates": 1,
+          "title": "stringify-empty-value-encode-call-count",
+          "duplicates": 4,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "sertionError: expected 1 to be +0 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 0\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n ❯ src/stringify-empty-value-encode-call-count.faultline.test.ts:11:17\n      9|   };\n     10|   stringifySetCookie({ name: 'foo', value: '' }, { encode });\n     11|   expect(calls).toBe(0);\n       |                 ^\n     12| });\n     13| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-empty-value-encode-call-count.faultline.test.ts"
+        },
+        {
+          "title": "parse-secure-with-value",
+          "duplicates": 9,
+          "signature": "assertionerror: expected undefined to be true // object.is equality",
+          "crashHead": "is equality\n\n\u001b[32m- Expected:\u001b[39m \ntrue\n\n\u001b[31m+ Received:\u001b[39m \nundefined\n\n ❯ src/parse-secure-with-value.faultline.test.ts:6:25\n      4| test('secure attribute with a value still sets secure', () => {\n      5|   const result = parseSetCookie('foo=bar; secure=1');\n      6|   expect(result.secure).toBe(true);\n       |                         ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parse-secure-with-value.faultline.test.ts"
+        },
+        {
+          "title": "parse-bare-domain-creates-property",
+          "duplicates": 4,
           "signature": "assertionerror: expected false to be true // object.is equality",
-          "crashHead": "ill treated as binary'…\n    \u001b[90m  5|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.apple.installer+x…\n    \u001b[90m   |\u001b[39m                                                                                            \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.mozilla.xul+xml ;…\n    \u001b[90m  7|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
-          "testFile": "src/adapter/aws-lambda/vnd-xml-with-params-binary.faultline.test.ts"
+          "crashHead": "domain-creates-property.faultline.test.ts:6:66\n      4| test('bare Domain attribute still creates a domain property on result'…\n      5|   const result = parseSetCookie('foo=bar; Domain');\n      6|   expect(Object.prototype.hasOwnProperty.call(result, 'domain')).toBe(…\n       |                                                                  ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parse-bare-domain-creates-property.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
         "runnable": 24,
-        "survived": 7,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1200.9,
+      "costUsd": 0.07005,
+      "tokensIn": 42798,
+      "tokensOut": 36003,
+      "wallMs": 292238
+    },
+    "hono-accept-neg-q": {
+      "id": "hono-accept-neg-q",
+      "repo": "honojs/hono",
+      "fixSha": "9b4e9c2864c30ea9275cf426e2d2716bd9f05195",
+      "blind": false,
+      "note": "clamp a negative q to 0, not 1",
+      "reproduced": true,
+      "regressionAttacks": 24,
+      "clusters": [
+        {
+          "title": "negative-q-clamp",
+          "duplicates": 14,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;q=-1'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-clamp.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sort-first",
+          "duplicates": 8,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "\u001b[39m r\u001b[33m.\u001b[39mtype))\u001b[33m.\u001b[39m\u001b[34mtoEqual\u001b[39m([\u001b[32m'b'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'a'\u001b[39m])\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result\u001b[33m.\u001b[39m\u001b[34mmap\u001b[39m(r \u001b[33m=>\u001b[39m r\u001b[33m.\u001b[39mq))\u001b[33m.\u001b[39m\u001b[34mtoEqual\u001b[39m([\u001b[34m0.5\u001b[39m\u001b[33m,\u001b[39m \u001b[34m0\u001b[39m])\n    \u001b[90m  8|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sort-first.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-middle-ordering",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ '…', '…', …(n) ] to deeply equal [ '…', '…', …(n) ]",
+          "crashHead": "tive q in middle still sorts below positive q values', () =>…\n    \u001b[90m  5|\u001b[39m   const result = parseAccept('text/html;q=0.5, application/json;q=-1, …\n    \u001b[90m  6|\u001b[39m   expect(result.map(a => a.type)).toEqual(['*/*', 'text/html', 'applic…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-middle-ordering.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sorts-last",
+          "duplicates": 1,
+          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
+          "crashHead": "th\u001b[39m(\u001b[34m2\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'application/json'\u001b[39m)\n    \u001b[90m   |\u001b[39m                          \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m1\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'text/html'\u001b[39m)\n    \u001b[90m  9|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sorts-last.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 0,
         "preexisting": 0,
         "errored": 0
       },
@@ -636,11 +534,90 @@
       "servedModels": [
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 1712.1,
-      "costUsd": 0.04876,
-      "tokensIn": 45473,
-      "tokensOut": 21140,
-      "wallMs": 157594
+      "peakTokPerSec": 1438.7,
+      "costUsd": 0.05499,
+      "tokensIn": 21114,
+      "tokensOut": 31384,
+      "wallMs": 153466
+    },
+    "hono-linear-empty-seg": {
+      "id": "hono-linear-empty-seg",
+      "repo": "honojs/hono",
+      "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
+      "blind": true,
+      "note": "don't match an empty path segment as a param",
+      "reproduced": true,
+      "regressionAttacks": 7,
+      "clusters": [
+        {
+          "title": "double-slash-root-vs-single-label",
+          "duplicates": 7,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "32m'h'\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'//'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/double-slash-root-vs-single-label.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 4,
+        "preexisting": 13,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "deepseek-v4p1-flash-1214"
+      ],
+      "peakTokPerSec": 1353.1,
+      "costUsd": 0.02007,
+      "tokensIn": 15669,
+      "tokensOut": 12612,
+      "wallMs": 193224
+    },
+    "hono-aws-binary-xml": {
+      "id": "hono-aws-binary-xml",
+      "repo": "honojs/hono",
+      "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
+      "blind": false,
+      "note": "treat binary +xml archive media types as binary",
+      "reproduced": true,
+      "regressionAttacks": 24,
+      "clusters": [
+        {
+          "title": "uppercase-text-html",
+          "duplicates": 19,
+          "signature": "assertionerror: expected true to be false // object.is equality",
+          "crashHead": "XT/HTML is treated as non-binary (case-insensitive)'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[34mexpect\u001b[39m(\u001b[34mdefaultIsContentTypeBinary\u001b[39m(\u001b[32m'TEXT/HTML'\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mfalse\u001b[39m)\n    \u001b[90m   |\u001b[39m                                                   \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/uppercase-text-html.faultline.test.ts"
+        },
+        {
+          "title": "apple-installer-xml-remains-binary",
+          "duplicates": 5,
+          "signature": "assertionerror: expected false to be true // object.is equality",
+          "crashHead": "\n    \u001b[90m  3|\u001b[39m\n    \u001b[90m  4|\u001b[39m test('application/vnd.apple.installer+xml is treated as binary', () =>…\n    \u001b[90m  5|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.apple.installer+x…\n    \u001b[90m   |\u001b[39m                                                                             \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/apple-installer-xml-remains-binary.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 805.3,
+      "costUsd": 0.05273,
+      "tokensIn": 44998,
+      "tokensOut": 26687,
+      "wallMs": 177658
     },
     "nanoid-zero-size-browser": {
       "id": "nanoid-zero-size-browser",
@@ -649,40 +626,97 @@
       "blind": false,
       "note": "0-size browser customAlphabet",
       "reproduced": true,
-      "regressionAttacks": 14,
+      "regressionAttacks": 19,
       "clusters": [
         {
-          "title": "zero-size-returns-empty",
-          "duplicates": 14,
+          "title": "customRandom-zero-size-returns-empty",
+          "duplicates": 15,
           "signature": "name: '…'",
-          "crashHead": "/user/repo/zero-size-returns-empty.faultline.test.ts:9:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.698866",
-          "testFile": "zero-size-returns-empty.faultline.test.ts"
+          "crashHead": "stomrandom-zero-size-returns-empty.faultline.test.ts:7:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 69.139606",
+          "testFile": "customrandom-zero-size-returns-empty.faultline.test.ts"
+        },
+        {
+          "title": "customRandom-nan-size-returns-empty",
+          "duplicates": 4,
+          "signature": "tap version n",
+          "crashHead": "tomrandom-nan-size-returns-empty.faultline.test.ts\n  ---\n  duration_ms: 10704.14287\n  location: '/home/user/repo/customrandom-nan-size-returns-empty.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: ~\n  signal: 'SIGABRT'\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 10708.731302",
+          "testFile": "customrandom-nan-size-returns-empty.faultline.test.ts"
         }
       ],
       "counts": {
         "generated": 24,
         "runnable": 23,
-        "survived": 8,
-        "preexisting": 1,
+        "survived": 2,
+        "preexisting": 2,
         "errored": 1
       },
       "baselinePassed": false,
       "errorSamples": [
         {
-          "name": "customRandom uses defaultSize when size omitted",
-          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\nnot ok 1 - customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\n  ---\n  duration_ms: 54.230698\n  location: '/home/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 59.156371",
-          "base": "me/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 66.32419"
+          "name": "custom-alphabet-zero-size-returns-empty",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/custom-alphabet-zero-size-returns-empty.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: custom-alphabet-zero-size-returns-empty.faultline.test.ts\nnot ok 1 - custom-alphabet-zero-size-returns-empty.faultline.test.ts\n  ---\n  duration_ms: 73.774792\n  location: '/home/user/repo/custom-alphabet-zero-size-returns-empty.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 78.481879",
+          "base": "n: '/home/user/repo/custom-alphabet-zero-size-returns-empty.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 57.764015"
         }
       ],
       "servedModels": [
+        "deepseek-v4p1-flash-1214",
         "glm-5p3-flash",
         "deepseek-v4p1-flash-1214-ultrafast"
       ],
-      "peakTokPerSec": 2135,
-      "costUsd": 0.03338,
-      "tokensIn": 25082,
-      "tokensOut": 17591,
-      "wallMs": 262848
+      "peakTokPerSec": 367.3,
+      "costUsd": 0.00888,
+      "tokensIn": 20166,
+      "tokensOut": 9591,
+      "wallMs": 253156
+    },
+    "hono-accept-q-case": {
+      "id": "hono-accept-q-case",
+      "repo": "honojs/hono",
+      "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
+      "blind": false,
+      "note": "treat the q parameter name as case-insensitive",
+      "reproduced": true,
+      "regressionAttacks": 24,
+      "clusters": [
+        {
+          "title": "Q-on-first-value sort order",
+          "duplicates": 8,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "ort in old behavior'…\n    \u001b[90m  5|\u001b[39m   \u001b[35mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5, application/json;q=0.9'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   expect(result.map(r => r.type)).toEqual(['application/json', 'text/h…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/q-on-first-value-sort-order.faultline.test.ts"
+        },
+        {
+          "title": "Empty q param fallback to Q",
+          "duplicates": 10,
+          "signature": "assertionerror: expected n to be n // object.is equality",
+          "crashHead": "\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[35mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;q=;Q=0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0.5\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/empty-q-param-fallback-to-q.faultline.test.ts"
+        },
+        {
+          "title": "uppercase-q-nan-quality",
+          "duplicates": 6,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=NaN'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-nan-quality.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 0,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1331.4,
+      "costUsd": 0.04476,
+      "tokensIn": 21765,
+      "tokensOut": 24396,
+      "wallMs": 159385
     }
   }
 }

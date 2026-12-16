@@ -107,19 +107,19 @@ export default function Home() {
             </div>
             <div className="mt-3 grid grid-cols-2 gap-x-4 gap-y-2">
               <div>
-                <div className="font-display text-xl text-text">16 / 16</div>
+                <div className="font-display text-xl text-text">14 / 16</div>
                 <div className="label-mono !text-[9px] normal-case tracking-normal">
-                  historical bugs reproduced · 24 attacks each (3/3 blind)
+                  historical bugs reproduced · 24 attacks each (2/3 blind)
                 </div>
               </div>
               <div>
-                <div className="font-display text-xl text-text">1,150–2,085</div>
+                <div className="font-display text-xl text-text">up to 2,100</div>
                 <div className="label-mono !text-[9px] normal-case tracking-normal">
                   tok/s measured · Nexus Auto open models
                 </div>
               </div>
               <div>
-                <div className="font-display text-xl text-text">~$0.03</div>
+                <div className="font-display text-xl text-text">~$0.04</div>
                 <div className="label-mono !text-[9px] normal-case tracking-normal">
                   est. per run · generation + execution
                 </div>
@@ -142,7 +142,7 @@ export default function Home() {
             {
               n: "01",
               k: "GENERATE",
-              d: "~24 attack tests across four adversarial personas, routed through Nexus Auto at up to 2,000 tok/s.",
+              d: "~24 attack tests across four adversarial personas, routed through Nexus Auto at up to 2,100 tok/s.",
             },
             {
               n: "02",

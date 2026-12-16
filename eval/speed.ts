@@ -7,7 +7,7 @@
 import "dotenv/config";
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { buildPairContext } from "./context";
-import { GENERATION_ROLES, callJson } from "../src/lib/fireworks";
+import { GENERATION_ROLES, callJsonWithFallback } from "../src/lib/fireworks";
 import { buildRolePrompt, validateDrafts } from "../src/lib/attacks";
 
 async function runRouter(modelId: string, pr: Awaited<ReturnType<typeof buildPairContext>>) {
@@ -15,13 +15,18 @@ async function runRouter(modelId: string, pr: Awaited<ReturnType<typeof buildPai
   const settled = await Promise.allSettled(
     GENERATION_ROLES.map(async (role) => {
       const r0 = Date.now();
-      const { data, usage } = await callJson(
-        modelId,
+      const spec =
+        modelId === "auto"
+          ? { ...role, id: "auto", fallbacks: ["firerouter"] }
+          : { ...role, id: "firerouter", fallbacks: [] as string[] };
+      const { data, usage } = await callJsonWithFallback(
+        spec,
         {
           messages: buildRolePrompt(role, pr),
           maxTokens: 12000,
           temperature: 0.8,
           reasoningEffort: "low",
+          rejectSlowRoutes: modelId === "auto",
         },
         validateDrafts,
       );
@@ -69,10 +74,23 @@ async function main() {
   const pr = await buildPairContext(item.repo, item.fixSha);
   console.log(`context: ${item.id} (${pr.files.map((f) => f.filename).join(", ")})`);
 
-  const auto = await runRouter("auto", pr);
-  console.log(`auto      : wall ${(auto.wallMs / 1000).toFixed(1)}s · ${auto.attacks} attacks · ${auto.medianTokPerSec} tok/s · $${auto.estCostUsd}`);
-  const standard = await runRouter("firerouter", pr);
-  console.log(`firerouter: wall ${(standard.wallMs / 1000).toFixed(1)}s · ${standard.attacks} attacks · ${standard.medianTokPerSec} tok/s · $${standard.estCostUsd}`);
+  const TRIALS = Number(process.env.SPEED_TRIALS ?? 3);
+  const med = (xs: number[]) => {
+    const s = [...xs].sort((a, b) => a - b);
+    return s.length ? Number(s[Math.floor(s.length / 2)].toFixed(1)) : null;
+  };
+  const autoTrials = [];
+  const stdTrials = [];
+  for (let i = 0; i < TRIALS; i++) {
+    const a = await runRouter("auto", pr);
+    autoTrials.push(a);
+    console.log(`auto   trial ${i + 1}: wall ${(a.wallMs / 1000).toFixed(1)}s · ${a.attacks} attacks · ${a.medianTokPerSec} tok/s · $${a.estCostUsd} · served ${a.perPersona.map((x) => x.served).join(",")}`);
+    const st = await runRouter("firerouter", pr);
+    stdTrials.push(st);
+    console.log(`firert trial ${i + 1}: wall ${(st.wallMs / 1000).toFixed(1)}s · ${st.attacks} attacks · ${st.medianTokPerSec} tok/s · $${st.estCostUsd} · served ${st.perPersona.map((x) => x.served).join(",")}`);
+  }
+  const auto = { ...autoTrials[0], trials: autoTrials, medianWallMs: med(autoTrials.map((x) => x.wallMs)), medianTokPerSecAcrossTrials: med(autoTrials.map((x) => x.medianTokPerSec ?? 0)), medianCostAcrossTrials: med(autoTrials.map((x) => x.estCostUsd)) };
+  const standard = { ...stdTrials[0], trials: stdTrials, medianWallMs: med(stdTrials.map((x) => x.wallMs)), medianTokPerSecAcrossTrials: med(stdTrials.map((x) => x.medianTokPerSec ?? 0)), medianCostAcrossTrials: med(stdTrials.map((x) => x.estCostUsd)) };
 
   const out = {
     date: new Date().toISOString(),
@@ -81,8 +99,8 @@ async function main() {
     auto,
     standard,
     ratio: {
-      wallSpeedup: Number((standard.wallMs / auto.wallMs).toFixed(2)),
-      tokPerSecRatio: auto.medianTokPerSec && standard.medianTokPerSec ? Number((auto.medianTokPerSec / standard.medianTokPerSec).toFixed(2)) : null,
+      wallSpeedup: auto.medianWallMs && standard.medianWallMs ? Number((standard.medianWallMs / auto.medianWallMs).toFixed(2)) : null,
+      tokPerSecRatio: auto.medianTokPerSecAcrossTrials && standard.medianTokPerSecAcrossTrials ? Number((auto.medianTokPerSecAcrossTrials / standard.medianTokPerSecAcrossTrials).toFixed(2)) : null,
     },
   };
   mkdirSync("eval/results", { recursive: true });

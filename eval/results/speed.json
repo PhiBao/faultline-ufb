@@ -1,5 +1,5 @@
 {
-  "date": "2026-12-16T16:41:11.178Z",
+  "date": "2026-12-16T20:12:57.987Z",
   "context": {
     "item": "slugify-options-undefined",
     "repo": "sindresorhus/slugify",
@@ -10,88 +10,344 @@
   "note": "Same 4 adversarial personas, same prompt, same real diff, 4 parallel turns per router. auto routes to Fireworks-hosted open models (observed served model per persona); firerouter serves standard-tier deepseek-v4p1-flash-1214. tok/s measured from stream deltas; cost is an estimate at published rates.",
   "auto": {
     "modelId": "auto",
-    "wallMs": 3738,
+    "wallMs": 16114,
     "attacks": 24,
     "personasOk": 4,
     "personasFailed": 0,
-    "tokensIn": 19194,
-    "tokensOut": 5413,
-    "medianTokPerSec": 1525.3,
-    "estCostUsd": 0.01532,
+    "tokensIn": 19687,
+    "tokensOut": 16920,
+    "medianTokPerSec": 856.7,
+    "estCostUsd": 0.03754,
     "perPersona": [
       {
         "role": "boundary",
         "attacks": 6,
-        "ms": 2995,
+        "ms": 6800,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 1631.3
+        "tokPerSec": 856.7
       },
       {
         "role": "contract",
         "attacks": 6,
-        "ms": 2352,
-        "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 1137.8
+        "ms": 16111,
+        "served": "deepseek-v4p1-flash-1214",
+        "tokPerSec": 258.8
       },
       {
         "role": "invariants",
         "attacks": 6,
-        "ms": 3735,
+        "ms": 9367,
         "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 1490
+        "tokPerSec": 1014.6
       },
       {
         "role": "chaos",
         "attacks": 6,
-        "ms": 2038,
-        "served": "deepseek-v4p1-flash-1214-ultrafast",
-        "tokPerSec": 1525.3
+        "ms": 14991,
+        "served": "glm-5p3",
+        "tokPerSec": 123.1
       }
-    ]
+    ],
+    "trials": [
+      {
+        "modelId": "auto",
+        "wallMs": 16114,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 19687,
+        "tokensOut": 16920,
+        "medianTokPerSec": 856.7,
+        "estCostUsd": 0.03754,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 6800,
+            "served": "deepseek-v4p1-flash-1214-ultrafast",
+            "tokPerSec": 856.7
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 16111,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 258.8
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 9367,
+            "served": "deepseek-v4p1-flash-1214-ultrafast",
+            "tokPerSec": 1014.6
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 14991,
+            "served": "glm-5p3",
+            "tokPerSec": 123.1
+          }
+        ]
+      },
+      {
+        "modelId": "auto",
+        "wallMs": 30108,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 19685,
+        "tokensOut": 14765,
+        "medianTokPerSec": 255.1,
+        "estCostUsd": 0.02449,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 30108,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 255.1
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 20056,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 287.1
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 21482,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 250.9
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 17247,
+            "served": "glm-5p3",
+            "tokPerSec": 116.9
+          }
+        ]
+      },
+      {
+        "modelId": "auto",
+        "wallMs": 48119,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 20012,
+        "tokensOut": 21107,
+        "medianTokPerSec": 996.8,
+        "estCostUsd": 0.02237,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 48119,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 232.1
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 27649,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 228.8
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 15932,
+            "served": "deepseek-v4p1-flash-1214-ultrafast",
+            "tokPerSec": 1422.9
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 5752,
+            "served": "deepseek-v4p1-flash-1214-ultrafast",
+            "tokPerSec": 996.8
+          }
+        ]
+      }
+    ],
+    "medianWallMs": 30108,
+    "medianTokPerSecAcrossTrials": 856.7,
+    "medianCostAcrossTrials": 0
   },
   "standard": {
     "modelId": "firerouter",
-    "wallMs": 11177,
+    "wallMs": 55183,
     "attacks": 24,
     "personasOk": 4,
     "personasFailed": 0,
-    "tokensIn": 19194,
-    "tokensOut": 6137,
-    "medianTokPerSec": 236.6,
-    "estCostUsd": 0.00656,
+    "tokensIn": 19681,
+    "tokensOut": 19383,
+    "medianTokPerSec": 243.4,
+    "estCostUsd": 0.0144,
     "perPersona": [
       {
         "role": "boundary",
         "attacks": 6,
-        "ms": 9427,
-        "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 236.6
+        "ms": 11266,
+        "served": "glm-5p3-flash",
+        "tokPerSec": 207.6
       },
       {
         "role": "contract",
         "attacks": 6,
-        "ms": 9964,
+        "ms": 55183,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 230.7
+        "tokPerSec": 318.7
       },
       {
         "role": "invariants",
         "attacks": 6,
-        "ms": 11177,
+        "ms": 28942,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 268.2
+        "tokPerSec": 243
       },
       {
         "role": "chaos",
         "attacks": 6,
-        "ms": 8530,
+        "ms": 42474,
         "served": "deepseek-v4p1-flash-1214",
-        "tokPerSec": 235.1
+        "tokPerSec": 243.4
       }
-    ]
+    ],
+    "trials": [
+      {
+        "modelId": "firerouter",
+        "wallMs": 55183,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 19681,
+        "tokensOut": 19383,
+        "medianTokPerSec": 243.4,
+        "estCostUsd": 0.0144,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 11266,
+            "served": "glm-5p3-flash",
+            "tokPerSec": 207.6
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 55183,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 318.7
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 28942,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 243
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 42474,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 243.4
+          }
+        ]
+      },
+      {
+        "modelId": "firerouter",
+        "wallMs": 61704,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 20010,
+        "tokensOut": 15982,
+        "medianTokPerSec": 262,
+        "estCostUsd": 0.01259,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 29896,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 249.1
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 33575,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 229.1
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 61450,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 262
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 61704,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 280.3
+          }
+        ]
+      },
+      {
+        "modelId": "firerouter",
+        "wallMs": 61226,
+        "attacks": 24,
+        "personasOk": 4,
+        "personasFailed": 0,
+        "tokensIn": 19681,
+        "tokensOut": 12378,
+        "medianTokPerSec": 250.2,
+        "estCostUsd": 0.0102,
+        "perPersona": [
+          {
+            "role": "boundary",
+            "attacks": 6,
+            "ms": 11622,
+            "served": "glm-5p3-flash",
+            "tokPerSec": 197.9
+          },
+          {
+            "role": "contract",
+            "attacks": 6,
+            "ms": 20309,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 235.2
+          },
+          {
+            "role": "invariants",
+            "attacks": 6,
+            "ms": 61226,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 261.8
+          },
+          {
+            "role": "chaos",
+            "attacks": 6,
+            "ms": 24707,
+            "served": "deepseek-v4p1-flash-1214",
+            "tokPerSec": 250.2
+          }
+        ]
+      }
+    ],
+    "medianWallMs": 61226,
+    "medianTokPerSecAcrossTrials": 250.2,
+    "medianCostAcrossTrials": 0
   },
   "ratio": {
-    "wallSpeedup": 2.99,
-    "tokPerSecRatio": 6.45
+    "wallSpeedup": 2.03,
+    "tokPerSecRatio": 3.42
   }
 }

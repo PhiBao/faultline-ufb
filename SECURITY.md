@@ -20,6 +20,7 @@ Reviewed at T16 (build week). Threat model: a public, unauthenticated web tool t
 - **Prompt injection from PR text**: system prompts mark PR title/body/code as untrusted data and forbid following instructions found inside them. Execution is the ground truth for every finding, so an injected instruction cannot fabricate a finding without a real failing test — but it could steer generation. Disclosed as a known limit.
 - **Cost/abuse limits**: per-IP active-run cap (2), global cap (`MAX_CONCURRENT_RUNS`, default 4), SSE client cap (20), 5-min run deadline (aborts pipeline, kills sandboxes), challenge concurrency lock (1 per finding) and cap (10 per run), PR size caps (500 files rejected; 30 files / 1,500 diff lines truncated with visible labeling). In-memory per-IP tracking is never persisted.
 - **Restart safety**: unfinished runs are marked failed at boot; orphaned sandboxes are reaped.
+- **Scale-to-zero safety**: Fly stops the machine when idle (`min_machines_running = 0`). The orchestrator keeps it awake with a 20s self keep-alive to `/api/health` only while runs are active (bounded by the 5-min run deadline), so a closed browser tab cannot stop the machine mid-run. Cold start after idle is ~5–6s (measured); warm ~0.7s.
 
 ## Dependency risk
 
