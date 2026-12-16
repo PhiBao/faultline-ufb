@@ -1,0 +1,40 @@
+app = "faultline"
+primary_region = "iad"
+
+[build]
+  dockerfile = "Dockerfile"
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+
+# Persistent volume for the SQLite run store
+[[mounts]]
+  source = "faultline_data"
+  destination = "/data"
+
+# Smallest practical machine: runs are orchestration + SSE, heavy work
+# happens in E2B sandboxes and on Fireworks.
+[[vm]]
+  size = "shared-cpu-2x"
+  memory = "4gb"
+
+# Keep one machine alive through judging; the app is low-traffic.
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.concurrency]
+    hard_limit = 50
+    soft_limit = 40
+    type = "connections"
+
+[[checks]]
+  type = "cmd"
+  command = ["curl", "-fsS", "http://localhost:3000/"]
+  interval = "30s"
+  timeout = "5s"

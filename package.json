@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "test": "node --experimental-strip-types --test \"src/lib/__tests__/**/*.test.ts\""
   },
   "dependencies": {
     "react": "19.1.0",
