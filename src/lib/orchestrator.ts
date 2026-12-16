@@ -187,10 +187,86 @@ async function phaseFetch(ctx: RunContext): Promise<void> {
   }
 }
 
+import { GENERATION_ROLES, type CallUsage } from "./fireworks";
+import { generateAttacksForRole, draftsToAttacks } from "./attacks";
+
+/** Merge a Fireworks call's usage into the run stats. */
+export function addUsage(ctx: RunContext, u: CallUsage): void {
+  ctx.stats.tokensIn += u.tokensIn;
+  ctx.stats.tokensOut += u.tokensOut;
+  ctx.stats.estCostUsd += u.estCostUsd;
+  const id = u.servedModel ?? u.modelId;
+  const cur = ctx.stats.models.find((m) => m.id === id);
+  if (cur) {
+    cur.calls += 1;
+    cur.tokensIn += u.tokensIn;
+    cur.tokensOut += u.tokensOut;
+    cur.ms += u.msTotal;
+    cur.tokPerSec = u.tokPerSec ?? cur.tokPerSec;
+    cur.estCostUsd += u.estCostUsd;
+  } else {
+    ctx.stats.models.push({
+      id,
+      calls: 1,
+      tokensIn: u.tokensIn,
+      tokensOut: u.tokensOut,
+      ms: u.msTotal,
+      tokPerSec: u.tokPerSec,
+      estCostUsd: u.estCostUsd,
+    });
+  }
+}
+
 async function phaseGenerate(ctx: RunContext): Promise<void> {
   setStatus(ctx, "generating");
-  // STUB(T07): attack generation in src/lib/attacks.ts
-  throw new Error("engine not wired yet: attack generation lands in T07");
+  const pr = ctx.prContext as PrContext;
+  log(ctx, "info", `generating attacks — ${GENERATION_ROLES_COUNT()} personas in parallel via Nexus Auto…`);
+
+  const settled = await Promise.allSettled(
+    GENERATION_ROLES.map(async (role) => {
+      const t0 = Date.now();
+      const { drafts, usage } = await generateAttacksForRole(role, pr);
+      return { role, drafts, usage, ms: Date.now() - t0 };
+    }),
+  );
+
+  let okRoles = 0;
+  const failedRoles: string[] = [];
+  for (let i = 0; i < settled.length; i++) {
+    const role = GENERATION_ROLES[i];
+    const res = settled[i];
+    if (res.status === "fulfilled") {
+      const { drafts, usage, ms } = res.value;
+      addUsage(ctx, usage);
+      const attacks = draftsToAttacks(ctx.run.id, role.key, drafts, usage);
+      for (const a of attacks) {
+        store.insertAttack(a, Date.now());
+        emitAttack(a, true);
+      }
+      ctx.stats.attacksGenerated += attacks.length;
+      okRoles++;
+      log(
+        ctx,
+        "info",
+        `${role.key}: ${attacks.length} attacks in ${(ms / 1000).toFixed(1)}s · served ${usage.servedModel ?? "?"} · ${usage.tokPerSec ?? "?"} tok/s`,
+      );
+    } else {
+      failedRoles.push(role.key);
+      log(ctx, "warn", `${role.key}: generation failed — ${String(res.reason).slice(0, 200)}`);
+    }
+  }
+
+  persistStats(ctx);
+  if (okRoles === 0) {
+    throw new Error("all attack-generation personas failed — nothing to execute");
+  }
+  if (failedRoles.length > 0) {
+    log(ctx, "warn", `partial generation: ${okRoles}/${GENERATION_ROLES.length} personas (${failedRoles.join(", ")} dropped out — shown in HUD)`);
+  }
+}
+
+function GENERATION_ROLES_COUNT(): number {
+  return GENERATION_ROLES.length;
 }
 
 async function phaseSandboxPrep(ctx: RunContext): Promise<void> {

@@ -61,7 +61,8 @@ Do not: fetch private repos; ignore the truncation cap; leak the GitHub token in
 Done when: real PR URLs resolve to structured context (unit tests pass on parser + truncation with fixtures); a real public PR fetch succeeds.
 Verify: `pnpm test` + `pnpm tsx scripts/fetch-pr.ts <url>` (task adds this tiny script)
 
-### T07 — Attack generation engine (critical path)
+### T07 — Attack generation engine (critical path) ✅
+Note: real PR hono#4293 → 18 validated attacks in 22.2s (3 personas parallel via auto, 816–940 tok/s, est $0.031). Validation rejects missing fields + forbidden modules; repair prompt exported for T08. 17/17 tests green.
 Depends on: T03, T06
 Files: `src/lib/attacks.ts`, `src/lib/__tests__/attacks.test.ts`
 Uses: `fireworks.ts`, `github.ts`, DECISIONS D3/D4/D11

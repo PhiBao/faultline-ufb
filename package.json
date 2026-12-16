@@ -2,6 +2,7 @@
   "name": "faultline",
   "version": "0.1.0",
   "private": true,
+  "type": "module",
   "pnpm": {
     "onlyBuiltDependencies": [
       "esbuild",
@@ -14,7 +15,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
-    "test": "node --experimental-strip-types --test \"src/lib/__tests__/**/*.test.ts\""
+    "test": "tsx --test \"src/lib/__tests__/**/*.test.ts\""
   },
   "dependencies": {
     "better-sqlite3": "^13.2.0",
