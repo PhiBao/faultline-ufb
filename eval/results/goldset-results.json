@@ -293,6 +293,396 @@
       "tokensIn": 38182,
       "tokensOut": 13091,
       "wallMs": 223714
+    },
+    "nanoid-cli-fractional": {
+      "id": "nanoid-cli-fractional",
+      "repo": "ai/nanoid",
+      "fixSha": "58193a1d3aab9877315c42e995eb94667e0b1a4a",
+      "blind": false,
+      "note": "CLI validation of fractional and infinite ID sizes",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 6,
+        "runnable": 6,
+        "survived": 0,
+        "preexisting": 6,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 155.3,
+      "costUsd": 0.00392,
+      "tokensIn": 1777,
+      "tokensOut": 7314,
+      "wallMs": 182865
+    },
+    "cookie-boolean-attrs": {
+      "id": "cookie-boolean-attrs",
+      "repo": "jshttp/cookie",
+      "fixSha": "71798d72650df42288f74e5ab49b65ec44df74fe",
+      "blind": false,
+      "note": "skip over of boolean attributes",
+      "reproduced": true,
+      "regressionAttacks": 20,
+      "clusters": [
+        {
+          "title": "stringify empty value bypasses custom encoder",
+          "duplicates": 2,
+          "signature": "assertionerror: expected '…' to be '…' // object.is equality",
+          "crashHead": "lue\nAssertionError: expected 'a=X' to be 'a=' // Object.is equality\n\nExpected: \u001b[32m\"a=\"\u001b[39m\nReceived: \u001b[31m\"a=\u001b[7mX\u001b[27m\"\u001b[39m\n\n ❯ src/stringify-empty-value-bypasses-custom-encoder.faultline.test.ts:9:18\n      7|     { encode: (str) => (str === \"\" ? \"X\" : str) },\n      8|   );\n      9|   expect(result).toBe(\"a=\");\n       |                  ^\n     10| });\n     11| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-empty-value-bypasses-custom-encoder.faultline.test.ts"
+        },
+        {
+          "title": "stringify undefined value bypasses custom encoder",
+          "duplicates": 2,
+          "signature": "assertionerror: expected [function] to not throw an error but '…' was thrown",
+          "crashHead": "\n\"Error: encode called with empty string\"\n\n ❯ src/stringify-undefined-value-bypasses-custom-encoder.faultline.test.ts:11:9\n      9|   expect(() =>\n     10|     stringifySetCookie({ name: \"a\", value: undefined }, { encode }),\n     11|   ).not.toThrow();\n       |         ^\n     12|   expect(\n     13|     stringifySetCookie({ name: \"a\", value: undefined }, { encode }),\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-undefined-value-bypasses-custom-encoder.faultline.test.ts"
+        },
+        {
+          "title": "parse bare Domain creates undefined property",
+          "duplicates": 5,
+          "signature": "assertionerror: expected false to be true // object.is equality",
+          "crashHead": "st.ts:6:66\n      4| test(\"bare Domain attribute creates domain property with undefined\", (…\n      5|   const result = parseSetCookie(\"a=b; Domain\");\n      6|   expect(Object.prototype.hasOwnProperty.call(result, \"domain\")).toBe(…\n       |                                                                  ^\n      7|   expect(result.domain).toBeUndefined();\n      8| });\n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parse-bare-domain-creates-undefined-property.faultline.test.ts"
+        },
+        {
+          "title": "parse later bare Domain overwrites prior Domain",
+          "duplicates": 3,
+          "signature": "assertionerror: expected '…' to be undefined",
+          "crashHead": "Received:\u001b[39m \n\"example.com\"\n\n ❯ src/parse-later-bare-domain-overwrites-prior-domain.faultline.test.ts:6:25\n      4| test(\"later bare Domain overwrites earlier Domain value\", () => {\n      5|   const result = parseSetCookie(\"a=b; Domain=example.com; Domain\");\n      6|   expect(result.domain).toBeUndefined();\n       |                         ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parse-later-bare-domain-overwrites-prior-domain.faultline.test.ts"
+        },
+        {
+          "title": "parseSetCookie HttpOnly with an equals value",
+          "duplicates": 6,
+          "signature": "assertionerror: expected undefined to be true // object.is equality",
+          "crashHead": "\ntrue\n\n\u001b[31m+ Received:\u001b[39m \nundefined\n\n ❯ src/parsesetcookie-httponly-with-an-equals-value.faultline.test.ts:6:27\n      4| test(\"parseSetCookie keeps treating HttpOnly with an equals value as a…\n      5|   const result = parseSetCookie(\"foo=bar; HttpOnly=1\");\n      6|   expect(result.httpOnly).toBe(true);\n       |                           ^\n      7| });\n      8| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/parsesetcookie-httponly-with-an-equals-value.faultline.test.ts"
+        },
+        {
+          "title": "stringify-set-cookie-empty-value-encode-called",
+          "duplicates": 2,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "voke the custom encoder\nAssertionError: expected 1 to be +0 // Object.is equality\n\n\u001b[32m- Expected\u001b[39m\n\u001b[31m+ Received\u001b[39m\n\n\u001b[32m- 0\u001b[39m\n\u001b[31m+ 1\u001b[39m\n\n ❯ src/stringify-set-cookie-empty-value-encode-called.faultline.test.ts:13:17\n     11|   });\n     12|   expect(out).toBe('foo=');\n     13|   expect(calls).toBe(0);\n       |                 ^\n     14| });\n     15| \n\n⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯",
+          "testFile": "src/stringify-set-cookie-empty-value-encode-called.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 4,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": true,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1531.9,
+      "costUsd": 0.04014,
+      "tokensIn": 43561,
+      "tokensOut": 15872,
+      "wallMs": 56408
+    },
+    "hono-jwt-b64sig": {
+      "id": "hono-jwt-b64sig",
+      "repo": "honojs/hono",
+      "fixSha": "52febbcc30bc509d5e4987577e63906fe08fc471",
+      "blind": false,
+      "note": "throw JwtTokenInvalid when the signature is not valid base64",
+      "reproduced": true,
+      "regressionAttacks": 3,
+      "clusters": [
+        {
+          "title": "malformed-signature-segment-still-throws-jwt-token-invalid",
+          "duplicates": 3,
+          "signature": "assertionerror: expected domexception{ stack: '…' } to be an instance of jwttokeninvalid",
+          "crashHead": "[39mparts[\u001b[34m0\u001b[39m]\u001b[36m}\u001b[39m\u001b[32m.\u001b[39m\u001b[36m${\u001b[39mparts[\u001b[34m1\u001b[39m]\u001b[36m}\u001b[39m\u001b[32m.!!!not-base64!!!`\u001b[39m\n    \u001b[90m 11|\u001b[39m\n    \u001b[90m 12|\u001b[39m     await expect(verify(malformed, key, 'HS256')).rejects.toBeInstance…\n    \u001b[90m   |\u001b[39m                                                  \u001b[31m^\u001b[39m\n    \u001b[90m 13|\u001b[39m   })\n    \u001b[90m 14|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/jwt/malformed-signature-segment-still-throws-jwt-token-invalid.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 11,
+        "preexisting": 10,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1587.9,
+      "costUsd": 0.0243,
+      "tokensIn": 22804,
+      "tokensOut": 10499,
+      "wallMs": 169256
+    },
+    "hono-accept-neg-q": {
+      "id": "hono-accept-neg-q",
+      "repo": "honojs/hono",
+      "fixSha": "9b4e9c2864c30ea9275cf426e2d2716bd9f05195",
+      "blind": false,
+      "note": "clamp a negative q to 0, not 1",
+      "reproduced": true,
+      "regressionAttacks": 8,
+      "clusters": [
+        {
+          "title": "negative-q-clamped-to-zero",
+          "duplicates": 6,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "[39m(html)\u001b[33m.\u001b[39m\u001b[34mtoBeDefined\u001b[39m()\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(html\u001b[33m!\u001b[39m\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                   \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mtype)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[32m'application/json'\u001b[39m)\n    \u001b[90m 10|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-clamped-to-zero.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sorts-last",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ '…', …(n) ] to deeply equal [ '…', '…', …(n) ]",
+          "crashHead": "after positive q entries'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   const result = parseAccept('text/html;q=-1, application/json;q=0.5, …\n    \u001b[90m  6|\u001b[39m   expect(result.map((a) => a.type)).toEqual(['application/json', '*/*'…\n    \u001b[90m   |\u001b[39m                                     \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sorts-last.faultline.test.ts"
+        },
+        {
+          "title": "negative-q-sorts-last",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "e q sorts after positive q'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   const result = parseAccept('text/html;q=-0.5, application/json;q=0.5…\n    \u001b[90m  6|\u001b[39m   expect(result.map(v => v.type)).toEqual(['application/json', 'text/h…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/negative-q-sorts-last.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 16,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1561.8,
+      "costUsd": 0.04205,
+      "tokensIn": 20524,
+      "tokensOut": 22903,
+      "wallMs": 157487
+    },
+    "nanoid-cli-alphabet": {
+      "id": "nanoid-cli-alphabet",
+      "repo": "ai/nanoid",
+      "fixSha": "ca08cb09b1ef3f1a87373f9fc0ebe5d132326e38",
+      "blind": true,
+      "note": "cli alphabet validation",
+      "reproduced": false,
+      "regressionAttacks": 0,
+      "clusters": [],
+      "counts": {
+        "generated": 24,
+        "runnable": 23,
+        "survived": 2,
+        "preexisting": 21,
+        "errored": 1
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "library-long-alphabet-still-correct",
+          "head": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout.",
+          "base": "[deadline_exceeded] the operation timed out: This error is likely due to exceeding 'timeoutMs' — the total time a long running request (like command execution or directory watch) can be active. It can be modified by passing 'timeoutMs' when making the request. Use '0' to disable the timeout."
+        }
+      ],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast",
+        "glm-5p3-flash"
+      ],
+      "peakTokPerSec": 2199.6,
+      "costUsd": 0.05791,
+      "tokensIn": 29116,
+      "tokensOut": 37680,
+      "wallMs": 415682
+    },
+    "hono-accept-q-case": {
+      "id": "hono-accept-q-case",
+      "repo": "honojs/hono",
+      "fixSha": "65cff90e152dbbbcdde2808af15b48344676edfe",
+      "blind": false,
+      "note": "treat the q parameter name as case-insensitive",
+      "reproduced": true,
+      "regressionAttacks": 12,
+      "clusters": [
+        {
+          "title": "uppercase-q-basic-value",
+          "duplicates": 7,
+          "signature": "assertionerror: expected n to be n // object.is equality",
+          "crashHead": "m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0.5\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-basic-value.faultline.test.ts"
+        },
+        {
+          "title": "uppercase-q-sorting-mixed-case",
+          "duplicates": 3,
+          "signature": "assertionerror: expected [ '…', '…' ] to deeply equal [ '…', '…' ]",
+          "crashHead": "39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[35mconst\u001b[39m result \u001b[33m=\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0.5, application/json;q=0.9'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   expect(result.map(a => a.type)).toEqual(['application/json', 'text/h…\n    \u001b[90m   |\u001b[39m                                   \u001b[31m^\u001b[39m\n    \u001b[90m  7|\u001b[39m })\n    \u001b[90m  8|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/uppercase-q-sorting-mixed-case.faultline.test.ts"
+        },
+        {
+          "title": "accept-q-zero",
+          "duplicates": 2,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "\u001b[39m \u001b[34mparseAccept\u001b[39m(\u001b[32m'text/html;Q=0'\u001b[39m)\n    \u001b[90m  6|\u001b[39m   \u001b[34mexpect\u001b[39m(result)\u001b[33m.\u001b[39m\u001b[34mtoHaveLength\u001b[39m(\u001b[34m1\u001b[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[34mexpect\u001b[39m(result[\u001b[34m0\u001b[39m]\u001b[33m.\u001b[39mq)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                       \u001b[31m^\u001b[39m\n    \u001b[90m  8|\u001b[39m })\n    \u001b[90m  9|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/utils/accept-q-zero.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 6,
+        "preexisting": 6,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1532,
+      "costUsd": 0.04757,
+      "tokensIn": 20136,
+      "tokensOut": 26679,
+      "wallMs": 154921
+    },
+    "hono-linear-empty-seg": {
+      "id": "hono-linear-empty-seg",
+      "repo": "honojs/hono",
+      "fixSha": "00ee875728e2369b98a9ab7dda0690b77afedcff",
+      "blind": true,
+      "note": "don't match an empty path segment as a param",
+      "reproduced": true,
+      "regressionAttacks": 2,
+      "clusters": [
+        {
+          "title": "empty-segment-middle-still-rejected",
+          "duplicates": 1,
+          "signature": "assertionerror: expected n to be +n // object.is equality",
+          "crashHead": "[39m)\n    \u001b[90m  7|\u001b[39m   \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/u//posts'\u001b[39m)\n    \u001b[90m  8|\u001b[39m   \u001b[34mexpect\u001b[39m(handlers\u001b[33m.\u001b[39mlength)\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[34m0\u001b[39m)\n    \u001b[90m   |\u001b[39m                           \u001b[31m^\u001b[39m\n    \u001b[90m  9|\u001b[39m })\n    \u001b[90m 10|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-segment-middle-still-rejected.faultline.test.ts"
+        },
+        {
+          "title": "empty-middle-segment-rejected-with-literal-prefix",
+          "duplicates": 1,
+          "signature": "assertionerror: expected [ [ '…', { id: '…' } ] ] to deeply equal []",
+          "crashHead": "\u001b[32m'handler'\u001b[39m)\n    \u001b[90m  8|\u001b[39m     \u001b[35mconst\u001b[39m [handlers] \u001b[33m=\u001b[39m router\u001b[33m.\u001b[39m\u001b[34mmatch\u001b[39m(\u001b[32m'GET'\u001b[39m\u001b[33m,\u001b[39m \u001b[32m'/users//posts'\u001b[39m)\n    \u001b[90m  9|\u001b[39m     \u001b[34mexpect\u001b[39m(handlers)\u001b[33m.\u001b[39m\u001b[34mtoEqual\u001b[39m([])\n    \u001b[90m   |\u001b[39m                      \u001b[31m^\u001b[39m\n    \u001b[90m 10|\u001b[39m   })\n    \u001b[90m 11|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/router/linear-router/empty-middle-segment-rejected-with-literal-prefix.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 15,
+        "preexisting": 7,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1583.6,
+      "costUsd": 0.01531,
+      "tokensIn": 15026,
+      "tokensOut": 6450,
+      "wallMs": 150194
+    },
+    "hono-aws-binary-xml": {
+      "id": "hono-aws-binary-xml",
+      "repo": "honojs/hono",
+      "fixSha": "0d86899d28e146da0c8760201b2d08ddae732eaa",
+      "blind": false,
+      "note": "treat binary +xml archive media types as binary",
+      "reproduced": true,
+      "regressionAttacks": 17,
+      "clusters": [
+        {
+          "title": "uppercase-text-html-case-sensitivity",
+          "duplicates": 16,
+          "signature": "assertionerror: expected true to be false // object.is equality",
+          "crashHead": "32m'TEXT/HTML is treated as non-binary text content'\u001b[39m\u001b[33m,\u001b[39m () \u001b[33m=>\u001b[39m {\n    \u001b[90m  5|\u001b[39m   \u001b[34mexpect\u001b[39m(\u001b[34mdefaultIsContentTypeBinary\u001b[39m(\u001b[32m'TEXT/HTML'\u001b[39m))\u001b[33m.\u001b[39m\u001b[34mtoBe\u001b[39m(\u001b[35mfalse\u001b[39m)\n    \u001b[90m   |\u001b[39m                                                   \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m })\n    \u001b[90m  7|\u001b[39m\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/uppercase-text-html-case-sensitivity.faultline.test.ts"
+        },
+        {
+          "title": "vnd-xml-with-params-binary",
+          "duplicates": 1,
+          "signature": "assertionerror: expected false to be true // object.is equality",
+          "crashHead": "ill treated as binary'…\n    \u001b[90m  5|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.apple.installer+x…\n    \u001b[90m   |\u001b[39m                                                                                            \u001b[31m^\u001b[39m\n    \u001b[90m  6|\u001b[39m   expect(defaultIsContentTypeBinary('application/vnd.mozilla.xul+xml ;…\n    \u001b[90m  7|\u001b[39m })\n\n\u001b[31m\u001b[2m⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/1]⎯\u001b[22m\u001b[39m",
+          "testFile": "src/adapter/aws-lambda/vnd-xml-with-params-binary.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 24,
+        "survived": 7,
+        "preexisting": 0,
+        "errored": 0
+      },
+      "baselinePassed": false,
+      "errorSamples": [],
+      "servedModels": [
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 1712.1,
+      "costUsd": 0.04876,
+      "tokensIn": 45473,
+      "tokensOut": 21140,
+      "wallMs": 157594
+    },
+    "nanoid-zero-size-browser": {
+      "id": "nanoid-zero-size-browser",
+      "repo": "ai/nanoid",
+      "fixSha": "6004712cee01c038e0ed8b3d7e3a134ef39910de",
+      "blind": false,
+      "note": "0-size browser customAlphabet",
+      "reproduced": true,
+      "regressionAttacks": 14,
+      "clusters": [
+        {
+          "title": "zero-size-returns-empty",
+          "duplicates": 14,
+          "signature": "name: '…'",
+          "crashHead": "/user/repo/zero-size-returns-empty.faultline.test.ts:9:10)\n    Test.runInAsyncScope (node:async_hooks:211:14)\n    Test.run (node:internal/test_runner/test:979:25)\n    Test.start (node:internal/test_runner/test:877:17)\n    startSubtestAfterBootstrap (node:internal/test_runner/harness:296:17)\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 80.698866",
+          "testFile": "zero-size-returns-empty.faultline.test.ts"
+        }
+      ],
+      "counts": {
+        "generated": 24,
+        "runnable": 23,
+        "survived": 8,
+        "preexisting": 1,
+        "errored": 1
+      },
+      "baselinePassed": false,
+      "errorSamples": [
+        {
+          "name": "customRandom uses defaultSize when size omitted",
+          "head": "TAP version 13\n# node:internal/modules/esm/resolve:275\n#     throw new ERR_MODULE_NOT_FOUND(\n#           ^\n# Error [ERR_MODULE_NOT_FOUND]: Cannot find module '/home/user/repo/index.browser.ts' imported from /home/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\n#     at finalizeResolution (node:internal/modules/esm/resolve:275:11)\n#     at moduleResolve (node:internal/modules/esm/resolve:860:10)\n#     at defaultResolve (node:internal/modules/esm/resolve:984:11)\n#     at ModuleLoader.defaultResolve (node:internal/modules/esm/loader:685:12)\n#     at \\#cachedDefaultResolve (node:internal/modules/esm/loader:634:25)\n#     at ModuleLoader.resolve (node:internal/modules/esm/loader:617:38)\n#     at ModuleLoader.getModuleJobForImport (node:internal/modules/esm/loader:273:38)\n#     at ModuleJob._link (node:internal/modules/esm/module_job:135:49) {\n#   code: 'ERR_MODULE_NOT_FOUND',\n#   url: 'file:///home/user/repo/index.browser.ts'\n# }\n# Node.js v22.14.0\n# Subtest: customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\nnot ok 1 - customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts\n  ---\n  duration_ms: 54.230698\n  location: '/home/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 59.156371",
+          "base": "me/user/repo/customrandom-uses-defaultsize-when-size-omitted.faultline.test.ts:1:1'\n  failureType: 'testCodeFailure'\n  exitCode: 1\n  signal: ~\n  error: 'test failed'\n  code: 'ERR_TEST_FAILURE'\n  ...\n1..1\n# tests 1\n# suites 0\n# pass 0\n# fail 1\n# cancelled 0\n# skipped 0\n# todo 0\n# duration_ms 66.32419"
+        }
+      ],
+      "servedModels": [
+        "glm-5p3-flash",
+        "deepseek-v4p1-flash-1214-ultrafast"
+      ],
+      "peakTokPerSec": 2135,
+      "costUsd": 0.03338,
+      "tokensIn": 25082,
+      "tokensOut": 17591,
+      "wallMs": 262848
     }
   }
 }

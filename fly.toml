@@ -1,11 +1,6 @@
 app = "faultline-ufb"
 primary_region = "iad"
 
-# Scale to zero when idle; wake on the next HTTP request (cold start ~1-3s).
-# Active runs hold the machine awake via a self keep-alive (orchestrator).
-auto_stop_machines = "stop"
-auto_start_machines = true
-min_machines_running = 0
 
 [build]
   dockerfile = "Dockerfile"
@@ -26,15 +21,17 @@ min_machines_running = 0
   memory = "4gb"
 
 # Keep one machine alive through judging; the app is low-traffic.
-[[services]]
+
+# Scale to zero when idle; wake on the next HTTP request (cold start ~5s).
+# Active runs hold the machine awake via a self keep-alive (orchestrator).
+[http_service]
   internal_port = 3000
-  protocol = "tcp"
+  force_https = true
+  auto_stop_machines = "stop"
+  auto_start_machines = true
+  min_machines_running = 0
 
-  [[services.ports]]
-    port = 443
-    handlers = ["tls", "http"]
-
-  [services.concurrency]
-    hard_limit = 50
-    soft_limit = 40
+  [http_service.concurrency]
     type = "connections"
+    soft_limit = 40
+    hard_limit = 50
