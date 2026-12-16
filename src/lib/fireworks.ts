@@ -184,8 +184,8 @@ export interface StreamOptions {
   maxTokens?: number;
   temperature?: number;
   jsonMode?: boolean;
-  /** "low" | "medium" | "high" — caps reasoning depth on thinking models */
-  reasoningEffort?: "low" | "medium" | "high";
+  /** "none" | "low" | "medium" | "high" — caps reasoning depth on thinking models */
+  reasoningEffort?: "none" | "low" | "medium" | "high";
   /** Abort early if the served route is a known-slow model (re-roll via router). */
   rejectSlowRoutes?: boolean;
   signal?: AbortSignal;

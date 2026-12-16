@@ -138,7 +138,7 @@ export async function generateAttacksForRole(
         messages: buildRolePrompt(role, pr),
         maxTokens: 12000,
         temperature: 0.8,
-        reasoningEffort: "low",
+        reasoningEffort: "none",
         rejectSlowRoutes: true,
         signal,
       },
