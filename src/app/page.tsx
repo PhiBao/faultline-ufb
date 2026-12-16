@@ -5,7 +5,7 @@ import * as store from "@/lib/store";
 export const dynamic = "force-dynamic";
 
 const EXAMPLES = [
-  { label: "hono#4293 · clean PR", url: "github.com/honojs/hono/pull/4293" },
+  { label: "hono#4293 · real PR", url: "github.com/honojs/hono/pull/4293" },
   { label: "hono#5199 · finds issues", url: "github.com/honojs/hono/pull/5199" },
   { label: "cookie#300 · fresh open PR", url: "github.com/jshttp/cookie/pull/300" },
 ];

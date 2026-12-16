@@ -19,8 +19,9 @@ Operational run book for demonstrating Faultline live or recording the demo (vid
 - **Finding run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_8b7da46073ef (hono#5199 — 3 clustered findings, 121s)
 - **Finding run (5 clusters)**: https://faultline-ufb.fly.dev/r/run_f17ecafe2324 (hono#5199 — 18 attacks, 5 clustered findings, 292.7s)
 - **Finding run (older build)**: https://faultline-ufb.fly.dev/r/run_ec66c0a91434 (hono#4707 — `json-fastpath-undefined` ×6)
-- **Clean run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_fd0048d51686 (hono#4293 — 24/24 survived, 0 findings, 103s)
-- **Clean run (18 attacks)**: https://faultline-ufb.fly.dev/r/run_f2b822eb37be (hono#4293 — 18/18 survived, 0 findings, 168.0s)
+- **Zero-finding run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_fd0048d51686 (hono#4293 — 24/24 survived, 0 findings, 103s)
+- **Getter-edge run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_98bd8fc11524 (hono#4293 — 4 accessor read-count findings, valid TS but arguably noise)
+- **Zero-finding run (18 attacks)**: https://faultline-ufb.fly.dev/r/run_f2b822eb37be (hono#4293 — 18/18 survived, 0 findings, 168.0s)
 - **Intent-only PR (heuristic limit)**: https://faultline-ufb.fly.dev/r/run_27f025aa7bf6 (cookie#300 — 3 findings, all close variants of the intended change)
 
 ## Rehearsal log (T22)

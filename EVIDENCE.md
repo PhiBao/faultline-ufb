@@ -20,12 +20,13 @@ All runs below were executed by the **deployed application** (https://faultline-
 - **Live run**: https://faultline-ufb.fly.dev/r/run_ec66c0a91434 — finding `json-fastpath-undefined` (high, ×6 duplicates): the new JSON fast path calls `Response.json(undefined)`, throwing `TypeError: Value is not JSON serializable`, where base returned an empty-body Response.
 - **Honest note**: generated on an earlier build with partial coverage (6 attacks, 2 personas dropped out before the router-fallback fix).
 
-## 3. Clean verdict on a real PR — `honojs/hono#4293`
+## 3. Real PR with an intended behavior change — `honojs/hono#4293`
 
-- **PR**: https://github.com/honojs/hono/pull/4293 ("fix(cookie): support lowercase priority…").
-- **Live run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_fd0048d51686 — **24/24 survived, 0 findings**, wall 103s.
-- **Earlier live run (18 attacks)**: https://faultline-ufb.fly.dev/r/run_f2b822eb37be — 18 survived, 0 findings, wall 168s, est. $0.031. The change widens the accepted input space intentionally; no valid-input regression exists.
-- **Baseline comparison**: the single-model review baseline also reports 0 findings on this pair (`eval/results/baseline-clean.json`).
+- **PR**: https://github.com/honojs/hono/pull/4293 ("fix(cookie): support lowercase priority…") — widens the accepted priority inputs intentionally.
+- **Zero-finding run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_fd0048d51686 — **24/24 survived, 0 findings**, wall 103s.
+- **Earlier zero-finding run (18 attacks)**: https://faultline-ufb.fly.dev/r/run_f2b822eb37be — 18 survived, 0 findings, wall 168s.
+- **Getter-edge run (24 attacks)**: https://faultline-ufb.fly.dev/r/run_98bd8fc11524 — 4 findings, all about the new code reading the `priority` accessor property three times instead of twice (valid TS inputs; arguably noise; the challenge flow withdrew one such finding in a live test). This is the same stochastic-coverage caveat as above: every reported finding is a real executed differential failure, but whether a run surfaces exotic accessor edges depends on the personas' hypotheses.
+- **Baseline comparison**: the single-model review baseline reports 0 findings on this pair (`eval/results/baseline-clean.json`).
 
 ## 4. Fresh open PR — `jshttp/cookie#300` (intent-only change; honest limitation)
 
