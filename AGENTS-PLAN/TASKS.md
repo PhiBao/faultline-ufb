@@ -80,7 +80,8 @@ Do not: run more than 2 concurrent sandboxes per run; leave sandboxes alive afte
 Done when: a real PR runs baseline + all attacks at both refs; results persisted; sandbox list empty after completion.
 Verify: `pnpm tsx scripts/e2e-one-run.ts <prUrl>` (task adds it; exit 0 with verdict JSON printed)
 
-### T09 — Differential verdict engine
+### T09 — Differential verdict engine ✅
+Note: pure functions fully tested (verdict matrix incl. base-error cases, severity regex fixed for AssertionError vs Error:, repro per runner, ANSI-stripping tail trim, rollup); unresolvedBaseline persisted on findings.
 Depends on: T05
 Files: `src/lib/differential.ts`, `src/lib/__tests__/differential.test.ts`
 Uses: DECISIONS D12

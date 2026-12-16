@@ -130,6 +130,7 @@ export interface Finding {
   originModel: string;
   targetFile?: string;
   verdict: "regression";
+  unresolvedBaseline?: boolean;
   challenge?: {
     messages: ChallengeMessage[];
     reAttackId?: string;
