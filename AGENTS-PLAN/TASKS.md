@@ -2,7 +2,8 @@
 
 One task = one commit (`T<id>: <goal>`), finishable in one sitting, verifiable by a command or visible state. Mark done with `[x]` and a one-line note.
 
-### T01 — Repo foundation and open-models-only harness
+### T01 — Repo foundation and open-models-only harness ✅
+Note: harness set to open-only (`nexus auto --providers fireworks` + `nexus opencode`); Next 15.5.29/TS 5.9/Tailwind 4.3.5; build+typecheck green.
 Depends on: —
 Files: repo root (`git init` in `/home/kiter/fireworks/faultline`), `.gitignore`, `.env.example`, `package.json`, `pnpm-lock.yaml`, `tsconfig.json`, `next.config.ts`, `fly.toml`, `README.md` (stub: identity sentence + live link placeholder), `AGENTS-PLAN/` (copy of this build package), `.github/workflows/ci.yml`
 Uses: BUILD.md (rules), ARCHITECTURE.md (layout)

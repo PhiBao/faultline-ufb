@@ -1,26 +1,112 @@
 @import "tailwindcss";
 
+/*
+ * FAULTLINE design tokens — seismograph / stress-lab instrument.
+ * See AGENTS-PLAN/DESIGN.md. Usage rules:
+ *   amber (--fault)   = attention / activity / active run
+ *   red   (--break)   = strictly a differential failure
+ *   green (--survive) = strictly survived / pass
+ * No other hues. No gradients on surfaces. Radii <= 4px.
+ */
+
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --bg: #0B0E11;
+  --bg-raised: #12161B;
+  --bg-sunken: #070A0D;
+  --line: #1F262D;
+  --line-strong: #2E3944;
+  --text: #E8EDF2;
+  --text-dim: #8A97A5;
+  --text-faint: #55616E;
+  --fault: #FFB224;
+  --fault-deep: #B36B00;
+  --break: #FF5C4D;
+  --survive: #3DD68C;
 }
 
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-bg: var(--bg);
+  --color-bg-raised: var(--bg-raised);
+  --color-bg-sunken: var(--bg-sunken);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-text: var(--text);
+  --color-text-dim: var(--text-dim);
+  --color-text-faint: var(--text-faint);
+  --color-fault: var(--fault);
+  --color-fault-deep: var(--fault-deep);
+  --color-break: var(--break);
+  --color-survive: var(--survive);
+
+  --font-sans: var(--font-plex-sans);
+  --font-mono: var(--font-plex-mono);
+  --font-display: var(--font-space-grotesk);
+
+  --radius-none: 0px;
+  --radius-xs: 2px;
+  --radius-sm: 4px;
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+html {
+  color-scheme: dark;
 }
 
 body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-plex-sans), ui-sans-serif, system-ui, sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Instrument labels: mono, tracked-out caps */
+.label-mono {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-size: 11px;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+}
+
+.num {
+  font-family: var(--font-plex-mono), ui-monospace, monospace;
+  font-variant-numeric: tabular-nums;
+}
+
+/* Hairline dividers, not boxes */
+.hairline-t { border-top: 1px solid var(--line); }
+.hairline-b { border-bottom: 1px solid var(--line); }
+.hairline-r { border-right: 1px solid var(--line); }
+
+/* Focus: amber ring, always visible on keyboard focus */
+:focus-visible {
+  outline: 1px solid var(--fault);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--fault);
+  color: var(--bg);
+}
+
+/* Seismograph trace: animates only while a run is executing.
+   Static (dim trace) under prefers-reduced-motion. */
+.trace {
+  color: var(--fault-deep);
+}
+.trace-live {
+  animation: trace-shift 1.6s linear infinite;
+}
+@keyframes trace-shift {
+  from { transform: translateX(0); }
+  to   { transform: translateX(-48px); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .trace-live { animation: none; }
+  * { transition-duration: 0.01ms !important; animation-duration: 0.01ms !important; }
+}
+
+/* Scrollbars: thin, instrument-like */
+* {
+  scrollbar-width: thin;
+  scrollbar-color: var(--line-strong) transparent;
 }
