@@ -9,9 +9,11 @@ import type { Attack, Finding, LogLine, Run, RunStats } from "./types";
 const dataDir = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
 mkdirSync(dataDir, { recursive: true });
 
-const db = new Database(path.join(dataDir, "faultline.db"));
+// Open with a busy timeout FIRST: Next.js build workers and the server can
+// open a fresh DB concurrently (SQLITE_BUSY / "database is locked").
+const db = new Database(path.join(dataDir, "faultline.db"), { timeout: 15000 });
+db.pragma("busy_timeout = 15000");
 db.pragma("journal_mode = WAL");
-db.pragma("busy_timeout = 5000");
 
 db.exec(`
 CREATE TABLE IF NOT EXISTS runs (
