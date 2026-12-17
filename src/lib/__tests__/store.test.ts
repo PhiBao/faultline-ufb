@@ -36,6 +36,9 @@ test("run lifecycle persists", () => {
   let run = store.getRun(id);
   assert.equal(run?.status, "queued");
   assert.equal(run?.repo, "o/r");
+  // Fresh runs persist '{}' stats; reads must normalize to the full shape.
+  assert.deepEqual(run?.stats.models, []);
+  assert.equal(run?.stats.attacksGenerated, 0);
 
   store.updateRun(id, { status: "fetching", headSha: "abc", baseSha: "def" });
   run = store.getRun(id);

@@ -34,7 +34,7 @@ export function Hud({ run }: { run: Run }) {
 
   const s = run.stats;
   const wallSec = active ? elapsed / 1000 : s.wallMs / 1000;
-  const models = [...s.models].sort((a, b) => b.calls - a.calls);
+  const models = [...(s.models ?? [])].sort((a, b) => b.calls - a.calls);
   const shown = models.slice(0, 2);
   const more = models.length - shown.length;
 

@@ -77,7 +77,10 @@ export function RunView({ initial }: { initial: RunSnapshot }) {
           break;
         }
         case "stats": {
-          setRun((r) => ({ ...r, stats: ev.stats as Run["stats"] }));
+          setRun((r) => {
+            const st = ev.stats as Partial<Run["stats"]>;
+            return { ...r, stats: { ...r.stats, ...st, models: Array.isArray(st.models) ? st.models : r.stats.models ?? [] } };
+          });
           break;
         }
         case "attack:created": {

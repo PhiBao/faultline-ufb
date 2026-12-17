@@ -4,7 +4,7 @@
 import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import path from "node:path";
-import type { Attack, Finding, LogLine, Run, RunStats } from "./types";
+import { EMPTY_STATS, type Attack, type Finding, type LogLine, type Run, type RunStats } from "./types";
 
 const dataDir = process.env.DATA_DIR ?? path.join(process.cwd(), "data");
 mkdirSync(dataDir, { recursive: true });
@@ -139,6 +139,21 @@ export function updateRun(
   );
 }
 
+/** Normalize persisted stats so older/partial rows always have full shape. */
+function normalizeStats(raw: unknown): RunStats {
+  let parsed: Partial<RunStats> = {};
+  try {
+    parsed = typeof raw === "string" ? (JSON.parse(raw || "{}") as Partial<RunStats>) : ((raw as Partial<RunStats>) ?? {});
+  } catch {
+    parsed = {};
+  }
+  return {
+    ...EMPTY_STATS,
+    ...parsed,
+    models: Array.isArray(parsed.models) ? parsed.models : [],
+  };
+}
+
 function rowToRun(r: Record<string, unknown>): Run {
   return {
     id: r.id as string,
@@ -153,7 +168,7 @@ function rowToRun(r: Record<string, unknown>): Run {
     truncated: !!r.truncated,
     baselinePassed: r.baseline_passed === null ? null : !!r.baseline_passed,
     baselineSummary: (r.baseline_summary as string | null) ?? undefined,
-    stats: JSON.parse(r.stats_json as string) as RunStats,
+    stats: normalizeStats(r.stats_json),
   };
 }
 
@@ -180,7 +195,7 @@ export function getRecentRuns(limit = 6): RecentRun[] {
     .prepare(`SELECT * FROM runs WHERE status = 'done' ORDER BY created_at DESC LIMIT ?`)
     .all(limit) as Record<string, unknown>[];
   return rows.map((r) => {
-    const st = JSON.parse((r.stats_json as string) || "{}") as Partial<RunStats>;
+    const st = normalizeStats(r.stats_json);
     return {
       id: r.id as string,
       repo: r.repo as string,

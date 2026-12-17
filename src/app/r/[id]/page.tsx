@@ -101,12 +101,12 @@ export default async function SharePage({
                 baseline suite did not fully pass on base{run.baselineSummary ? ` (${run.baselineSummary})` : ""} — findings labeled unresolved-baseline
               </div>
             )}
-            {run.stats.models.length > 0 && (
+            {(run.stats.models ?? []).length > 0 && (
               <div className="label-mono !text-[10px] !text-text-dim mt-2 normal-case tracking-normal">
-                Nexus Auto routed {run.stats.models.reduce((a, m) => a + m.calls, 0)} model turns across{" "}
-                {run.stats.models.length} open model{run.stats.models.length > 1 ? "s" : ""} (
-                {run.stats.models.map((m) => `${shortModel(m.id)} ×${m.calls}`).join(", ")}) at up to{" "}
-                {Math.round(Math.max(0, ...run.stats.models.map((m) => m.tokPerSec ?? 0)))} tok/s measured.
+                Nexus Auto routed {(run.stats.models ?? []).reduce((a, m) => a + m.calls, 0)} model turns across{" "}
+                {(run.stats.models ?? []).length} open model{(run.stats.models ?? []).length > 1 ? "s" : ""} (
+                {(run.stats.models ?? []).map((m) => `${shortModel(m.id)} ×${m.calls}`).join(", ")}) at up to{" "}
+                {Math.round(Math.max(0, ...(run.stats.models ?? []).map((m) => m.tokPerSec ?? 0)))} tok/s measured.
               </div>
             )}
           </div>
@@ -200,7 +200,7 @@ export default async function SharePage({
             ))}
           </div>
           <div className="mt-3 space-y-1">
-            {run.stats.models.map((m) => (
+            {(run.stats.models ?? []).map((m) => (
               <div key={m.id} className="num text-[10px] text-text-dim">
                 {m.id} · {m.calls} calls · {m.tokensIn}↓ {m.tokensOut}↑ · {m.tokPerSec ?? "—"} tok/s · est $
                 {m.estCostUsd.toFixed(4)}
